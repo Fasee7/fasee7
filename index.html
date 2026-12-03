@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فصيح — تطبيق تعلّم العربية الفصحى بالذكاء الاصطناعي | الموقع الرسمي</title>
+<meta name="description" content="فصيح: محادثة حيّة بالذكاء الاصطناعي، 12 لعبة بأكثر من 12 ألف سؤال، قصص من الأدب العربي، موسيقى مقامات، وتحميل مباشر لأحدث نسخة.">
+<style>
+  :root{
+    --green-950:#06251b; --green-900:#093829; --green-800:#0e4d38; --green-700:#0f684c; --green-600:#13825f;
+    --gold:#c9a227; --gold-dark:#9c7813; --gold-light:#f1dc92; --gold-bg:#fff9e6;
+    --cream:#f9f4e8; --paper:#fffdf8; --ink:#182620; --muted:#63736b; --line:#e6dec9;
+  }
+  *{ box-sizing:border-box; }
+  body{ font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif; background:radial-gradient(1000px 600px at 70% 0%,#124e38 0%,#051e16 70%); color:var(--ink); margin:0; line-height:1.85; }
+  .wrap{ max-width:1020px; margin:0 auto; padding:0 18px; }
+  header.nav{ position:sticky; top:0; z-index:50; background:rgba(6,37,27,.94); backdrop-filter:blur(8px); border-bottom:1px solid #1e4d3a; }
+  header.nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:12px 18px; }
+  .brand{ display:flex; align-items:center; gap:10px; color:#fff; font-weight:900; font-size:18px; }
+  .brand .logo{ width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1b1303; font-size:22px; font-weight:900; }
+  nav a{ color:#cfe0d6; text-decoration:none; font-weight:800; font-size:13px; margin-inline-start:16px; }
+  nav a:hover{ color:var(--gold-light); }
+  .hero{ padding:64px 0 54px; text-align:center; color:#fff; }
+  .hero .chip{ display:inline-block; background:rgba(201,162,39,.18); border:1px solid var(--gold); color:var(--gold-light); border-radius:20px; padding:5px 16px; font-size:12.5px; font-weight:900; margin-bottom:16px; }
+  .hero h1{ font-size:40px; margin:0 0 10px; }
+  .hero h1 em{ color:var(--gold-light); font-style:normal; }
+  .hero p.lead{ max-width:640px; margin:0 auto 26px; color:#d9e7de; font-size:15.5px; }
+  .btn{ display:inline-block; padding:13px 30px; border-radius:16px; font-weight:900; font-size:15px; text-decoration:none; cursor:pointer; border:none; font-family:inherit; }
+  .btn.gold{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1b1303; box-shadow:0 8px 24px rgba(201,162,39,.35); }
+  .btn.ghost{ background:rgba(255,255,255,.08); color:#fff; border:1px solid #2c6a4f; }
+  .btn.green{ background:linear-gradient(135deg,var(--green-600),var(--green-800)); color:#fff; }
+  .hero .ver-badge{ margin-top:16px; font-size:12.5px; color:#bcd4c7; font-weight:800; }
+  .hero .ver-badge b{ color:var(--gold-light); }
+  section{ background:var(--cream); border-radius:26px; padding:34px 26px; margin:22px 0; }
+  section h2{ color:var(--green-900); margin:0 0 6px; font-size:22px; }
+  section .sub{ color:var(--muted); font-size:13px; margin:0 0 22px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; }
+  .card{ background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .card .ic{ font-size:26px; }
+  .card h3{ margin:8px 0 6px; font-size:15px; color:var(--green-900); }
+  .card p{ margin:0; font-size:12.5px; color:var(--muted); }
+  /* نموذج التجارب */
+  .fb-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .fb-grid label{ display:block; font-size:12px; font-weight:900; color:var(--green-900); margin-bottom:5px; }
+  .fb-grid input, .fb-grid select, .fb-grid textarea{
+    width:100%; padding:11px 13px; border-radius:12px; border:1px solid #dcd2b8; font-family:inherit; font-size:13.5px; background:var(--paper);
+  }
+  .fb-grid textarea{ grid-column:1/-1; min-height:110px; resize:vertical; }
+  .stars{ display:flex; gap:4px; font-size:22px; direction:ltr; justify-content:flex-start; }
+  .stars button{ background:none; border:none; cursor:pointer; font-size:24px; color:#d8cfb2; padding:2px; }
+  .stars button.on{ color:var(--gold); }
+  .fb-actions{ display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .fb-note{ font-size:11.5px; color:var(--muted); margin-top:10px; }
+  /* سجل التحديثات */
+  .changelog{ display:flex; flex-direction:column; gap:10px; }
+  .cl-item{ background:var(--paper); border:1px solid var(--line); border-inline-start:4px solid var(--gold); border-radius:12px; padding:12px 16px; }
+  .cl-item b{ color:var(--green-900); }
+  .cl-item small{ color:var(--muted); display:block; font-size:12px; }
+  .cl-item.latest{ border-inline-start-color:var(--green-600); background:#f1faf5; }
+  /* المطور */
+  .dev{ display:flex; flex-wrap:wrap; gap:14px; align-items:stretch; }
+  .dev-card{ flex:1; min-width:260px; background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:20px; }
+  .dev-name{ font-size:16px; font-weight:900; color:var(--gold-dark); margin-bottom:10px; }
+  .dev-row{ display:flex; justify-content:space-between; gap:8px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:13px; }
+  .dev-row:last-child{ border-bottom:none; }
+  .dev-row span{ color:var(--muted); font-weight:800; }
+  .dev-row a{ color:var(--green-700); font-weight:900; text-decoration:none; direction:ltr; }
+  footer{ text-align:center; color:#9fb3a6; font-size:12px; padding:26px 0 34px; }
+  footer a{ color:var(--gold-light); }
+  @media(max-width:640px){ .hero h1{ font-size:30px; } .fb-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="logo">ف</span> فصيح <small style="color:#9fb3a6;font-size:11px;">الموقع الرسمي</small></div>
+    <nav>
+      <a href="#download">تحميل</a>
+      <a href="#features">المميزات</a>
+      <a href="#feedback">شارك تجربتك</a>
+      <a href="#updates">التحديثات</a>
+      <a href="#dev">المطوّر</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero" id="download">
+    <div class="chip">🌐 ذكاء اصطناعي أونلاين + محرك مدمج بالكامل دون إنترنت</div>
+    <h1>تعلَّم <em>العربية الفصحى</em> بطريقة تُشعِرك بالتقدّم</h1>
+    <p class="lead">«فصيح» رفيقك الذكي: محادثة حيّة تصوّب عامّيتك بفصحى مشكولة، ١٢ لعبة علمية بأكثر من ١٢ ألف سؤال بلا تكرار، قصص من نوادر الأدب العربي، إملاء صوتي، موسيقى مقامات، حسابات ونسخ احتياطي — للأعمار ١٣+.</p>
+    <a class="btn gold" id="dlBtn" href="https://gofile.io/d/9qgQiO3N">⬇️ تحميل التطبيق لأندرويد (APK)</a>
+    <a class="btn ghost" href="#feedback">💬 شارك تجربتك</a>
+    <div class="ver-badge">أحدث نسخة: <b id="siteVer">٥.١ (versionCode 7)</b> • الحجم ≈ ٢٥ ميجابايت • مجاني بالكامل وبلا إعلانات</div>
+  </div>
+
+  <section id="features">
+    <h2>✨ ماذا يوفّر «فصيح»؟</h2>
+    <p class="sub">كل شيء يعمل دون إنترنت إلا المحادثة السحابية — وبياناتك تبقى على جهازك.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🌐</div><h3>محادثة حيّة بالذكاء الاصطناعي</h3><p>حاور معلّمًا ذكيًّا يعيد صياغة عامّيتك فصحىً مشكولة، ويعمل فورًا دون مفتاح، ويكتفي بالمحرك المدمج عند انقطاع النت.</p></div>
+      <div class="card"><div class="ic">👑</div><h3>١٢ لعبة بأكثر من ١٢ ألف سؤال</h3><p>نحو وصرف وبلاغة وعروض وإملاء وفقه لغة — بنك أسئلة مُولَّد لا يتكرّر المحلول منه، بثلاث طبقات صعوبة.</p></div>
+      <div class="card"><div class="ic">📖</div><h3>قصص من الأدب العربي</h3><p>نوادر القضاة والشعراء، أشعار راسخة، وحكايات مُسلِّية من كليلة ودِمنة — ١٩ قصة تفاعلية بأسئلة فهم وبلاغة.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>قراءة بنطق ملوَّن وإملاء صوتي</h3><p>اقرأ بصوتك فتتلوّن كلماتك (صحيح/انحراف/خطأ)، واستمع للنطق البطيء، وتدرّب على الإملاء الصوتي.</p></div>
+      <div class="card"><div class="ic">🎵</div><h3>موسيقى مقامات بأدوات حقيقية</h3><p>١٢ مقطوعة طويلة: عود وقانون وسنتور وناي وبيانو ونحاسيات — حماسية وهادئة وطربية وصوفية وأندلسية وخليجية.</p></div>
+      <div class="card"><div class="ic">⌨️</div><h3>لوحة مفاتيح فصحى للنظام</h3><p>اكتب في واتساب وفيسبوك بالترتيب العالمي مع صف أرقام إنجليزي وتبديل عربي/إنجليزي، واقتراحات تفصيح سحابية.</p></div>
+      <div class="card"><div class="ic">👥</div><h3>حسابات ونسخ احتياطي</h3><p>حسابات متعددة على الجهاز + نسخ احتياطي واستعادة على Google Drive بموافقتك + مزامنة سحابية اختيارية.</p></div>
+      <div class="card"><div class="ic">🔥</div><h3>تحدٍّ يومي وشهادات ووضع ليلي</h3><p>سلسلة إنجاز يومية، شهادات إتمام قابلة للتنزيل، لوحة صدارة، ووضع ليلي مريح للعين.</p></div>
+    </div>
+  </section>
+
+  <section id="feedback">
+    <h2>💬 شاركنا تجربتك</h2>
+    <p class="sub">لاحظتَ خطأً؟ لديك اقتراح؟ اكتب تجربتك وستصل مباشرةً إلى المطوّر د. حماده سعد لنصلح ما يلزم.</p>
+    <div class="fb-grid">
+      <div>
+        <label>اسمك (اختياري)</label>
+        <input id="fbName" placeholder="مثال: أبو عمر">
+      </div>
+      <div>
+        <label>نوع الرسالة</label>
+        <select id="fbType">
+          <option value="تجربة استخدام">تجربة استخدام</option>
+          <option value="خطأ تقني (Bug)">خطأ تقني (Bug)</option>
+          <option value="اقتراح تحسين">اقتراح تحسين</option>
+          <option value="شكر ورسالة">شكر ورسالة</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1;">
+        <label>تقييمك للتطبيق</label>
+        <div class="stars" id="fbStars"></div>
+      </div>
+      <textarea id="fbMsg" placeholder="اكتب تجربتك بالتفصيل: ما أعجبك، وما واجهتك من مشكلات (اكتب اسم الشاشة أو اللعبة إن وجدت)..." style="grid-column:1/-1;"></textarea>
+    </div>
+    <div class="fb-actions">
+      <button class="btn green" id="fbWhats">📲 إرسال عبر واتساب (مباشر للمطوّر)</button>
+      <button class="btn ghost" id="fbMail" style="color:var(--green-900);border-color:#2c6a4f;">✉️ إرسال عبر البريد</button>
+      <button class="btn gold" id="fbGoogle" hidden>📝 عبر نموذج جوجل</button>
+    </div>
+    <p class="fb-note">رسالتك تصل إلى د. حماده سعد مباشرة ويُعمل عليها في التحديثات القادمة. لا نطلب أي بيانات شخصية ولا نحفظ شيئًا على هذا الموقع.</p>
+  </section>
+
+  <section id="updates">
+    <h2>🚀 سجلّ التحديثات</h2>
+    <p class="sub">التطبيق يفحص هذا الموقع تلقائيًّا مرة يوميًّا ويخبرك عند نزول نسخة أحدث (رابط الموقع يُضاف من داخل التطبيق: ℹ️ لمحة عن التطبيق ← رابط التحديثات).</p>
+    <div class="changelog" id="changelog"></div>
+  </section>
+
+  <section id="dev">
+    <h2>👨‍💻 عن المطوّر</h2>
+    <p class="sub">«فصيح» مشروع فردي محبٍّ للغة العربية — نُشر مجانًا بلا إعلانات ولا تتبّع.</p>
+    <div class="dev">
+      <div class="dev-card">
+        <div class="dev-name">دكتور حماده سعد</div>
+        <div class="dev-row"><span>📧 البريد</span><a href="mailto:H.saad1991@gmail.com">H.saad1991@gmail.com</a></div>
+        <div class="dev-row"><span>📞 الهاتف</span><a href="tel:01068457205">01068457205</a></div>
+        <div class="dev-row"><span>🌐 فيسبوك</span><a href="https://www.facebook.com/HaMaDaSaaDmedoo" target="_blank" rel="noopener">HaMaDaSaaDmedoo</a></div>
+        <div class="dev-row"><span>📄 الخصوصية</span><a href="privacy-policy.html">سياسة الخصوصية</a></div>
+      </div>
+      <div class="dev-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <div style="font-size:34px;">🌿</div>
+        <b style="color:var(--green-900);">لغة الضاد أمانة</b>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 14px;">صُنع بحبٍ لخدمة الفصحى نطقًا وكتابةً وتذوّقًا.</p>
+        <a class="btn gold" href="https://gofile.io/d/9qgQiO3N" id="dlBtn2">⬇️ حمّل فصيح الآن</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">فصيح © ٢٠٢٦ — دكتور حماده سعد • <a href="privacy-policy.html">سياسة الخصوصية</a></div>
+</footer>
+
+<script>
+/* ===== إعدادات الموقع: عدّل هنا عند نزول نسخة جديدة ===== */
+const SITE_CONFIG = {
+  apkUrl: 'https://gofile.io/d/9qgQiO3N',
+  latestVersionName: '5.2',
+  latestVersionCode: 8,
+  // (اختياري) لجمع الآراء في جدول جوجل: أنشئ نموذجًا على forms.google.com
+  // وضع هنا رابط «الحصول على الرابط المُسبق الملء» للحقول: الاسم، النوع، التقييم، الرسالة
+  googleFormUrl: ''
+};
+
+/* سجل التحديثات المعروض */
+const CHANGELOG = [
+  { v: '5.2', code: 8, date: 'ديسمبر ٢٠٢٦', latest: true, notes: [
+    '🎵 الموسيقى معاد تأليفها بالكامل: 12 مقطوعة متنوعة الألحان والأنماط والآلات',
+    '🛡️ إصلاح: لم يعد الجواب الصحيح يظهر في نص السؤال',
+    '🌙 الوضع الليلي أصبح مريحًا للعين وعمليًّا في كل الشاشات',
+    '🎧 عرض اسم المقطوعة فقط في قائمة الموسيقى'
+  ]},
+    { v: '5.1', code: 7, date: 'ديسمبر ٢٠٢٦', notes: [
+    '🎙️ التعرف الصوتي أصبح مدمجًا داخل التطبيق دون نافذة جوجل الحاجبة',
+    '🎵 ١٢ مقطوعة موسيقية طويلة (٢–٤ دقائق) بأدوات ومقامات متنوعة: عود، قانون، سنتور، ناي، بيانو، نحاسيات، دف وطار — حماسية وهادئة وطربية وصوفية وأندلسية وخليجية',
+    '🚀 فحص تلقائي للتحديثات من هذا الموقع مع إشعار وزر تحميل',
+    '📜 ١٥ قصة جديدة: نوادر الأدب، أشعار راسخة، وحكايات مُسلِّية (القصص الآن ١٩)',
+    '💬 نافذة «لمحة عن التطبيق» ببيانات المطوّر وإعدادات التحديث',
+    '🔀 ترتيب اختيارات الأسئلة (أ ب ج د) + مشوّشات تحتاج تفكيرًا',
+    '🌙 وضع ليلي شامل واضح + كتم كامل للأصوات + إضاءة الشاشة دائمًا'
+  ]},
+  { v: '5.0.1', code: 6, date: 'ديسمبر ٢٠٢٦', notes: [
+    '⌨️ لوحة المفاتيح بترتيب جوجل العالمي وصف أرقام إنجليزي وزر تبديل اللغة',
+    '☁️ تفصيح سحابي لاقتراحات الفصحى في لوحة المفاتيح'
+  ]},
+  { v: '5.0', code: 5, date: 'ديسمبر ٢٠٢٦', notes: [
+    'القصص المصوّرة، الإملاء الصوتي، موسيقى المقامات و«موسيقتي»، الحسابات والنسخ الاحتياطي على Drive، أكثر من ١٢ ألف سؤال بلا تكرار، الوضع الليلي والتحدي اليومي'
+  ]}
+];
+
+/* ===== تشغيل الصفحة ===== */
+(function(){
+  // أحدث نسخة + روابط التحميل من الإعدادات
+  document.getElementById('siteVer').textContent = SITE_CONFIG.latestVersionName + ' (versionCode ' + SITE_CONFIG.latestVersionCode + ')';
+  document.getElementById('dlBtn').href = SITE_CONFIG.apkUrl;
+  document.getElementById('dlBtn2').href = SITE_CONFIG.apkUrl;
+
+  // سجل التحديثات
+  const cl = document.getElementById('changelog');
+  cl.innerHTML = CHANGELOG.map(c => `
+    <div class="cl-item ${c.latest ? 'latest' : ''}">
+      <b>الإصدار ${c.v}</b> ${c.latest ? '<span style="background:var(--gold-bg);color:var(--gold-dark);border-radius:12px;padding:2px 10px;font-size:11px;font-weight:900;">الأحدث</span>' : ''}
+      <small>${c.date}</small>
+      <ul style="margin:8px 0 0;padding-inline-start:18px;font-size:12.5px;color:#41554a;">
+        ${c.notes.map(n => `<li>${n}</li>`).join('')}
+      </ul>
+    </div>`).join('');
+
+  // نجوم التقييم
+  let rating = 5;
+  const starsEl = document.getElementById('fbStars');
+  function drawStars(){
+    starsEl.innerHTML = '';
+    for (let i = 1; i <= 5; i++){
+      const b = document.createElement('button');
+      b.textContent = '★';
+      if (i <= rating) b.classList.add('on');
+      b.addEventListener('click', () => { rating = i; drawStars(); });
+      starsEl.appendChild(b);
+    }
+  }
+  drawStars();
+
+  // بناء نص الرسالة
+  function composeMsg(){
+    const name = document.getElementById('fbName').value.trim();
+    const type = document.getElementById('fbType').value;
+    const msg = document.getElementById('fbMsg').value.trim();
+    if (!msg){ alert('اكتب رسالتك أولًا 🙏'); return null; }
+    return `تجربة تطبيق «فصيح»\nالنوع: ${type}\nالتقييم: ${rating}/5\n${name ? 'الاسم: ' + name + '\n' : ''}\n${msg}`;
+  }
+
+  // واتساب مباشر للمطور
+  document.getElementById('fbWhats').addEventListener('click', () => {
+    const m = composeMsg(); if (!m) return;
+    window.open('https://wa.me/201068457205?text=' + encodeURIComponent(m), '_blank');
+  });
+  // بريد إلكتروني
+  document.getElementById('fbMail').addEventListener('click', () => {
+    const m = composeMsg(); if (!m) return;
+    const type = document.getElementById('fbType').value;
+    location.href = 'mailto:H.saad1991@gmail.com?subject=' + encodeURIComponent('فصيح — ' + type) + '&body=' + encodeURIComponent(m);
+  });
+  // نموذج جوجل (اختياري بعد الإعداد)
+  const gBtn = document.getElementById('fbGoogle');
+  if (SITE_CONFIG.googleFormUrl){ gBtn.hidden = false; gBtn.href = SITE_CONFIG.googleFormUrl; gBtn.addEventListener('click', () => { const m = composeMsg(); if (!m) return; navigator.clipboard && clipboard.writeText(m); }); }
+
+  // (اختياري) جلب version.json الحيّ إن وُضع الموقع على استضافة حقيقية
+  fetch('version.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.versionCode && j.versionCode > SITE_CONFIG.latestVersionCode){
+      SITE_CONFIG.latestVersionCode = j.versionCode;
+      SITE_CONFIG.latestVersionName = j.versionName || SITE_CONFIG.latestVersionName;
+      if (j.apkUrl) SITE_CONFIG.apkUrl = j.apkUrl;
+      document.getElementById('siteVer').textContent = SITE_CONFIG.latestVersionName + ' (versionCode ' + j.versionCode + ')';
+      document.getElementById('dlBtn').href = SITE_CONFIG.apkUrl;
+    }
+  }).catch(()=>{});
+})();
+</script>
+</body>
+</html>
