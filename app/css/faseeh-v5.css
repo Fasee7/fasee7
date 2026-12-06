@@ -1,0 +1,415 @@
+/* ============================================================
+   فَصِيح v5.0 — أنماط الواجهة الإضافية (الحسابات • الموسيقى •
+   القصص • الإملاء • الشهادات • لوحة الصدارة • الوضع الليلي)
+   ============================================================ */
+
+/* ===== الوضع الليلي (Night Mode) ===== */
+:root.night {
+  --bg: #141712;
+  --paper: #1d231c;
+  --paper2: #232a22;
+  --ink: #eae6d8;
+  --muted: #a7b1a2;
+  --line: #2e3a2d;
+  --green-900: #6fae8c;
+  --green-800: #4a8a67;
+  --green-700: #599c77;
+  --green-50: #232a22;
+  --green-100: #263329;
+  --gold: #d9b95c;
+  --gold-light: #f0dc9c;
+  --gold-dark: #b39340;
+  --gold-bg: #2b2614;
+  --sapphire: #9db8e8;
+  --sapphire-bg: #1c2536;
+  --ruby: #e5a0b0;
+  --ruby-bg: #331b22;
+  --amber: #d9a24b;
+  --amber-bg: #2e2715;
+  --cream: #141712;
+  --shadow: 0 10px 30px rgba(0,0,0,.4);
+  --correct: #74cf9e;
+  --correct-bg: #1b3024;
+  --red: #f0a1a1;
+  --red-bg: #381c1c;
+}
+:root.night body { background: var(--bg); }
+:root.night .phone { background: var(--bg); }
+:root.night .screen { background: var(--bg); }
+
+/* ===== أزرار الترويسة الجديدة ===== */
+.hdr-btn.active-glow { background: var(--gold); color: #1c2b1f; }
+
+/* ===== شاشة العمر (Onboarding) ===== */
+.onboard-overlay {
+  position: fixed; inset: 0; z-index: 9000;
+  background: linear-gradient(160deg, #07271c, #0c3a29 60%, #114a34);
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 38px 18px 24px; overflow-y: auto; color: #fff;
+}
+.onboard-overlay h1 { font-family:'ArefRuqaa','Amiri',serif; font-size: 30px; margin: 8px 0 2px; color: var(--gold-light); text-align:center; }
+.onboard-sub { font-size: 13px; color: #cfe9d8; text-align:center; max-width: 340px; line-height:1.7; margin-bottom: 18px; }
+.onboard-badge { background: rgba(255,255,255,.1); border:1px solid rgba(241,220,146,.4); color: var(--gold-light); padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+.age-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 460px; margin-top: 6px; }
+.age-card {
+  background: rgba(255,255,255,.06); border: 1.5px solid rgba(241,220,146,.28);
+  border-radius: 16px; padding: 16px 14px; cursor: pointer; transition:.2s; text-align: right;
+}
+.age-card:hover, .age-card.sel { border-color: var(--gold); background: rgba(241,220,146,.14); transform: translateY(-2px); }
+.age-card .ic { font-size: 26px; }
+.age-card .t { font-weight: 900; font-size: 13.5px; color: #fff; margin-top: 5px; }
+.age-card .d { font-size: 11px; color: #bcd6c8; line-height: 1.6; margin-top: 4px; }
+.onboard-go { margin-top: 20px; background: linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1c2b1f; border:none; border-radius: 14px; padding: 13px 40px; font-size: 15px; font-weight: 900; cursor: pointer; font-family: inherit; }
+.onboard-go:disabled { opacity:.4; cursor: not-allowed; }
+
+/* ===== عام: الأدراج والنوافذ المنبثقة ===== */
+.v5-overlay {
+  position: fixed; inset: 0; z-index: 8000; background: rgba(4,18,12,.62);
+  display: flex; align-items: flex-end; justify-content: center; backdrop-filter: blur(3px);
+}
+.v5-sheet {
+  width: 100%; max-width: 520px; max-height: 92%; overflow-y: auto;
+  background: var(--paper); border-radius: 22px 22px 0 0; padding: 16px 16px 26px;
+  box-shadow: var(--shadow); animation: v5up .26s ease; color: var(--ink);
+}
+@keyframes v5up { from { transform: translateY(40px); opacity:.4 } to { transform: translateY(0); opacity:1 } }
+.v5-sheet h2 { font-size: 17px; margin: 2px 0 12px; display:flex; align-items:center; gap:8px; color: var(--green-900); }
+:root.night .v5-sheet h2 { color: var(--gold-light); }
+.v5-close { float:left; border:none; background: var(--line); color: var(--ink); width:34px; height:34px; border-radius:10px; font-size:18px; cursor:pointer; }
+.v5-sheet p.sub { font-size:12px; color: var(--muted); margin:-8px 0 12px; line-height:1.6; }
+
+/* ===== الحسابات ===== */
+.acc-card {
+  display:flex; align-items:center; gap:11px; background: var(--paper2); border:1.5px solid var(--line);
+  border-radius:14px; padding:10px 12px; margin-bottom:9px; cursor:pointer; transition:.15s;
+}
+.acc-card.active { border-color: var(--green-700); box-shadow: 0 5px 14px rgba(70,160,116,.18); }
+.acc-avatar { width:42px; height:42px; border-radius:12px; background: var(--green-900); display:grid; place-items:center; font-size:24px; }
+.acc-name { font-weight:900; font-size:14px; }
+.acc-meta { font-size:11px; color: var(--muted); }
+.acc-row { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0; }
+.acc-mini { flex:1; min-width:70px; background: var(--paper2); border:1px solid var(--line); border-radius:12px; padding:9px; text-align:center; }
+.acc-mini b { display:block; font-size:17px; color: var(--green-800); }
+.acc-mini span { font-size:10px; color: var(--muted); }
+.avatar-grid { display:grid; grid-template-columns: repeat(6,1fr); gap:7px; margin:8px 0 4px; }
+.avatar-pick { font-size:22px; height:40px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper2); cursor:pointer; }
+.avatar-pick.sel { border-color: var(--gold); background: var(--gold-bg); }
+.v5-btn { border:none; border-radius:12px; padding:11px; font-family:inherit; font-weight:900; font-size:13px; cursor:pointer; width:100%; margin-top:8px; }
+.v5-btn.green { background: linear-gradient(135deg,var(--green-700),var(--green-900)); color:#fff; }
+.v5-btn.gold { background: linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1c2b1f; }
+.v5-btn.ghost { background: var(--paper2); color: var(--ink); border:1px solid var(--line); }
+.v5-input { width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper2); color:var(--ink); font-family:inherit; font-size:14px; margin-top:6px; }
+
+/* ===== الموسيقى ===== */
+.music-tabs { display:flex; gap:7px; margin-bottom:12px; }
+.music-tab { flex:1; border:none; border-radius:11px; padding:10px 4px; font-family:inherit; font-weight:900; font-size:12px; cursor:pointer; background:var(--paper2); color:var(--muted); }
+.music-tab.active { color:#fff; }
+.track-list { display:flex; flex-direction:column; gap:8px; }
+.track-item { display:flex; align-items:center; gap:10px; background:var(--paper2); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; }
+.track-item.playing { border-color: var(--gold); background: var(--gold-bg); }
+.track-play { width:34px; height:34px; border-radius:50%; background:var(--green-900); color:#fff; border:none; font-size:15px; cursor:pointer; flex-shrink:0; }
+.track-info b { font-size:13.5px; display:block; }
+.track-info span { font-size:10.5px; color:var(--muted); }
+.music-ctrl { display:flex; align-items:center; gap:12px; margin:14px 0 6px; }
+.music-ctrl button { background:var(--green-900); color:#fff; border:none; width:42px; height:42px; border-radius:50%; font-size:17px; cursor:pointer; }
+.music-ctrl input[type=range] { flex:1; accent-color: var(--gold); }
+.music-btns { display:flex; gap:8px; }
+.music-btns .mb { flex:1; border:1px solid var(--line); background:var(--paper2); color:var(--ink); border-radius:10px; padding:8px; font-family:inherit; font-weight:800; font-size:11.5px; cursor:pointer; }
+.music-btns .mb.on { background: var(--green-700); color:#fff; border-color:var(--green-700); }
+.music-note { font-size:11px; color:var(--muted); line-height:1.7; margin-top:10px; text-align:center; }
+.music-note a { color: var(--gold-dark); }
+:root.night .music-note a { color: var(--gold-light); }
+
+/* ===== القصص المصوّرة ===== */
+.story-card { background:var(--paper2); border:1.5px solid var(--line); border-radius:16px; overflow:hidden; margin-bottom:11px; cursor:pointer; }
+.story-card img { width:100%; height:150px; object-fit:cover; display:block; }
+.story-card .sc-body { padding:11px 13px; }
+.story-card .sc-body h3 { font-size:14px; margin:0 0 3px; }
+.story-card .sc-body p { font-size:11.5px; color:var(--muted); line-height:1.6; margin:0; }
+.story-scene { border-radius:14px; overflow:hidden; margin-bottom:12px; border:1px solid var(--line); }
+.story-scene img { width:100%; height:190px; object-fit:cover; display:block; }
+.story-q { background:var(--paper2); border-radius:12px; padding:12px; margin-bottom:9px; }
+.story-q .pq { font-weight:800; font-size:13px; margin-bottom:8px; line-height:1.6; }
+.story-opt { display:block; width:100%; text-align:right; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); border-radius:10px; padding:10px; margin-bottom:6px; font-family:inherit; font-size:13px; cursor:pointer; }
+.story-opt.ok { border-color: var(--correct); background: var(--correct-bg); }
+.story-opt.bad { border-color: var(--red); background: var(--red-bg); }
+
+/* ===== الإملاء الصوتي ===== */
+.dict-card { background:var(--paper2); border:1.5px solid var(--line); border-radius:14px; padding:14px; margin-bottom:11px; }
+.dict-word { font-family:'Amiri',serif; font-size:30px; text-align:center; color:var(--green-900); margin:8px 0; }
+:root.night .dict-word { color: var(--gold-light); }
+.dict-input { width:100%; box-sizing:border-box; text-align:center; font-family:'Amiri',serif; font-size:22px; padding:12px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); }
+.dict-grade { margin-top:10px; font-size:13px; font-weight:800; line-height:1.7; }
+
+/* ===== الشهادات ===== */
+.cert-wrap { text-align:center; }
+.cert-wrap canvas { width:100%; max-width:420px; border-radius:12px; box-shadow: var(--shadow); }
+.cert-actions { display:flex; gap:8px; margin-top:12px; }
+
+/* ===== لوحة الصدارة ===== */
+.lb-row { display:flex; align-items:center; gap:11px; background:var(--paper2); border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-bottom:7px; }
+.lb-row .rk { width:28px; text-align:center; font-weight:900; color:var(--gold-dark); }
+.lb-row .av { font-size:22px; }
+.lb-row .nm { flex:1; font-weight:800; font-size:13.5px; }
+.lb-row .sc { font-weight:900; color:var(--green-800); }
+
+/* ===== بطاقات الصفحة الرئيسية الجديدة ===== */
+.home-extra-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin:6px 0 12px; }
+.home-extra {
+  background:linear-gradient(135deg,#fffdf7,#fbf2d8); border:1.5px solid var(--gold);
+  border-radius:15px; padding:12px 11px; cursor:pointer; text-align:center;
+}
+:root.night .home-extra { background:var(--paper2); }
+.home-extra .he-ic { font-size:24px; }
+.home-extra .he-t { font-weight:900; font-size:12.5px; margin-top:4px; color:var(--green-900); }
+:root.night .home-extra .he-t { color: var(--gold-light); }
+.home-extra .he-d { font-size:10px; color:var(--muted); margin-top:2px; }
+.daily-banner {
+  background: linear-gradient(135deg,#2f8f7a,#0f5a3f); color:#fff; border-radius:16px; padding:13px 14px;
+  margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer;
+}
+.daily-banner .db-t { font-weight:900; font-size:14px; }
+.daily-banner .db-s { font-size:11px; opacity:.85; }
+.daily-banner .db-btn { background:#fff; color:var(--green-900); border:none; border-radius:11px; padding:8px 13px; font-weight:900; font-family:inherit; font-size:12px; cursor:pointer; flex-shrink:0; }
+
+/* واجهة إعداد Firebase */
+.firebase-cfg input { margin:5px 0; }
+:root.night .onboard-overlay, :root.night .v5-sheet { color: var(--ink); }
+
+/* ============================================================
+   الوضع الليلي الشامل (v5.0.1) — يغطي كل الألوان الثابتة في
+   الواجهة القديمة بحيث يصبح كل النص واضحًا في الظلام
+   ============================================================ */
+
+/* حروف اختيارات الأسئلة (أ ب ج د) الذهبية في كل الأوضاع */
+.g-opt-letter{ color:var(--gold-dark); font-weight:900; }
+:root.night .g-opt-letter{ color:var(--gold-light); }
+.story-opt b{ color:var(--gold-dark); font-weight:900; }
+:root.night .story-opt b{ color:var(--gold-light); }
+
+/* ---------- البطاقات والأزرار العامة ---------- */
+:root.night .back-btn, :root.night .stat-card, :root.night .mode-card, :root.night .ctrl-btn,
+:root.night .lab-btn, :root.night .text-chip, :root.night .result-card,
+:root.night .result-actions button:first-child, :root.night .qp-chip, :root.night .bubble.ai,
+:root.night .empty, :root.night .drill-area, :root.night .vocal-diagram-card,
+:root.night .lp-btn, :root.night .g-tier-btn, :root.night .g-game-card,
+:root.night .g-slot.filled, :root.night .g-speak-mini, :root.night .g-radar-word,
+:root.night .g-opt-btn, :root.night .g-life-btn, :root.night .g-scholarly-card,
+:root.night .g-summary-card, :root.night .g-back-lobby-btn, :root.night .suggest-bar,
+:root.night .reading-card {
+  background:#17241d;
+  border-color:#2c4335;
+  color:var(--ink);
+}
+:root.night .reading-text .w:hover{ background:#1e3025; }
+:root.night .lp-btn.weak-mark{ background:var(--red-bg); border-color:#5e2222; }
+:root.night .g-scholarly-card.ok{ background:var(--correct-bg); border-color:var(--correct); }
+:root.night .g-scholarly-card.bad{ background:var(--red-bg); border-color:#5e2222; }
+:root.night .mode-icon.g2{ background:#2a2614; }
+:root.night .mode-icon.g3{ background:#3a1717; }
+:root.night .g-exit-btn{ background:#26362c; color:#cfe0d6; border-color:#2c4335; }
+:root.night .g-combo-badge{ background:#2a2614; color:var(--gold-light); }
+:root.night .g-combo-badge.hot{ background:#3a1717; color:var(--red); }
+:root.night .g-step-dot{ background:#1d3328; color:var(--muted); }
+:root.night .g-slot{ background:#121c16; border-color:#2c4335; }
+:root.night .g-timer-bar{ background:#1d3328; }
+
+/* ---------- حقول الإدخال والقوائم ---------- */
+:root.night .lab-input, :root.night .lang-row select,
+:root.night .chat-input-row input, :root.night .kb-input-row input,
+:root.night input, :root.night select, :root.night textarea {
+  background:#0f1e17;
+  border:1px solid #2c4335;
+  color:var(--ink);
+}
+:root.night input::placeholder, :root.night textarea::placeholder{ color:#6d8177; }
+
+/* ---------- محاكاة واتساب ---------- */
+:root.night .kb-msg.me{ background:#14352a; color:#d9f2e4; }
+:root.night .kb-msg.friend{ background:#17241d; color:var(--ink); }
+
+/* ---------- لوحة المفاتيح المحاكاة ---------- */
+:root.night .kb{ background:#0d1a13; }
+:root.night .kb-key{ background:#1d3328; color:#e8f0e8; box-shadow:0 1.5px 0 #0a130e; }
+:root.night .kb-key:active{ background:#25402f; }
+:root.night .kb-key.digit{ background:#152520; color:#a8bfb2; }
+:root.night .kb-key.space{ color:#a8bfb2; }
+:root.night .kb-key.lang{ color:#1b1303; }
+:root.night .suggest-chip.cloud{ background:#132437; color:#a9cdf2; border-color:#2f6fab; }
+
+/* ---------- شريط التنقل السفلي ---------- */
+:root.night .bottom-nav{ background:#101d15; border-top:1px solid #25382c; }
+:root.night .nav-item{ color:#7f938a; }
+:root.night .nav-item.active{ color:var(--gold-light); background:#1d2f24; }
+:root.night .nav-item[data-screen="games"].active{ color:var(--gold-light); background:#2a2614; }
+
+/* ---------- زر التحدّي اليومي ---------- */
+:root.night .daily-banner .db-btn{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1a1204; }
+
+/* ---------- شاشة القراءة الثلاثية ---------- */
+:root.night .reading-text .w{ border-radius:5px; }
+:root.night .word-correct{ background:var(--correct-bg); }
+:root.night .word-warn{ background:var(--gold-bg); }
+:root.night .word-wrong{ background:var(--red-bg); }
+
+/* ---------- رأس الشاشة والعنوان ---------- */
+:root.night .screen-head h2{ color:var(--gold-light); }
+:root.night .hdr-btn{ background:#1d2f24; border-color:#2c4335; color:#e8f0e8; }
+
+/* ---------- مختبر العروض والجداول ---------- */
+:root.night table td, :root.night table th{ background:transparent; color:var(--ink); border-color:#2c4335; }
+
+/* ============================================================
+   القصص الموسّعة: الفئات + الأغلفة الرمزية (بلا صور)
+   ============================================================ */
+.story-cats{ display:flex; gap:6px; overflow-x:auto; padding:8px 2px 4px; scrollbar-width:none; }
+.story-cats::-webkit-scrollbar{ display:none; }
+.story-cat{
+  flex-shrink:0; padding:7px 13px; border-radius:18px; border:1.5px solid var(--line);
+  background:var(--paper); color:var(--muted); font-family:inherit; font-size:11.5px; font-weight:900; cursor:pointer;
+}
+.story-cat.on{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1a1204; border-color:var(--gold-dark); }
+.story-cover{
+  height:130px; display:flex; align-items:center; justify-content:center;
+  font-size:44px; border-radius:14px 14px 0 0; color:#fff;
+}
+.story-cover.g-novelty{ background:linear-gradient(135deg,#0e4d38,#2c8c66); }
+.story-cover.g-poetry{ background:linear-gradient(135deg,#4a3b0f,#b8912b); }
+.story-cover.g-fun{ background:linear-gradient(135deg,#5e1f2b,#a44055); }
+.story-cover.g-classic{ background:linear-gradient(135deg,#16324f,#2d5f8f); }
+.story-scene .story-cover{ height:120px; font-size:38px; border-radius:12px; margin-bottom:10px; }
+:root.night .story-cat{ background:#17241d; color:var(--muted); border-color:#2c4335; }
+:root.night .story-cat.on{ color:#1a1204; }
+
+/* ============================================================
+   لمحة عن التطبيق + بيانات المطوّر
+   ============================================================ */
+.about-sheet{ max-width:400px; }
+.about-hero{ display:flex; align-items:center; gap:12px; padding:10px 4px 14px; }
+.about-hero .ah-logo{
+  width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#093829,#13825f); color:#f1dc92; font-size:26px; font-weight:900;
+}
+.about-hero b{ font-size:17px; color:var(--green-900); display:block; }
+.about-hero small{ color:var(--muted); font-weight:800; }
+.dev-card{ background:var(--paper); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; }
+.dev-name{ font-size:15px; font-weight:900; color:var(--gold-dark); margin-bottom:8px; }
+.dev-row{ display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px; }
+.dev-row:last-child{ border-bottom:none; }
+.dev-row span{ color:var(--muted); font-weight:800; }
+.dev-row a{ color:var(--green-700); font-weight:900; text-decoration:none; direction:ltr; }
+.dev-links{ display:flex; gap:8px; margin-top:12px; }
+.dev-links .v5-btn{ flex:1; text-align:center; text-decoration:none; }
+:root.night .about-hero b{ color:var(--gold-light); }
+:root.night .dev-card{ background:#17241d; border-color:#2c4335; }
+:root.night .dev-name{ color:var(--gold-light); }
+:root.night .dev-row a{ color:#6fc49a; }
+
+/* نافذة التحديث + البانر */
+.upd-hero{ display:flex; align-items:center; gap:12px; padding:6px 4px 12px; }
+.upd-hero .upd-ic{ width:48px; height:48px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,#9c7813,#e6c25a); font-size:24px; }
+.upd-hero b{ color:var(--gold-dark); font-size:15px; display:block; }
+.upd-hero small{ color:var(--muted); font-weight:800; }
+:root.night .upd-hero b{ color:var(--gold-light); }
+.update-banner{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:linear-gradient(135deg,#134e3a,#0e4d38); border:1px solid var(--gold);
+  border-radius:14px; padding:10px 12px; margin-bottom:10px; color:#f1dc92; cursor:pointer;
+}
+.update-banner b{ display:block; font-size:12.5px; }
+.update-banner small{ opacity:.85; font-size:10.5px; }
+
+/* ============================================================
+   الوضع الليلي — الطبقة النهائية (v5.2): تغطية كاملة بلا استثناء
+   ============================================================ */
+
+/* صناديق الأسئلة داخل الميدان (كانت فاتحة كاشفة!) */
+:root.night .g-manuscript-box, :root.night .g-mihrab-verse,
+:root.night .g-forge-anvil, :root.night .g-sniper-box{
+  background:#202a21 !important;
+  border-color:#3a4a38 !important;
+}
+:root.night .g-prompt-text, :root.night .g-verse-calligraphy{ color:var(--ink); }
+:root.night .g-target-token{ background:#2b2614; color:var(--gold-light); }
+:root.night .g-ladder-title, :root.night .g-sub-prompt{ color:var(--gold-light); }
+:root.night .g-q-sci, :root.night .g-q-tier{
+  background:#232a22; color:var(--gold-light); border-color:#3a4a38;
+}
+:root.night .g-card-art-icon{ background:#2b2614; }
+:root.night .g-card-art-strip{ background:#1d231c !important; background-image:linear-gradient(135deg,#1d231c,#232a22) !important; }
+:root.night .g-confirm-btn{ background:#232a22; border-color:#3a4a38; color:var(--ink); }
+:root.night .g-confirm-btn.ready{ background:linear-gradient(135deg,#0f684c,#13825f); color:#fff; border-color:transparent; }
+:root.night .g-scale-svg, :root.night .g-rank-emblem{ background:#2b2614; }
+
+/* بطاقات البيت (الرئيسية والبوصلة) */
+:root.night .persona-home-card{ background:#1d231c; border-color:#3a4a38; }
+:root.night .persona-home-card *{ color:var(--ink); }
+:root.night .orient-card, :root.night .orient-card h3, :root.night .orient-card p,
+:root.night .orient-card b{ color:var(--ink); }
+:root.night .orient-card{ background:var(--paper2); border-color:#3a4a38; }
+:root.night .orient-card.active{ background:#26332a; border-color:var(--green-700); }
+
+/* المحادثة والإعدادات والقراءة */
+:root.night .fallback{ background:#1d231c; border-color:#3a4a38; }
+:root.night .fallback summary, :root.night .fallback p, :root.night .fallback b{ color:var(--ink); }
+:root.night .primary-btn{ background:linear-gradient(135deg,#0f684c,#13825f); color:#fff; border-color:transparent; }
+:root.night .sys-kb-banner{ background:#1d231c; }
+:root.night .sys-kb-btns button{ background:#232a22 !important; color:var(--ink) !important; border-color:#3a4a38; }
+:root.night .sys-kb-btns button.gold{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)) !important; color:#1b1303 !important; border-color:transparent; }
+:root.night .kb-chat{ background:#161d18; border-color:#2e3a2d; }
+:root.night .kb-chat-head{ background:#0e4d38; }
+
+/* درج الموسيقى والحسابات والنوافذ */
+:root.night .music-tab{ background:var(--paper2); color:var(--muted); }
+:root.night .music-tab.active{ color:#1b1303; }
+:root.night .music-ctrl button{ background:#232a22; color:var(--ink); }
+:root.night .track-item{ background:var(--paper2); border-color:#3a4a38; }
+:root.night .track-item.playing{ background:#26332a; }
+:root.night .acc-row, :root.night .acc-mini, :root.night .lb-row,
+:root.night .cert-card, :root.night .story-card{ background:var(--paper2); border-color:#3a4a38; color:var(--ink); }
+:root.night .story-card h3, :root.night .story-card p{ color:var(--ink); }
+:root.night .v5-sheet{ background:var(--paper); }
+:root.night .section-title span{ color:var(--gold-light); }
+
+/* رأس الصفحة وأشرطة الحالة */
+:root.night .cloud-status-bar{ background:#1d231c; border-color:#3a4a38; }
+:root.night .app-header{ background:linear-gradient(135deg,#0d2f22,#124a35); }
+
+/* مرحلة الإغلاق الأخيرة: عناصر تعتمد على المتغيرات الخضراء كخلفيات */
+:root.night .persona-emblem, :root.night .acc-avatar{
+  background:#2b2614; color:var(--gold-light); border:1px solid #3a4a38;
+}
+:root.night .track-play{ background:#0f684c; color:#fff; }
+:root.night .persona-btn.dark{ background:#357253; color:#fff; }
+:root.night .persona-btn.green{ background:linear-gradient(135deg,#0f684c,#13825f); color:#fff; }
+:root.night .persona-btn.gold{ color:#1b1303; }
+:root.night .mode-icon.g1, :root.night .mode-icon.g4{ background:#26332a; }
+:root.night .mode-icon.g1{ color:var(--green-700); }
+:root.night .mode-icon.g4{ color:var(--sapphire); }
+:root.night .lab-output{ background:#1d231c; border-color:#3a4a38; color:var(--ink); }
+:root.night .lab-output b, :root.night .lab-output span, :root.night .lab-output i{ color:var(--gold-light); }
+:root.night .g-hearts{ filter:none; }
+:root.night .result-detail, :root.night .instruction{ color:var(--muted); }
+
+/* ============================================================
+   ثيمات لوحة الكتابة — تُضبط من إعدادات اللوحة (أيقونة ⚙ في اللوحة)
+   النهار: أبيض وأسود كلاسيكي (طلب المستخدم) — الليل: ٥ ثيمات ليلية
+   المتغيرات تُضبط من JS (applyKbTheme) وتسقط إلى الكلاسيكي افتراضيًّا
+   ============================================================ */
+:root{
+  --kb-bg:#E9EBEE; --kb-key:#FFFFFF; --kb-ink:#1F2124; --kb-shadow:#C8CCD1;
+  --kb-dig-bg:#FFFFFF; --kb-dig-ink:#1F2124; --kb-spec-bg:#D2D6DA; --kb-spec-ink:#1F2124;
+  --kb-acc-bg:#1F2124; --kb-acc-ink:#FFFFFF; --kb-act:#C9CED3;
+}
+.kb{ background:var(--kb-bg) !important; }
+.kb-key{ background:var(--kb-key) !important; color:var(--kb-ink) !important; box-shadow:0 1.5px 0 var(--kb-shadow) !important; }
+.kb-key:active{ background:var(--kb-act) !important; }
+.kb-key.digit{ background:var(--kb-dig-bg) !important; color:var(--kb-dig-ink) !important; }
+.kb-key.haraka, .kb-key.punct, .kb-key.space{ color:var(--kb-ink) !important; }
+.kb-key.kback, .kb-key.kenter{ background:var(--kb-acc-bg) !important; color:var(--kb-acc-ink) !important; box-shadow:0 1.5px 0 var(--kb-shadow) !important; }
+.kb-key.lang, .kb-key.kset{ background:var(--kb-spec-bg) !important; color:var(--kb-spec-ink) !important; }
+:root.night .kb-input-row input{ background:#fff !important; color:#1F2124 !important; border-color:#C8CCD1 !important; }
+:root.night .suggest-chip, :root.night .suggest-chip.literary, :root.night .suggest-chip.cloud, :root.night .suggest-chip.lahn{ background:#fff !important; color:#1F2124 !important; border-color:#1F2124 !important; }
+:root.night .fasih-btn{ background:#1F2124 !important; color:#fff !important; }
+:root.night .kb-msg.me{ background:#1F2124 !important; color:#fff !important; }
+:root.night .kb-msg.friend{ background:#fff !important; color:#1F2124 !important; }

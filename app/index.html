@@ -1,0 +1,2580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#093829">
+<title>فصيح | الذكاء الاصطناعي الهجين + ١٦ لعبة عليا + حسابات وموسيقى ومقامات</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
+
+<style>
+/* ===== الخطوط العربية المدمجة محليًّا (تعمل ١٠٠٪ بدون إنترنت) ===== */
+@font-face {
+  font-family: 'Cairo';
+  src: url('fonts/Cairo-Regular.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amiri';
+  src: url('fonts/Amiri-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Amiri';
+  src: url('fonts/Amiri-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Scheherazade';
+  src: url('fonts/ScheherazadeNew-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Scheherazade';
+  src: url('fonts/ScheherazadeNew-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ArefRuqaa';
+  src: url('fonts/ArefRuqaa-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ReemKufi';
+  src: url('fonts/ReemKufi-Bold.ttf') format('truetype');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* ===== إضافات الإصدار ٤.٠ الملكي (اللوحات الفنية + بوصلة التوجهات + السحابة الحية) ===== */
+.g-card-art-strip{
+  height:74px; border-radius:14px; margin-bottom:9px; padding:8px 11px;
+  background-size:cover; background-position:center;
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid rgba(201,162,39,.35);
+}
+.g-card-badge-pill{
+  background:rgba(6,37,27,.82); color:var(--gold-light); border:1px solid rgba(241,220,146,.45);
+  padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:800; backdrop-filter:blur(4px);
+}
+.g-card-art-icon{
+  width:38px; height:38px; border-radius:12px; background:rgba(255,253,248,.92);
+  display:grid; place-items:center; font-size:20px; box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.persona-home-card{
+  background:linear-gradient(135deg,#fffdf7,#fbf2d8);
+  border:1.5px solid var(--gold); border-radius:20px; padding:13px 14px;
+  margin-bottom:13px; box-shadow:var(--shadow);
+}
+.persona-home-top{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.persona-emblem{
+  width:44px; height:44px; border-radius:14px; background:var(--green-900); color:var(--gold-light);
+  display:grid; place-items:center; font-size:22px; flex-shrink:0;
+}
+.persona-actions-row{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:9px; }
+.persona-btn{
+  border:none; border-radius:12px; padding:8px 10px; font-family:inherit; font-size:11.5px; font-weight:900;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px;
+}
+.persona-btn.gold{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; }
+.persona-btn.dark{ background:var(--green-900); color:#fff; }
+.orient-card{
+  background:var(--paper); border:1.5px solid #e6dec9; border-radius:16px; padding:11px 12px;
+  margin-bottom:8px; cursor:pointer; transition:.18s; text-align:right; width:100%; font-family:inherit;
+}
+.orient-card.active{ border-color:var(--green-700); background:var(--green-50); box-shadow:0 6px 16px rgba(15,104,76,.12); }
+.cloud-status-bar{
+  background:linear-gradient(135deg,#0b3f2e,#145c43); color:#fff;
+  border-radius:14px; padding:8px 11px; margin-bottom:8px;
+  display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11.5px;
+}
+.cloud-dot{
+  width:8px; height:8px; border-radius:50%; background:#4ade80; display:inline-block;
+  box-shadow:0 0 8px #4ade80; margin-left:5px;
+}
+.cloud-source-tag{
+  display:inline-block; margin-top:6px; padding:2px 8px; border-radius:999px;
+  font-size:10px; font-weight:800; background:var(--green-50); color:var(--green-800); border:1px solid #cce8d9;
+}
+
+:root{
+  --green-950:#06251b; --green-900:#093829; --green-800:#0e4d38; --green-700:#0f684c;
+  --green-600:#13825f; --green-500:#189d72; --green-100:#e4f5ec; --green-50:#f1faf5;
+  --gold:#c9a227; --gold-dark:#9c7813; --gold-light:#f1dc92; --gold-bg:#fff9e6;
+  --sapphire:#1e3a8a; --sapphire-bg:#eff4ff;
+  --ruby:#881337; --ruby-bg:#fff1f2;
+  --amber:#b45309; --amber-bg:#fef3c7;
+  --cream:#f9f4e8; --paper:#fffdf8;
+  --ink:#182620; --muted:#63736b;
+  --red:#dc2626; --red-bg:#fef2f2;
+  --correct:#0f7a56; --correct-bg:#e3f6ed;
+  --shadow:0 10px 28px rgba(9,56,41,.11);
+  --radius:20px;
+}
+
+*{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; margin:0; }
+body{
+  font-family:'Cairo','Segoe UI',Tahoma,sans-serif;
+  background:radial-gradient(900px 500px at 20% 0%,#124e38 0%,#051e16 70%);
+  display:flex; align-items:center; justify-content:center;
+  min-height:100dvh; color:var(--ink);
+}
+.phone{
+  width:100%; max-width:440px; height:100dvh; background:var(--cream);
+  display:flex; flex-direction:column; position:relative; overflow:hidden;
+}
+@media(min-width:520px){
+  .phone{ height:min(95vh,930px); border-radius:38px; border:10px solid #0b1410; box-shadow:0 36px 80px rgba(0,0,0,.6); }
+}
+
+/* ===== الشريط العلوي ===== */
+.app-header{
+  background:linear-gradient(135deg,var(--green-900),var(--green-700));
+  color:#fff; padding:11px 15px; display:flex; align-items:center; gap:10px;
+  position:relative; overflow:hidden; flex-shrink:0; border-bottom:2px solid rgba(201,162,39,.45);
+}
+.app-header::after{
+  content:''; position:absolute; inset:0;
+  background-image:radial-gradient(rgba(232,207,122,.16) 1.2px, transparent 1.2px);
+  background-size:16px 16px; pointer-events:none;
+}
+.logo{
+  width:42px; height:42px; border-radius:13px; flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Amiri',serif; font-size:26px; font-weight:700; color:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.28); position:relative; z-index:1;
+}
+.app-title{ flex:1; position:relative; z-index:1; min-width:0; }
+.app-title h1{ margin:0; font-size:18px; font-weight:900; line-height:1.2; display:flex; align-items:center; gap:6px; }
+.ai-chip-mini{
+  font-size:10px; font-weight:800; background:rgba(201,162,39,.25); border:1px solid rgba(241,220,146,.55);
+  color:var(--gold-light); padding:1px 7px; border-radius:12px; white-space:nowrap;
+}
+.app-title p{ margin:2px 0 0; font-size:11px; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hdr-btn{
+  position:relative; z-index:1; width:36px; height:36px; border-radius:11px;
+  border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.12);
+  color:#fff; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+
+/* ===== الشاشات ===== */
+main{ flex:1; position:relative; overflow:hidden; }
+.screen{ position:absolute; inset:0; overflow-y:auto; padding:15px 14px 26px; display:none; scrollbar-width:thin; }
+.screen.active{ display:block; }
+#screen-conversation.active, #screen-keyboard.active{ display:flex; flex-direction:column; padding:11px 12px; }
+.hidden{ display:none !important; }
+
+.screen-head{ display:flex; align-items:center; gap:9px; margin-bottom:11px; flex-shrink:0; }
+.screen-head h2{ margin:0; font-size:18px; font-weight:900; color:var(--green-900); flex:1; }
+.back-btn{
+  width:36px; height:36px; border-radius:11px; border:1px solid #e4dcc8; background:#fff;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--green-800); flex-shrink:0;
+}
+.back-btn svg{ width:19px; height:19px; }
+.instruction{ font-size:13px; color:var(--muted); line-height:1.85; margin:0 0 12px; }
+
+/* ===== الرئيسية ===== */
+.hero{
+  background:linear-gradient(140deg,var(--green-900) 0%,var(--green-700) 60%,#125e46 100%);
+  color:#fff; border-radius:22px; padding:18px 18px 16px; position:relative; overflow:hidden;
+  box-shadow:var(--shadow); border:1px solid rgba(201,162,39,.4);
+}
+.hero::before{
+  content:'ض'; position:absolute; left:-8px; bottom:-28px; font-family:'Amiri',serif;
+  font-size:150px; color:rgba(255,255,255,.06); pointer-events:none; line-height:1;
+}
+.hero-badges{ display:flex; flex-wrap:wrap; gap:6px; position:relative; z-index:1; }
+.hero-badge{
+  display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.15);
+  border:1px solid rgba(241,220,146,.45); padding:3px 10px; border-radius:16px; font-size:11px; font-weight:800; color:var(--gold-light);
+}
+.hero h1{ position:relative; z-index:1; margin:10px 0 6px; font-size:23px; font-weight:900; line-height:1.45; }
+.hero h1 span{ color:var(--gold-light); }
+.hero p{ position:relative; z-index:1; margin:0; font-size:12.5px; line-height:1.85; opacity:.93; }
+
+/* بطاقة ترويج ميدان الألعاب العليا */
+.arena-promo{
+  margin-top:13px; background:linear-gradient(135deg,#2a1805,#5b3a08 55%,#855b12);
+  color:#fff; border-radius:20px; padding:15px 16px; cursor:pointer; position:relative; overflow:hidden;
+  border:1.5px solid var(--gold-light); box-shadow:0 10px 24px rgba(140,98,16,.24);
+  display:flex; align-items:center; gap:12px; width:100%; text-align:right; font-family:inherit;
+}
+.arena-promo-icon{
+  width:52px; height:52px; border-radius:16px; background:rgba(255,255,255,.14);
+  border:1px solid rgba(241,220,146,.5); display:flex; align-items:center; justify-content:center;
+  font-size:28px; flex-shrink:0;
+}
+.arena-promo-body{ flex:1; }
+.arena-promo-tag{ font-size:10.5px; font-weight:800; color:var(--gold-light); letter-spacing:.2px; }
+.arena-promo-body h3{ margin:2px 0 3px; font-size:16px; font-weight:900; color:#fff; }
+.arena-promo-body p{ margin:0; font-size:11.5px; color:rgba(255,255,255,.88); line-height:1.65; }
+
+.stats-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0; }
+.stat-card{ background:#fff; border:1px solid #ede5d0; border-radius:15px; padding:10px 6px; text-align:center; box-shadow:0 3px 10px rgba(9,56,41,.05); }
+.stat-num{ font-size:18px; font-weight:900; color:var(--green-700); }
+.stat-label{ font-size:10.5px; color:var(--muted); margin-top:2px; font-weight:800; }
+
+.section-title{ font-size:15.5px; font-weight:900; color:var(--green-900); margin:15px 0 9px; display:flex; align-items:center; justify-content:space-between; }
+.modes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.mode-card{
+  background:#fff; border:1px solid #ece4cf; border-radius:18px; padding:14px 12px;
+  text-align:right; cursor:pointer; font-family:inherit; box-shadow:0 4px 12px rgba(9,56,41,.05);
+  transition:transform .15s;
+}
+.mode-card:active{ transform:scale(.97); }
+.mode-icon{ width:42px; height:42px; border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:8px; font-size:21px; }
+.mode-icon.g1{ background:var(--green-100); color:var(--green-700); }
+.mode-icon.g2{ background:#fef4d6; color:var(--gold-dark); }
+.mode-icon.g3{ background:#fde8e8; color:var(--red); }
+.mode-icon.g4{ background:#e6edff; color:var(--sapphire); }
+.mode-card h3{ margin:0 0 3px; font-size:14.5px; font-weight:900; color:var(--ink); }
+.mode-card p{ margin:0; font-size:11.5px; color:var(--muted); line-height:1.65; }
+
+/* المختبر اللغوي الفوري بالذكاء الاصطناعي المدمج */
+.lab-card{
+  background:var(--paper); border:1.5px solid #e4dac1; border-radius:20px; padding:14px;
+  margin-top:14px; box-shadow:0 6px 18px rgba(9,56,41,.06);
+}
+.lab-card h3{ margin:0 0 4px; font-size:15px; font-weight:900; color:var(--green-900); }
+.lab-card > p{ margin:0 0 9px; font-size:11.5px; color:var(--muted); line-height:1.7; }
+.lab-input{
+  width:100%; padding:10px 12px; border-radius:13px; border:1px solid #dcd2b8;
+  font-family:inherit; font-size:14px; background:#fff; margin-bottom:8px;
+}
+.lab-btns{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.lab-btn{
+  padding:8px 6px; border-radius:11px; border:1px solid #dfd5bc; background:#fff;
+  font-family:inherit; font-size:11.5px; font-weight:800; color:var(--green-900); cursor:pointer;
+}
+.lab-btn.primary{ background:var(--green-700); color:#fff; border-color:var(--green-700); }
+.lab-output{
+  margin-top:10px; background:#fff; border:1px solid #e8dfc9; border-radius:14px;
+  padding:11px 12px; font-size:12.5px; line-height:1.9;
+}
+
+/* ===== وضع القراءة والنطق ===== */
+.text-chips{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:10px; scrollbar-width:none; }
+.text-chip{
+  border:1px solid #dfd6bf; background:#fff; padding:6px 12px; border-radius:18px;
+  font-family:inherit; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer; white-space:nowrap; flex-shrink:0;
+}
+.text-chip.active{ background:var(--green-700); color:#fff; border-color:var(--green-700); }
+.reading-card{
+  background:#fffdf9; border:1.5px solid #e6ddc6; border-radius:20px; padding:18px 16px;
+  box-shadow:var(--shadow); position:relative;
+}
+.reading-meta{ display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.reading-level{ font-size:11px; font-weight:800; background:var(--green-100); color:var(--green-800); padding:2px 9px; border-radius:12px; }
+.reading-focus{ font-size:11px; font-weight:700; color:var(--gold-dark); }
+.reading-title{ font-size:15px; font-weight:900; color:var(--green-900); margin-bottom:8px; }
+.reading-text{
+  font-family:'Scheherazade','Amiri',serif; font-size:28px; line-height:2.25; color:var(--ink);
+}
+.reading-text .w{
+  padding:1px 4px; border-radius:8px; cursor:pointer; transition:background .25s, color .25s;
+  display:inline-block;
+}
+.reading-text .w:hover{ background:#f3ede0; }
+.reading-text .w.correct{ background:var(--correct-bg); color:var(--correct); }
+.reading-text .w.makhraj{ background:var(--amber-bg); color:var(--amber); border-bottom:2px dashed var(--amber); }
+.reading-text .w.wrong{ background:var(--red-bg); color:var(--red); text-decoration:underline wavy var(--red) 1.5px; }
+
+.word-inspector{
+  margin-top:10px; background:var(--gold-bg); border:1px solid var(--gold-light);
+  border-radius:16px; padding:12px 14px; font-size:12.5px; line-height:1.85;
+}
+.word-inspector-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+.word-inspector-head strong{ font-family:'Scheherazade','Amiri',serif; font-size:24px; color:var(--green-900); }
+
+.reading-controls{ display:flex; align-items:center; justify-content:space-between; margin:14px 0 10px; gap:8px; }
+.ctrl-stack{ display:flex; flex-direction:column; gap:6px; flex:1; }
+.ctrl-btn{
+  display:flex; align-items:center; justify-content:center; gap:5px; background:#fff;
+  border:1px solid #dfd6bf; color:var(--green-800); padding:8px 10px; border-radius:12px;
+  font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;
+}
+.mic-btn{
+  width:72px; height:72px; border-radius:50%; border:none; cursor:pointer; flex-shrink:0;
+  background:linear-gradient(135deg,var(--green-600),var(--green-800)); color:#fff;
+  display:flex; align-items:center; justify-content:center; box-shadow:0 8px 22px rgba(14,107,79,.38); transition:.2s;
+}
+.mic-btn svg{ width:30px; height:30px; }
+.mic-btn.small{ width:48px; height:48px; }
+.mic-btn.small svg{ width:22px; height:22px; }
+.mic-btn.listening{ background:linear-gradient(135deg,#ef4444,#b91c1c); animation:pulse 1.2s infinite; }
+@keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)} 70%{box-shadow:0 0 0 18px rgba(220,38,38,0)} 100%{box-shadow:0 0 0 0 rgba(220,38,38,0)} }
+
+.lang-row{ display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:10px; }
+.lang-row select{ flex:1; padding:8px 10px; border-radius:11px; border:1px solid #dfd6bf; font-family:inherit; font-size:12.5px; background:#fff; }
+.fallback{ background:#fff; border:1px dashed #d5cbb0; border-radius:14px; padding:10px 12px; margin-bottom:12px; }
+.fallback summary{ font-size:12px; font-weight:800; color:var(--gold-dark); cursor:pointer; }
+.fallback textarea{ width:100%; min-height:64px; margin-top:8px; border:1px solid #dfd6bf; border-radius:10px; padding:8px; font-family:inherit; font-size:13.5px; }
+.primary-btn{
+  background:linear-gradient(135deg,var(--green-700),var(--green-800)); color:#fff; border:none;
+  padding:11px 18px; border-radius:13px; font-family:inherit; font-size:13.5px; font-weight:800; cursor:pointer; width:100%; margin-top:8px;
+}
+
+.result-card{ background:#fff; border:1.5px solid #e6ddc6; border-radius:20px; padding:16px; text-align:center; box-shadow:var(--shadow); }
+.result-score{ font-size:40px; font-weight:900; color:var(--green-700); line-height:1.1; }
+.result-msg{ font-size:15px; font-weight:900; margin:5px 0; }
+.result-detail{ font-size:12px; color:var(--muted); margin-bottom:10px; }
+.diag-list{ text-align:right; background:var(--amber-bg); border:1px solid #fcd34d; border-radius:13px; padding:10px 12px; margin-bottom:10px; font-size:12px; line-height:1.85; }
+.result-wrong{ text-align:right; font-size:12.5px; line-height:2; margin-bottom:12px; }
+.result-actions{ display:flex; gap:8px; }
+.result-actions button{ flex:1; padding:10px; border-radius:12px; font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer; }
+.result-actions button:first-child{ background:#fff; border:1px solid #dfd6bf; color:var(--green-800); }
+.result-actions button:last-child{ background:var(--green-700); border:none; color:#fff; }
+.weak-chip{ display:inline-block; background:var(--red-bg); color:var(--red); border:1px solid #fecaca; padding:2px 10px; border-radius:14px; font-size:12.5px; font-weight:800; margin:2px; }
+
+/* ===== ميدان الألعاب عالية المستوى والتصميم ===== */
+.g-rank-banner{
+  background:linear-gradient(140deg,#0c2f23 0%,#144a37 60%,#1c3b2f 100%);
+  color:#fff; border-radius:20px; padding:15px; border:1.5px solid rgba(201,162,39,.55);
+  box-shadow:var(--shadow); margin-bottom:12px;
+}
+.g-rank-top{ display:flex; align-items:center; gap:10px; }
+.g-rank-emblem{
+  width:46px; height:46px; border-radius:14px; background:rgba(201,162,39,.22);
+  border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; font-size:24px;
+}
+.g-rank-info{ flex:1; }
+.g-rank-sub{ font-size:10px; color:var(--gold-light); font-weight:800; }
+.g-rank-title{ font-size:15.5px; font-weight:900; }
+.g-currencies{ display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+.g-pill{ padding:2px 9px; border-radius:12px; font-size:11.5px; font-weight:900; }
+.g-pill.gold{ background:rgba(201,162,39,.25); color:var(--gold-light); border:1px solid rgba(241,220,146,.4); }
+.g-pill.flame{ background:rgba(239,68,68,.22); color:#fecaca; border:1px solid rgba(252,165,165,.35); }
+.g-xp-track{ height:8px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; margin:10px 0 5px; }
+.g-xp-fill{ height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:6px; transition:width .4s; }
+.g-xp-meta{ display:flex; justify-content:space-between; font-size:10.5px; color:rgba(255,255,255,.82); font-weight:700; }
+.g-sciences-strip{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px; }
+.g-sci-pill{ background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:11px; padding:6px 5px; text-align:center; font-size:10.5px; display:flex; flex-direction:column; gap:2px; }
+.g-sci-pill strong{ font-size:13px; color:var(--gold-light); }
+
+.g-tier-bar{ display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:12px; }
+.g-tier-btn{
+  padding:7px 4px; border-radius:11px; border:1px solid #dfd6bf; background:#fff;
+  font-family:inherit; font-size:11px; font-weight:800; color:var(--muted); cursor:pointer;
+}
+.g-tier-btn.active{ background:var(--green-800); color:#fff; border-color:var(--green-800); }
+
+.g-cards-list{ display:flex; flex-direction:column; gap:10px; }
+.g-game-card{
+  width:100%; text-align:right; font-family:inherit; cursor:pointer; border-radius:18px;
+  padding:14px; background:#fff; border:1.5px solid #e6ddc6; box-shadow:0 5px 15px rgba(9,56,41,.06);
+  transition:transform .15s; position:relative; overflow:hidden;
+}
+.g-game-card:active{ transform:scale(.98); }
+.g-game-card.theme-emerald{ border-right:5px solid var(--green-600); }
+.g-game-card.theme-gold{ border-right:5px solid var(--gold); }
+.g-game-card.theme-sapphire{ border-right:5px solid var(--sapphire); }
+.g-game-card.theme-crimson{ border-right:5px solid #c2410c; }
+.g-game-card.theme-ruby{ border-right:5px solid var(--ruby); }
+.g-game-card.theme-royal{
+  background:linear-gradient(135deg,#271704,#4f3309); color:#fff; border:1.5px solid var(--gold);
+}
+.g-card-head{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.g-card-icon{ width:44px; height:44px; border-radius:13px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:23px; flex-shrink:0; }
+.theme-royal .g-card-icon{ background:rgba(255,255,255,.15); }
+.g-card-titles{ flex:1; }
+.g-card-sci{ font-size:10.5px; font-weight:800; color:var(--gold-dark); display:block; }
+.theme-royal .g-card-sci{ color:var(--gold-light); }
+.g-card-titles h3{ margin:2px 0 0; font-size:15px; font-weight:900; }
+.g-play-arrow{ font-size:14px; opacity:.55; }
+.g-card-desc{ margin:0; font-size:12px; color:var(--muted); line-height:1.7; }
+.theme-royal .g-card-desc{ color:rgba(255,255,255,.86); }
+
+/* ساحة اللعب النشطة */
+.g-arena-wrap{ background:var(--paper); border:1.5px solid #e4dac1; border-radius:20px; padding:13px; box-shadow:var(--shadow); }
+.g-arena-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; }
+.g-exit-btn{ background:#f5efe0; border:1px solid #ddd2b7; border-radius:10px; padding:5px 10px; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; color:var(--ink); }
+.g-arena-progress{ font-size:12px; font-weight:900; color:var(--green-900); }
+.g-arena-stats{ display:flex; align-items:center; gap:5px; font-size:12px; font-weight:900; }
+.g-combo-badge{ background:#fef3c7; color:#b45309; padding:2px 7px; border-radius:10px; }
+.g-combo-badge.hot{ background:#fee2e2; color:#dc2626; }
+.g-score-badge{ background:var(--green-100); color:var(--green-800); padding:2px 8px; border-radius:10px; }
+
+.g-boss-strip{
+  background:linear-gradient(135deg,#3b2306,#6c450d); color:#fff; border-radius:12px;
+  padding:7px 11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px;
+}
+.g-boss-strip small{ color:var(--gold-light); font-size:10.5px; }
+
+.g-timer-row{ display:flex; align-items:center; gap:8px; margin-bottom:9px; }
+.g-timer-bar{ flex:1; height:7px; background:#ece4cf; border-radius:6px; overflow:hidden; }
+.g-timer-fill{ height:100%; background:linear-gradient(90deg,var(--green-600),var(--gold)); transition:width .9s linear; }
+.g-timer-val{ font-size:11px; font-weight:900; color:var(--muted); min-width:36px; text-align:left; }
+
+.g-q-badges{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+.g-q-sci{ font-size:11px; font-weight:800; background:var(--sapphire-bg); color:var(--sapphire); padding:3px 9px; border-radius:10px; }
+.g-q-tier{ font-size:11px; font-weight:800; color:var(--gold-dark); }
+
+.g-manuscript-box, .g-mihrab-verse, .g-forge-anvil, .g-sniper-box{
+  background:#fffdf7; border:1.5px solid #e6dbc0; border-radius:16px; padding:14px; margin-bottom:11px; position:relative;
+}
+.g-ladder-title{ font-size:13.5px; font-weight:900; color:var(--gold-dark); margin-bottom:4px; }
+.g-prompt-text{ margin:0; font-size:14.5px; font-weight:800; line-height:1.95; color:var(--ink); white-space:pre-line; }
+
+/* سلالم الترتيب */
+.g-ladder-slots{ display:flex; flex-direction:column; gap:6px; margin-bottom:10px; }
+.g-slot{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  background:#f8f3e6; border:1.5px dashed #cbbd99; border-radius:12px; padding:9px 12px; min-height:42px;
+}
+.g-slot.filled{ background:#fff; border-style:solid; border-color:var(--green-600); cursor:pointer; }
+.g-slot.slot-ok{ background:var(--correct-bg); border-color:var(--correct); }
+.g-slot.slot-bad{ background:var(--red-bg); border-color:var(--red); }
+.g-slot-num{ font-size:11px; font-weight:900; color:var(--gold-dark); }
+.g-slot-word{ font-family:'Scheherazade','Amiri',serif; font-size:22px; font-weight:700; color:var(--ink); }
+.g-ladder-pool{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:10px; }
+.g-tile-btn{
+  padding:10px 8px; border-radius:13px; border:1.5px solid var(--gold); background:var(--gold-bg);
+  font-family:'Scheherazade','Amiri',serif; font-size:22px; font-weight:700; color:var(--green-950); cursor:pointer;
+}
+.g-tile-btn.used{ opacity:.3; cursor:default; }
+.g-confirm-btn{
+  width:100%; padding:11px; border-radius:13px; border:none; background:#ccc4ae; color:#fff;
+  font-family:inherit; font-size:13.5px; font-weight:900; cursor:pointer;
+}
+.g-confirm-btn.ready{ background:linear-gradient(135deg,var(--green-600),var(--green-800)); }
+
+/* محراب الإعراب */
+.g-verse-calligraphy{
+  font-family:'Scheherazade','Amiri',serif; font-size:27px; line-height:2.15; text-align:center; color:var(--ink); padding:4px 6px;
+}
+.g-target-token{
+  display:inline-block; background:var(--gold-bg); border:2px solid var(--gold);
+  color:var(--green-900); padding:0 10px; border-radius:12px; font-weight:700; margin:0 3px;
+}
+.g-target-token.stamped{ background:var(--correct-bg); border-color:var(--correct); color:var(--correct); }
+.g-speak-mini{
+  position:absolute; top:8px; left:8px; width:32px; height:32px; border-radius:50%;
+  border:1px solid #e2d8be; background:#fff; cursor:pointer; font-size:14px;
+}
+.g-step-indicator{ display:flex; gap:6px; margin-bottom:8px; }
+.g-step-dot{ flex:1; text-align:center; padding:5px; border-radius:10px; font-size:11px; font-weight:800; background:#efe8d5; color:var(--muted); }
+.g-step-dot.active{ background:var(--green-800); color:#fff; }
+.g-step-dot.done{ background:var(--correct-bg); color:var(--correct); }
+.g-sub-prompt{ margin:0 0 8px; font-size:12.5px; font-weight:800; color:var(--muted); }
+.g-seal-grid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+
+/* قناص اللحن */
+.g-sniper-hint{ font-size:12.5px; font-weight:800; color:var(--ruby); margin-bottom:10px; }
+.g-token-radar{ display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding:6px 0; }
+.g-radar-word{
+  font-family:'Scheherazade','Amiri',serif; font-size:25px; font-weight:700;
+  background:#fff; border:1.5px solid #dcd1b5; border-radius:12px; padding:4px 12px; cursor:pointer; color:var(--ink);
+}
+.g-radar-word.locked-bad{ background:var(--red-bg); border-color:var(--red); color:var(--red); box-shadow:0 0 0 3px rgba(220,38,38,.18); }
+.g-radar-word.safe-flash{ background:var(--correct-bg); border-color:var(--correct); }
+
+/* مطرقة الصرف */
+.g-forge-anvil{ text-align:center; }
+.g-scale-svg{ font-size:30px; line-height:1; }
+.g-forge-word{ font-family:'Scheherazade','Amiri',serif; font-size:32px; font-weight:700; color:var(--ruby); margin:4px 0 8px; }
+
+/* أزرار الخيارات */
+.g-opts-stack{ display:flex; flex-direction:column; gap:7px; }
+.g-opt-btn{
+  width:100%; text-align:right; padding:11px 13px; border-radius:13px; border:1.5px solid #dfd6bf;
+  background:#fff; font-family:inherit; font-size:13.5px; font-weight:800; color:var(--ink);
+  cursor:pointer; line-height:1.65; transition:background .15s, border-color .15s;
+}
+.g-opt-btn.g-seal-btn{ text-align:center; background:var(--gold-bg); border-color:#e2c873; }
+.g-opt-btn.correct{ background:var(--correct-bg); border-color:var(--correct); color:var(--correct); }
+.g-opt-btn.wrong{ background:var(--red-bg); border-color:var(--red); color:var(--red); }
+.g-opt-btn.eliminated{ opacity:.32; text-decoration:line-through; }
+
+.g-voice-note{ font-size:12px; color:var(--gold-dark); font-weight:800; margin:8px 0; text-align:center; }
+.g-voice-mic-btn{
+  width:100%; padding:10px; border-radius:12px; border:none;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff;
+  font-family:inherit; font-size:13px; font-weight:900; cursor:pointer;
+}
+.g-voice-mic-btn.listening{ background:var(--red); animation:pulse 1.2s infinite; }
+.g-voice-status{ font-size:12px; font-weight:800; color:var(--green-800); margin-top:6px; text-align:center; }
+
+.g-lifelines{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:11px; }
+.g-life-btn{
+  padding:7px 4px; border-radius:11px; border:1px solid #e0d6be; background:#fff;
+  font-family:inherit; font-size:10.5px; font-weight:800; color:var(--ink); cursor:pointer;
+}
+.g-life-btn:disabled{ opacity:.4; cursor:default; }
+.g-life-btn small{ color:var(--gold-dark); display:block; }
+
+.g-feedback-box{ margin-top:12px; }
+.g-hint-peek{ background:var(--gold-bg); border:1px solid var(--gold); border-radius:13px; padding:10px 12px; font-size:12.5px; line-height:1.8; }
+.g-scholarly-card{ border-radius:16px; padding:13px; border:1.5px solid #d5cbb0; background:#fff; }
+.g-scholarly-card.ok{ border-color:var(--correct); background:#f4fbf7; }
+.g-scholarly-card.bad{ border-color:#f59e0b; background:#fffbeb; }
+.g-sc-head{ font-size:14px; font-weight:900; color:var(--green-900); margin-bottom:6px; }
+.g-rankup-alert{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; padding:7px 10px; border-radius:11px; font-size:12.5px; margin-bottom:8px; text-align:center; }
+.g-sc-explain{ font-size:12.5px; line-height:1.95; color:#2b3932; margin-bottom:10px; }
+.g-next-btn{
+  width:100%; padding:11px; border-radius:12px; border:none; background:var(--green-800);
+  color:#fff; font-family:inherit; font-size:13.5px; font-weight:900; cursor:pointer;
+}
+
+.g-summary-card{ background:#fff; border:2px solid var(--gold); border-radius:22px; padding:20px 16px; text-align:center; box-shadow:var(--shadow); }
+.g-sum-crown{ font-size:48px; line-height:1.1; }
+.g-summary-card h2{ margin:8px 0 4px; font-size:19px; font-weight:900; color:var(--green-900); }
+.g-sum-pct{ font-size:42px; font-weight:900; color:var(--green-700); }
+.g-sum-sub{ font-size:12.5px; color:var(--muted); margin:4px 0 12px; }
+.g-sum-rankbox{ display:flex; justify-content:space-around; background:var(--gold-bg); border:1px solid var(--gold-light); border-radius:13px; padding:10px; font-size:12px; margin-bottom:14px; }
+.g-sum-actions{ display:flex; flex-direction:column; gap:8px; }
+.g-back-lobby-btn{ padding:11px; border-radius:13px; border:1px solid #dcd2b8; background:#fff; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+
+/* ===== المحادثة الذكية (المعلم المحلي المدمج) ===== */
+.quick-prompts{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; flex-shrink:0; scrollbar-width:none; }
+.qp-chip{
+  background:#fff; border:1px solid #dfd5bc; color:var(--green-900); padding:5px 11px;
+  border-radius:16px; font-family:inherit; font-size:11.5px; font-weight:800; white-space:nowrap; cursor:pointer; flex-shrink:0;
+}
+.chat-area{ flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:9px; padding:6px 2px; scrollbar-width:thin; }
+.bubble{ max-width:88%; padding:10px 13px; border-radius:17px; font-size:13.5px; line-height:1.9; word-break:break-word; position:relative; }
+.bubble.ai{ background:#fff; border:1px solid #e6dec9; border-bottom-right-radius:5px; align-self:flex-start; box-shadow:0 2px 8px rgba(9,56,41,.05); }
+.bubble.user{ background:linear-gradient(135deg,var(--green-600),var(--green-800)); color:#fff; border-bottom-left-radius:5px; align-self:flex-end; }
+.bubble.correction{ background:var(--gold-bg); border:1px solid var(--gold-light); }
+.bubble.scholarly{ background:var(--sapphire-bg); border:1.5px solid #bfd3fe; }
+.fusha-meter-tag{
+  display:inline-block; font-size:10.5px; font-weight:800; background:rgba(255,255,255,.2);
+  padding:1px 8px; border-radius:10px; margin-top:4px;
+}
+.bubble-tts{
+  float:left; background:var(--green-50); border:1px solid #cde7d8; border-radius:50%;
+  width:26px; height:26px; font-size:12px; cursor:pointer; margin-right:6px;
+}
+.dots{ display:inline-flex; gap:4px; padding:4px 2px; }
+.dots span{ width:7px; height:7px; border-radius:50%; background:#94a39b; animation:blink 1.2s infinite; }
+.dots span:nth-child(2){ animation-delay:.2s; } .dots span:nth-child(3){ animation-delay:.4s; }
+@keyframes blink{ 0%,80%,100%{opacity:.3;transform:translateY(0)} 40%{opacity:1;transform:translateY(-3px)} }
+
+.chat-input-row{ display:flex; align-items:center; gap:7px; padding-top:8px; border-top:1px solid #eae2ce; flex-shrink:0; }
+.chat-input-row input{ flex:1; padding:11px 13px; border-radius:22px; border:1px solid #dcd2b8; font-family:inherit; font-size:13.5px; background:#fff; }
+.send-btn{
+  width:44px; height:44px; border-radius:50%; border:none; background:var(--green-700); color:#fff;
+  display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;
+}
+.send-btn svg{ width:19px; height:19px; }
+
+/* ===== مختبر المخارج ونقاط الضعف ===== */
+.vocal-diagram-card{
+  background:#fff; border:1.5px solid #e6ddc6; border-radius:20px; padding:14px;
+  margin-bottom:14px; box-shadow:var(--shadow);
+}
+.vocal-diagram-card h3{ margin:0 0 6px; font-size:15px; font-weight:900; color:var(--green-900); }
+.vocal-flex{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.vocal-svg-box{ width:135px; height:135px; flex-shrink:0; margin:0 auto; background:var(--cream); border-radius:16px; padding:6px; border:1px solid #e5dcc5; }
+.vocal-info{ flex:1; min-width:170px; font-size:12px; line-height:1.85; }
+.letter-picker{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-top:10px; }
+.lp-btn{
+  padding:6px 0; border-radius:9px; border:1px solid #e2d9c2; background:#fffdf8;
+  font-family:'Amiri',serif; font-size:18px; font-weight:700; cursor:pointer; color:var(--ink);
+}
+.lp-btn.active{ background:var(--green-700); color:#fff; border-color:var(--green-700); }
+.lp-btn.weak-mark{ border-color:#f87171; background:#fef2f2; color:var(--red); }
+
+.stats-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px; }
+.sub-title{ font-size:14.5px; font-weight:900; color:var(--green-900); margin:14px 0 8px; }
+.bar-row{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.bar-letter{ width:82px; font-size:13px; font-weight:800; color:var(--ink); }
+.bar-track{ flex:1; height:10px; background:#ece4cf; border-radius:8px; overflow:hidden; }
+.bar-fill{ height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:8px; }
+.bar-fill.good{ background:linear-gradient(90deg,var(--green-600),var(--gold)); }
+.bar-count{ width:34px; text-align:left; font-weight:900; font-size:12.5px; }
+.empty{ font-size:12.5px; color:var(--muted); line-height:1.85; background:#fff; border:1px dashed #d8cfb2; border-radius:13px; padding:12px; }
+.drill-btn{
+  width:100%; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; border:none;
+  padding:13px; border-radius:15px; font-family:inherit; font-size:15px; font-weight:900; cursor:pointer; margin-top:12px;
+}
+.drill-area{ background:#fff; border:1.5px solid #e6ddc6; border-radius:18px; padding:16px; margin-top:12px; text-align:center; }
+.drill-word{ font-family:'Scheherazade','Amiri',serif; font-size:44px; font-weight:700; color:var(--green-900); margin:6px 0 12px; }
+.drill-feedback{ min-height:24px; font-size:13px; font-weight:800; margin-top:8px; }
+.drill-feedback.ok{ color:var(--correct); } .drill-feedback.bad{ color:var(--red); }
+
+/* ===== لوحة المفاتيح الفصيحة ===== */
+.sys-kb-banner{
+  background:linear-gradient(135deg,#0f3d2e,#195f47); color:#fff; border-radius:15px;
+  padding:10px 12px; margin-bottom:8px; flex-shrink:0; border:1px solid rgba(201,162,39,.45);
+}
+.sys-kb-banner h4{ margin:0 0 3px; font-size:12.5px; font-weight:900; color:var(--gold-light); }
+.sys-kb-banner p{ margin:0 0 7px; font-size:11px; opacity:.92; line-height:1.6; }
+.sys-kb-btns{ display:flex; gap:6px; }
+.sys-kb-btns button{
+  flex:1; padding:6px 8px; border-radius:10px; border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.15); color:#fff; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;
+}
+.sys-kb-btns button.gold{ background:var(--gold); border-color:var(--gold); color:#1a1204; }
+
+.kb-chat{
+  flex:1; min-height:110px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:8px;
+  background:#e8e0cc; border-radius:14px; margin-bottom:6px; scrollbar-width:thin;
+}
+.kb-chat-head{ background:var(--green-800); color:#fff; padding:6px 12px; border-radius:10px; font-size:11.5px; font-weight:800; }
+.kb-msg{ max-width:82%; padding:7px 11px; border-radius:13px; font-size:13px; line-height:1.75; }
+.kb-msg.me{ background:#dcf8c6; align-self:flex-end; border-bottom-left-radius:4px; }
+.kb-msg.friend{ background:#fff; align-self:flex-start; border-bottom-right-radius:4px; }
+
+.suggest-bar{
+  display:flex; gap:6px; padding:6px 8px; background:#fff; border:1px solid #e6ddc6;
+  border-radius:12px; min-height:40px; align-items:center; overflow-x:auto; margin-bottom:6px; flex-shrink:0; scrollbar-width:none;
+}
+.suggest-hint{ font-size:11px; color:var(--muted); }
+.suggest-chip{
+  background:#fff; color:#1F2124; border:1px solid #1F2124;
+  padding:5px 11px; border-radius:16px; white-space:nowrap; cursor:pointer; font-family:inherit; font-size:12px; font-weight:800; flex-shrink:0;
+}
+.suggest-chip.literary{ background:#fff; color:#1F2124; border-color:#1F2124; }
+.suggest-chip.lahn{ background:var(--red-bg); color:var(--red); border-color:#fca5a5; }
+.suggest-chip.cloud{ background:#fff; color:#1F2124; border-color:#1F2124; }
+
+.kb-input-row{ display:flex; gap:6px; margin-bottom:6px; flex-shrink:0; }
+.kb-input-row input{ flex:1; padding:10px 12px; border-radius:12px; border:1px solid #dcd2b8; font-family:inherit; font-size:14px; background:#fff; }
+.fasih-btn{
+  background:#1F2124; color:#fff; border:none;
+  padding:0 13px; border-radius:12px; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; white-space:nowrap;
+}
+
+.kb{ background:#E9EBEE; border-radius:14px; padding:6px; flex-shrink:0; }
+.kb-row{ display:flex; gap:3.5px; margin-bottom:4px; }
+.kb-row:last-child{ margin-bottom:0; }
+.kb-key{
+  flex:1; height:46px; background:#fff; border:none; border-radius:12px; box-shadow:0 1.5px 0 #C8CCD1;
+  display:flex; align-items:center; justify-content:center; font-size:16.5px; font-family:inherit; font-weight:600;
+  color:#1F2124; cursor:pointer; user-select:none; padding:0;
+}
+.kb-key.haraka{ background:#fff; color:#1F2124; font-size:18px; height:38px; }
+.kb-key:active{ background:#C9CED3; transform:translateY(1px); box-shadow:none; }
+.kb-key.wide{ flex:1.4; font-size:15px; }
+.kb-row.dense .kb-key{ font-size:14px; }
+.kb-key.kdigits{ font-size:12.5px; letter-spacing:.5px; }
+.kb-key.kback, .kb-key.kenter{ background:#1F2124; color:#fff; box-shadow:0 1.5px 0 #000; }
+.kb-key.kback:active, .kb-key.kenter:active{ background:#3a3d42; }
+.kb-key.punct{ background:#fff; color:#1F2124; }
+.kb-key.kfasih{ background:var(--kb-acc-bg, linear-gradient(135deg,#F6D77E,#E8B94A)); color:var(--kb-acc-ink, #3A2B05); font-weight:800; font-size:13px; padding:0 9px; white-space:nowrap; }
+.kb-key.space{ flex:3.6; font-size:12px; font-weight:800; color:#1F2124; }
+.kb-key.digit{ background:#fff; color:#1F2124; font-size:13.5px; height:30px; font-weight:800; }
+.kb-key.lang{ background:#D2D6DA; color:#1F2124; font-weight:900; font-size:13px; flex:1.2; }
+.kb-key.ltr-row{ flex-direction:row; }
+
+/* ===== شريط التنقل السفلي (٦ أقسام متكاملة) ===== */
+.bottom-nav{
+  flex-shrink:0; display:grid; grid-template-columns:repeat(6,1fr); background:#fff;
+  border-top:1px solid #e5dcc7; padding:5px 3px calc(5px + env(safe-area-inset-bottom));
+}
+.nav-item{
+  background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:2px;
+  padding:5px 1px; color:#829088; font-family:inherit; font-size:10px; font-weight:800;
+  cursor:pointer; border-radius:11px; white-space:nowrap;
+}
+.nav-item svg{ width:20px; height:20px; }
+.nav-item.active{ color:var(--green-800); background:var(--green-50); }
+.nav-item[data-screen="games"].active{ color:var(--gold-dark); background:var(--gold-bg); }
+
+/* ===== إشعار منبثق ===== */
+.toast{
+  position:absolute; bottom:74px; left:50%; transform:translateX(-50%) translateY(16px);
+  background:#14241e; color:#fff; padding:9px 16px; border-radius:22px; font-size:12px; font-weight:800;
+  opacity:0; pointer-events:none; transition:.28s; z-index:80; max-width:88%; text-align:center; line-height:1.65;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  /* ===== حالة التحميل (5.16): بدل الشاشة البيضاء لو تأخّر الإقلاع ===== */
+  #bootSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    background:linear-gradient(160deg,#0B3B2B,#062A1E);color:#F4EFE1;font-family:'ArefRuqaa','Amiri',serif;transition:opacity .25s ease}
+  #bootSplash.bs-hide{opacity:0;pointer-events:none}
+  #bootSplash .bs-logo{font-size:34px;letter-spacing:2px}
+  #bootSplash .bs-bar{width:120px;height:4px;border-radius:4px;background:rgba(244,239,225,.2);overflow:hidden}
+  #bootSplash .bs-bar span{display:block;width:40%;height:100%;background:#E7C86A;border-radius:4px;animation:bsSlide 1.1s ease-in-out infinite}
+  #bootSplash .bs-msg{font-size:14px;opacity:.85}
+  #bootSplash .bs-slow{font-size:12.5px;opacity:0;animation:bsFade 0s linear 5s forwards;max-width:270px;text-align:center;line-height:1.8}
+  @keyframes bsSlide{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+  @keyframes bsFade{to{opacity:.9}}
+</style>
+<link rel="stylesheet" href="css/faseeh-v5.css">
+</head>
+<body>
+<!-- حالةُ تحميلٍ واضحةٌ (5.16): تُرسَمُ قبلَ أيِّ سكربتٍ فلا شاشةَ بيضاءَ لو تأخّرَ الإقلاع -->
+<div id="bootSplash" role="status" aria-live="polite">
+  <div class="bs-logo">فَصِيح</div>
+  <div class="bs-bar"><span></span></div>
+  <div class="bs-msg">جارٍ التحميل…</div>
+  <div class="bs-slow">التحميلُ يستغرقُ وقتًا أطولَ من المعتاد… انتظرْ لحظات</div>
+</div>
+<script>
+/* مخزنٌ آمنٌ (5.16): كلُّ كتابةٍ محميّةٌ، وإن فشلت الحصةُ أو كان الوضعُ الخاصُّ مفعّلًا نُنبِّه مرّةً واحدةً بدلَ الفشلِ الصامت */
+(function(){
+  var warned = false;
+  window.faseehSaveFailed = function(){
+    if (warned) return;
+    warned = true;
+    try { if (window.toast) toast('⚠️ تعذّر حفظ التقدّم: مساحة التخزين ممتلئة أو أنت في وضع التصفح الخاص'); } catch (e) {}
+  };
+  window.faseehSetItem = function(k, v){
+    try { __RAW_SET__(k, v); return true; }
+    catch (e) { window.faseehSaveFailed(); return false; }
+  };
+  // حزامٌ ثانٍ: أيُّ كتابةٍ في التطبيقِ كلِّه (١٧ موضعًا في ملفاتٍ شتّى) تمرُّ من هنا فلا فشلَ صامت
+  try {
+    var __rawSet = localStorage.setItem.bind(localStorage);
+    window.__RAW_SET__ = function(k, v){ __rawSet(k, v); };
+    Storage.prototype.setItem = function(k, v){
+      try { __rawSet.call(this, k, v); } catch (e) { window.faseehSaveFailed && window.faseehSaveFailed(); }
+    };
+  } catch (e) { window.__RAW_SET__ = function(k, v){ localStorage.setItem(k, v); }; }
+})();
+</script>
+<div class="phone">
+
+  <!-- ===== Header ===== -->
+  <header class="app-header">
+    <div class="logo">ف</div>
+    <div class="app-title">
+      <h1>فصيح <span class="ai-chip-mini">🌐 ذكاء هجين <span data-app-ver></span></span></h1>
+      <p>ذكاء اصطناعي أونلاين ومدمج • بوصلة توجهاتك • ١٦ لعبة</p>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <button class="hdr-btn" id="muteToggleBtn" title="كتم/تشغيل المؤثرات" aria-label="كتم أو تشغيل المؤثرات">🔊</button>
+    </div>
+  </header>
+
+  <main id="mainScroll">
+
+    <!-- ================= 1. الرئيسية ================= -->
+    <section class="screen active" id="screen-home">
+      <div class="hero" style="background-image:linear-gradient(145deg,rgba(6,37,27,.91),rgba(15,104,76,.85)), url('img/feature-banner.jpg'); background-size:cover; background-position:center;">
+        <div class="hero-badges">
+          <span class="hero-badge">🌐 ذكاء اصطناعي أونلاين + محرك مدمج</span>
+          <span class="hero-badge" id="homeRankBadge">🌱 طالب لسان</span>
+        </div>
+        <h1 style="font-family:'ArefRuqaa','Amiri',serif;">دارُ الفَصاحةِ<br><span>والذَّكاءِ اللُّغَويّ <span data-app-ver></span></span></h1>
+        <p>يكتشفُ توجّهاتك الفكرية وينمّيها تلقائيًّا، ويحاورك أونلاين ومحلّيًّا، ويقدّم ١٦ لعبةً عليا في أصول اللغة والنحو والصرف والبلاغة والعروض.</p>
+      </div>
+
+      <!-- بطاقة بوصلة توجهات المستخدم والتحديث السحابي المتجدد -->
+      <div class="persona-home-card" id="personaHomeCard">
+        <div class="persona-home-top">
+          <div class="persona-emblem" id="homeOrientIcon">🧭</div>
+          <div style="flex:1;">
+            <div style="font-size:10.5px;font-weight:800;color:var(--gold-dark);">🧭 بوصلة توجّهك اللغوي والفكري الحالي</div>
+            <div style="font-size:14.5px;font-weight:900;color:var(--green-900);" id="homeOrientTitle">التُّرَاثُ وَالبَيَانُ القُرْآنِيّ</div>
+            <div style="font-size:11px;color:var(--muted);" id="homeOrientSub">يتطوّر تلقائيًّا مع حواراتك وقراءتك لتفصيل المحتوى على مقاسك</div>
+          </div>
+        </div>
+        <div id="homeDailyGem" style="font-size:11.5px;background:rgba(255,255,255,.78);padding:7px 10px;border-radius:11px;border-right:3px solid var(--gold);line-height:1.7;"></div>
+        <div class="persona-actions-row">
+          <button class="persona-btn gold" id="homeSmartUpdateBtn">🔄 تحديث وتوليد محتوى لتوجّهي</button>
+          <button class="persona-btn dark" onclick="showScreen('persona')">🧭 تخصيص بوصلة توجّهاتي</button>
+        </div>
+      </div>
+
+      <!-- بانر ميدان ألعاب علوم العربية (١٦ لعبة) -->
+      <button class="arena-promo" onclick="showScreen('games')">
+        <div class="arena-promo-icon">👑</div>
+        <div class="arena-promo-body">
+          <span class="arena-promo-tag">✨ موسّع • ١٦ لعبة تفاعلية عالية المستوى</span>
+          <h3>ميدانُ علوم العربية ومقامُ سيبويه</h3>
+          <p>أصول اللغة • الإعراب • الاشتقاق • نظم الجمل • البلاغة • بحور الشعر • سباق ٦٠ ثانية!</p>
+        </div>
+      </button>
+
+      <div class="stats-strip" id="homeStats"></div>
+
+      <button class="trk-card" onclick="FaseehReview.open()">
+        <div class="trk-icon">🧠</div>
+        <div style="flex:1;min-width:0;text-align:right;">
+          <div class="trk-title">تذكَّر يا فصيح</div>
+          <div class="trk-sub">راجِعْ الأسئلةَ التي عُرضتْ عليكَ كلَّ فترةٍ — أولًا ما أخطأتَ فيه — فتَرسُخَ معلوماتُك</div>
+        </div>
+        <div class="trk-badge" id="trkSeenCount" style="display:none;">0</div>
+      </button>
+      <style>
+        .trk-card{ display:flex; align-items:center; gap:12px; width:100%; margin-top:10px; padding:13px 14px; border-radius:16px; border:1px solid rgba(19,84,63,.14); background:linear-gradient(135deg,#fffdf6,#f4fbf3); cursor:pointer; font-family:inherit; box-shadow:0 2px 10px rgba(19,84,63,.07); text-align:right; }
+        .trk-card:active{ transform:scale(.985); }
+        .trk-icon{ width:46px; height:46px; flex:0 0 46px; display:flex; align-items:center; justify-content:center; font-size:24px; border-radius:13px; background:linear-gradient(135deg,#dcefdc,#c8e6c9); border:1px solid rgba(19,84,63,.15); }
+        .trk-title{ font-size:15.5px; font-weight:900; color:#0e4632; }
+        .trk-sub{ font-size:11px; color:#6b7f76; line-height:1.6; margin-top:2px; }
+        .trk-badge{ min-width:30px; height:30px; padding:0 8px; border-radius:10px; background:#0e4632; color:#fff; font-size:12.5px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+        .trk-ov{ position:fixed; inset:0; z-index:9999; background:rgba(10,30,22,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+        .trk-panel{ width:min(560px,100%); max-height:86vh; overflow-y:auto; background:#fdfcf7; border-radius:22px; padding:18px; box-shadow:0 18px 60px rgba(0,0,0,.35); font-family:inherit; }
+        .trk-q{ font-size:16px; font-weight:800; color:#153b2d; line-height:1.9; background:#fff; border:1px solid rgba(19,84,63,.12); border-radius:14px; padding:14px 16px; }
+        .trk-opt{ display:block; width:100%; margin-top:8px; padding:11px 14px; border-radius:13px; border:1.5px solid rgba(19,84,63,.18); background:#fff; font-size:14.5px; font-weight:700; color:#24413a; cursor:pointer; font-family:inherit; text-align:right; line-height:1.7; }
+        .trk-opt.ok{ border-color:#1d8a4e; background:#e9f9ef; color:#116a3a; }
+        .trk-opt.bad{ border-color:#c0392b; background:#fdeceb; color:#96281b; }
+        .trk-opt:disabled{ cursor:default; opacity:.85; }
+        .trk-fb{ margin-top:10px; padding:11px 14px; border-radius:13px; font-size:13px; font-weight:700; line-height:1.8; }
+        .trk-fb.good{ background:#e9f9ef; color:#116a3a; }
+        .trk-fb.err{ background:#fdeceb; color:#96281b; }
+        .trk-prog{ height:7px; border-radius:6px; background:#e7efe9; overflow:hidden; margin-bottom:12px; }
+        .trk-prog i{ display:block; height:100%; background:linear-gradient(90deg,#1d8a4e,#57a05f); border-radius:6px; }
+        .trk-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+        .trk-head h2{ font-size:18px; font-weight:900; color:#0e4632; margin:0; }
+        .trk-x{ border:none; background:#eef3ee; width:34px; height:34px; border-radius:11px; font-size:15px; cursor:pointer; color:#35544a; font-weight:900; }
+        .trk-end{ text-align:center; padding:18px 6px; }
+        .trk-end .big{ font-size:40px; }
+        .trk-end h3{ font-size:19px; font-weight:900; color:#0e4632; margin:8px 0 4px; }
+        .trk-end p{ font-size:13px; color:#5c7267; line-height:1.8; margin:0 0 14px; }
+        .trk-btn{ display:inline-block; border:none; cursor:pointer; font-family:inherit; font-weight:900; font-size:14px; padding:11px 22px; border-radius:13px; background:#0e4632; color:#fff; margin:4px; }
+        .trk-btn.ghost{ background:#eef3ee; color:#2c4f42; }
+      </style>
+
+      <div class="section-title"><span>أقسامُ التعلّمِ والممارسة</span></div>
+      <div class="modes-grid">
+        <button class="mode-card" onclick="showScreen('reading')">
+          <div class="mode-icon g1">📖</div>
+          <h3>القراءة والمحاكاة</h3>
+          <p>نصوصٌ مشكولة ومتجدّدة سحابيًّا مع تشخيص مخارج الحروف</p>
+        </button>
+        <button class="mode-card" onclick="showScreen('conversation')">
+          <div class="mode-icon g2">🌐</div>
+          <h3>المحادثة الحيّة (أونلاين + مدمج)</h3>
+          <p>معلّم ذكاء اصطناعي متّصل أونلاين يعرف توجّهك وينمّيه ويصوّبك بلطف</p>
+        </button>
+        <button class="mode-card" onclick="showScreen('weak')">
+          <div class="mode-icon g3">🎙️</div>
+          <h3>مختبر المخارج</h3>
+          <p>خريطة تشريحية تفاعلية للحروف الـ ٢٨ وتحليل نقاط ضعفك</p>
+        </button>
+        <button class="mode-card" onclick="showScreen('keyboard')">
+          <div class="mode-icon g4">⌨️</div>
+          <h3>لوحة الفصحى للهاتف</h3>
+          <p>لوحة نظام أصلية تقترح الفصحى والبلاغة داخل واتساب وفيسبوك</p>
+        </button>
+      </div>
+
+      <!-- زر مشاركة التطبيق السريعة مع الأصدقاء -->
+      <div class="lab-card" style="margin-bottom:12px;background:linear-gradient(135deg,#f1faf5,#e4f5ec);border-color:#bfe3cf;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <h3 style="margin:0 0 3px;font-size:14px;color:var(--green-900);">🤝 شاركْ «فصيح» مع أصدقائك!</h3>
+            <p style="margin:0;font-size:11.5px;color:var(--muted);">انسخْ دعوةَ التحميل المباشر أو شاركْها عبر واتساب وتيليجرام بضغطةٍ واحدة.</p>
+          </div>
+          <button class="persona-btn dark" onclick="shareAppWithFriends()" style="white-space:nowrap;padding:10px 14px;">📤 مشاركة</button>
+        </div>
+      </div>
+
+      <!-- المختبر اللغوي الفوري بمحرك الذكاء الاصطناعي المدمج -->
+      <div class="lab-card">
+        <h3>🔬 المختبرُ اللُّغويُّ الفوريّ (بالمحرك المدمج)</h3>
+        <p>اكتبْ أيَّ كلمةٍ أو جملةٍ لاختبار الميزان الصرفي والإعلال، أو الإعراب الآلي، أو التفصيح العصبي فورًا:</p>
+        <input class="lab-input" id="labInput" value="اضْطَرَبَ" placeholder="اكتب كلمة (مثل: اضطرب، مبيع، أشياء) أو جملة للإعراب...">
+        <div class="lab-btns">
+          <button class="lab-btn primary" id="labSarfBtn">⚒️ الميزان والجذر</button>
+          <button class="lab-btn" id="labIrabBtn">⚖️ إعراب الجملة</button>
+          <button class="lab-btn" id="labFasihBtn">✨ فصِّح وارتقِ</button>
+        </div>
+        <div class="lab-output" id="labOutput"></div>
+      </div>
+    </section>
+
+    <!-- ================= شاشة بوصلة توجهات المتعلم والتحديث الذكي ================= -->
+    <section class="screen" id="screen-persona">
+      <div class="screen-head">
+        <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>🧭 بوصلةُ توجّهاتك والتطوير المتجدّد</h2>
+      </div>
+
+      <p class="instruction">يتعرّفُ «فصيح» تلقائيًّا على اهتماماتك وميولك الفكرية من خلال حواراتك وقراءتك، ويمكنك أيضًا تحديدُ هدفك وتوليدُ <b>تحديثاتٍ حيّة أونلاين</b> من النصوص والألعاب المصمَّمة خصيصًا لتنمية توجّهك!</p>
+
+      <div class="lab-card" style="margin-bottom:12px;">
+        <h3 style="margin-top:0;">👤 هويّتُك وهدفُك الشخصيّ</h3>
+        <input class="lab-input" id="personaNameInput" placeholder="اسمُك الكريم (ليناديك به المعلم الذكي)..." style="margin-bottom:7px;">
+        <input class="lab-input" id="personaGoalInput" placeholder="هدفُك (مثلًا: إتقان الخطابة، كتابة الشعر، الفصاحة في العمل...)" style="margin-bottom:8px;">
+        <button class="primary-btn" id="savePersonaProfileBtn" style="margin-top:0;">💾 حفظ الهويّة والهدف الشخصي</button>
+      </div>
+
+      <h3 class="sub-title">📊 رادارُ توجّهاتك الخمسة (انقرْ أيَّ مسارٍ لمنحه الأولوية)</h3>
+      <div id="orientationsList"></div>
+
+      <div class="persona-home-card" style="margin-top:12px;">
+        <h3 style="margin:0 0 6px;font-size:14.5px;color:var(--green-900);">🔄 مركزُ التحديثِ والتوليدِ الذكيّ (أونلاين)</h3>
+        <p style="margin:0 0 9px;font-size:12px;color:var(--muted);line-height:1.7;">اضغطِ الزرَّ ليقومَ الذكاءُ الاصطناعيُّ السحابيُّ بتأليفِ <b>نصِّ قراءةٍ مشكولٍ جديد</b> + <b>مسائلِ ألعابٍ عليا جديدة</b> تدور حول توجّهك الأبرز وتعالجُ أضعفَ الحروفِ لديك!</p>
+        <button class="persona-btn gold" id="personaGenerateBtn" style="width:100%;padding:12px;font-size:13px;">🚀 ولِّدْ تحديثًا ذكيًّا مخصّصًا لتوجّهاتي الآن!</button>
+        <div id="personaUpdateLog" style="margin-top:9px;font-size:11.5px;line-height:1.75;"></div>
+      </div>
+    </section>
+
+    <!-- ================= 2. القراءة والمحاكاة الصوتية ================= -->
+    <section class="screen" id="screen-reading">
+      <div class="screen-head">
+        <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>القراءةُ والمحاكاةُ الصوتية</h2>
+      </div>
+      <p class="instruction">اقرأِ النصَّ المشكولَ بصوتٍ واضح؛ يُلوَّن السليمُ بالأخضر، وانحرافُ المخرج بالكهرماني، والخطأ بالأحمر. <b>وانقرْ أيَّ كلمةٍ</b> لكشفِ جذرها ووزنها الصرفي ونطقها البطيء!</p>
+
+      <div class="text-chips" id="textChips"></div>
+
+      <div class="reading-card">
+        <div class="reading-meta">
+          <span class="reading-level" id="readingLevel"></span>
+          <span class="reading-focus" id="readingFocus"></span>
+        </div>
+        <div class="reading-title" id="readingTitle"></div>
+        <div class="reading-text" id="readingText"></div>
+      </div>
+
+      <!-- مفتش الكلمة الصرفي والصوتي عند النقر -->
+      <div id="wordInspector" class="word-inspector hidden"></div>
+
+      <div class="reading-controls">
+        <div class="ctrl-stack">
+          <button class="ctrl-btn" id="listenBtn">🔊 النطق الفصيح</button>
+          <button class="ctrl-btn" id="listenSlowBtn">🐢 نطق بطيء للمخارج</button>
+        </div>
+        <button class="mic-btn" id="micBtn" title="ابدأ القراءة" aria-label="ابدأ القراءة بالصوت">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <div class="ctrl-stack">
+          <button class="ctrl-btn" id="resetBtn">🔄 إعادة الضبط</button>
+          <button class="ctrl-btn" id="nextTextBtn">⬅ النص التالي</button>
+        </div>
+      </div>
+
+      <div class="lang-row">
+        <label for="langSelect">بيئة التعرف الصوتي:</label>
+        <select id="langSelect">
+          <option value="ar-EG" selected>العربية (مصر)</option>
+          <option value="ar-SA">العربية الفصحى / السعودية</option>
+          <option value="ar-JO">الأردن والشام</option>
+          <option value="ar-AE">الإمارات والخليج</option>
+          <option value="ar-IQ">العراق</option>
+          <option value="ar-MA">المغرب العربي</option>
+          <option value="ar-SD">السودان</option>
+        </select>
+      </div>
+
+      <details class="fallback">
+        <summary>✍️ تجربة المحاكاة كتابيًّا (بدون ميكروفون)</summary>
+        <textarea id="typedReading" placeholder="اكتب ما قرأته هنا لاختبار خوارزمية المحاذاة الصوتية ومخارج الحروف..."></textarea>
+        <button class="primary-btn" id="checkTypedBtn">تحليل المطابقة الصوتية</button>
+      </details>
+
+      <div id="readingResult" class="result-card hidden"></div>
+    </section>
+
+    <!-- ================= 3. ميدان ألعاب علوم العربية العليا ================= -->
+    <section class="screen" id="screen-games">
+      <div class="screen-head">
+        <button class="back-btn" onclick="handleGamesBack()" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>ميدانُ علوم العربية العليا</h2>
+      </div>
+      <div id="gamesRoot"></div>
+    </section>
+
+    <!-- ================= 4. المحادثة الذكية (المعلم المحلي) ================= -->
+    <section class="screen" id="screen-conversation">
+      <div class="screen-head">
+        <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>المعلّمُ الذكيُّ المحاور</h2>
+        <button class="ctrl-btn" id="newQuestionBtn" style="padding:5px 10px;font-size:11.5px;">🔀 سؤال حواري</button>
+      </div>
+
+      <div class="quick-prompts">
+        <button class="qp-chip" data-q="ما وزن كلمة اضطراب وما جذرها؟">⚒️ وزن اضطراب؟</button>
+        <button class="qp-chip" data-q="أعرب: إن العلم نور يضيء الدرب">⚖️ أعرب جملة</button>
+        <button class="qp-chip" data-q="ما الفرق بين جلس وقعد؟">📜 الفرق بين جلس وقعد</button>
+        <button class="qp-chip" data-q="ما الفرق بين العام والسنة؟">🌾 العام والسنة</button>
+        <button class="qp-chip" data-q="ما مخرج حرف الضاد وكيف أنطقه؟">🎙️ مخرج الضاد</button>
+      </div>
+
+      <!-- شريط حالة الذكاء الاصطناعي الهجين -->
+      <div class="cloud-status-bar">
+        <span><span class="cloud-dot" id="cloudDot"></span><b id="cloudModeLabel">🌐 المحادثة الحيّة أونلاين مفعّلة</b></span>
+        <button class="ctrl-btn" id="cloudModeToggle" style="padding:4px 10px;font-size:11px;">تبديل الوضع</button>
+      </div>
+
+      <details class="fallback" style="margin-bottom:8px;">
+        <summary>☁️ اختيار منصّة الذكاء الاصطناعي (اختياري — يعمل فورًا بدون مفتاح)</summary>
+        <p style="font-size:11.5px;color:var(--muted);line-height:1.8;margin:8px 0;">افتراضيًّا يتّصل «فصيح» بسحابة ذكاء اصطناعي مجانية فورية <b>بدون أي مفتاح</b>. ويمكنك ربطُ منصّتك المفضّلة بمفتاحك الخاص، وعند انقطاع الإنترنت يعمل المحرك المدمج تلقائيًّا.</p>
+        <select id="cloudProviderSelect" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;font-family:inherit;">
+          <option value="pollinations">🌐 سحابة فصيح المجانية الفورية (بدون مفتاح — أو بمفتاح Pollinations لسرعة غير محدودة)</option>
+          <option value="gemini">Google Gemini (يتطلّب مفتاحًا)</option>
+          <option value="groq">Groq Llama 3.3 (يتطلّب مفتاحًا مجانيًّا)</option>
+          <option value="openrouter">OpenRouter (يتطلّب مفتاحًا)</option>
+          <option value="openai">OpenAI GPT (يتطلّب مفتاحًا)</option>
+        </select>
+        <input type="password" id="cloudApiKey" placeholder="API Key (للمنصّات التي تتطلّب مفتاحًا فقط)" autocomplete="off" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;direction:ltr;"><div style="font-size:10.5px;color:var(--muted);margin:-2px 0 6px;">🔒 في التطبيق يُخزَّن المفتاح مُشفَّرًا في مخزن الجهاز الآمن (AndroidKeyStore)، وفي المتصفح لا يُحفظ إطلاقًا بين الجلسات. دوِّر مفتاحك من مزوّد الخدمة كل ٦٠–٩٠ يومًا.</div>
+        <input type="text" id="cloudModel" placeholder="اسم النموذج (اختياري)" autocomplete="off" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;direction:ltr;">
+        <button class="primary-btn" id="cloudSaveBtn" style="margin-top:0;">💾 حفظ إعدادات المنصّة</button>
+      </details>
+
+      <div class="chat-area" id="chatArea"></div>
+
+      <div class="chat-input-row">
+        <button class="mic-btn small" id="convMicBtn" title="تحدّث بصوتك" aria-label="تحدّث بصوتك">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <input id="convInput" placeholder="تحدّث أو اسأل في النحو والصرف والفروق..." autocomplete="off">
+        <button class="send-btn" id="convSendBtn" title="إرسال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 5. مختبر المخارج ونقاط الضعف ================= -->
+    <section class="screen" id="screen-weak">
+      <div class="screen-head">
+        <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>مختبرُ المخارج ونقاط الضعف</h2>
+      </div>
+
+      <!-- خريطة مخارج الحروف التشريحية التفاعلية -->
+      <div class="vocal-diagram-card">
+        <h3>🫁 الخريطةُ التشريحيةُ التفاعلية لمخارج الحروف</h3>
+        <div class="vocal-flex">
+          <div class="vocal-svg-box">
+            <svg id="vocalTractSvg" viewBox="0 0 160 160" width="100%" height="100%">
+              <!-- مقطع جانبي مبسط وأنيق للجهاز النطقي -->
+              <path d="M35,25 Q85,10 125,40 Q145,65 135,115 L125,148 L75,148 L75,120 Q55,118 35,105 Z" fill="#f3e8d2" stroke="#9b8763" stroke-width="2"/>
+              <!-- التجويف الأنفي (الخيشوم) -->
+              <path id="zone-nasal" class="vt-zone" d="M42,48 Q75,32 105,52 Q85,62 45,60 Z" fill="#e5d6b8"/>
+              <!-- الحنك الأعلى واللهاة -->
+              <path d="M40,66 Q82,58 112,78" fill="none" stroke="#8a6d3b" stroke-width="3"/>
+              <!-- اللسان -->
+              <path d="M44,92 Q78,72 108,92 Q112,108 82,112 L46,104 Z" fill="#e8998d" stroke="#b85d50" stroke-width="1.5"/>
+              <!-- نقاط المخارج التفاعلية -->
+              <circle id="zone-lips" class="vt-dot" cx="38" cy="84" r="8" fill="#cbd5e1"/>
+              <circle id="zone-interdental" class="vt-dot" cx="50" cy="82" r="7.5" fill="#cbd5e1"/>
+              <circle id="zone-alveolar" class="vt-dot" cx="63" cy="73" r="8" fill="#cbd5e1"/>
+              <circle id="zone-palate" class="vt-dot" cx="82" cy="70" r="8.5" fill="#cbd5e1"/>
+              <circle id="zone-velum" class="vt-dot" cx="101" cy="76" r="8" fill="#cbd5e1"/>
+              <circle id="zone-uvula" class="vt-dot" cx="113" cy="88" r="7.5" fill="#cbd5e1"/>
+              <circle id="zone-pharynx" class="vt-dot" cx="118" cy="108" r="8" fill="#cbd5e1"/>
+              <circle id="zone-glottis" class="vt-dot" cx="114" cy="130" r="8" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <div class="vocal-info" id="makhrajDetail"></div>
+        </div>
+        <div class="letter-picker" id="letterPicker"></div>
+      </div>
+
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <h3 class="sub-title">📊 إتقانُك في علوم العربية الأربعة</h3>
+      <div id="scienceMasteryBars"></div>
+
+      <h3 class="sub-title">🎯 أكثرُ الحروف حاجةً للتمرين لديك</h3>
+      <div id="letterBars"></div>
+
+      <h3 class="sub-title">📌 كلماتٌ مسجّلة للمراجعة</h3>
+      <div id="weakWords"></div>
+
+      <button class="drill-btn" id="drillBtn">🎙️ ابدأ جلسةَ تقويمٍ صوتيٍّ مركّزة</button>
+      <div id="drillArea" class="drill-area hidden"></div>
+    </section>
+
+    <!-- ================= 6. لوحة المفاتيح الفصيحة ================= -->
+    <section class="screen" id="screen-keyboard">
+      <div class="screen-head">
+        <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <h2>لوحةُ الفُصحى الذكيّة</h2>
+      </div>
+
+      <!-- بانر تفعيل لوحة المفاتيح الحقيقية للنظام في أندرويد -->
+      <div class="sys-kb-banner" id="sysKbBanner">
+        <h4>📱 لوحة «فصيح» الحقيقية لواتساب وفيسبوك في هاتفك!</h4>
+        <p>هذا التطبيق يتضمّن أيضًا لوحة مفاتيح نظام أصلية تعمل داخل واتساب ومسنجر وتقترح الفصحى أثناء الكتابة:</p>
+        <div class="sys-kb-btns">
+          <button onclick="enableSystemKeyboard()">⚙️ ١. تفعيل من الإعدادات</button>
+          <button class="gold" onclick="pickSystemKeyboard()">⌨️ ٢. اختيار لوحة فصيح</button>
+        </div>
+      </div>
+
+      <div class="kb-chat">
+        <div class="kb-chat-head">💬 محاكاة واتساب — جرِّب كتابة العامية وانظر اقتراحات الفصحى والبلاغة</div>
+        <div id="kbMessages" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+
+      <div class="suggest-bar" id="suggestBar"></div>
+
+      <div class="kb-input-row">
+        <input id="kbInput" placeholder="اكتب مثلًا: عايز اقابلك في المكان ده بكره..." autocomplete="off">
+        <button class="fasih-btn" id="fasihBtn">فصِّح ✨</button>
+        <button class="send-btn" id="kbSendBtn" style="width:40px;height:40px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <div class="kb" id="keyboard"></div>
+    </section>
+
+  </main>
+
+  <!-- ===== شريط التنقل السفلي (٦ تبويبات) ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-screen="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-screen="reading">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>القراءة</span>
+    </button>
+    <button class="nav-item" data-screen="games">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>الألعاب</span>
+    </button>
+    <button class="nav-item" data-screen="conversation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>المحادثة</span>
+    </button>
+    <button class="nav-item" data-screen="weak">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      <span>المخارج</span>
+    </button>
+    <button class="nav-item" data-screen="keyboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M9 14h6"/></svg>
+      <span>اللوحة</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- تحميل قواعد البيانات والشبكة العصبية ومحرك الذكاء الاصطناعي والألعاب المدمجة -->
+<script src="js/faseeh-lexicon.js"></script>
+<!-- قاعدةُ بياناتِ تفصيحِ العاميةِ المنظّمة : المصدرُ الأوّلُ للاقتراح، والمداخلُ عاليةُ الثقةِ وحدَها تُفعَّل افتراضيًّا -->
+<script src="js/faseeh-dialect-db.js"></script>
+<!-- نموذجُ الشبكةِ العصبيةِ (٢٫٧ م.ب) يُحمَّلُ بعدَ أولِ رسمٍ عبرَ المحمّلِ في آخرِ الصفحة (5.16) -->
+<script src="js/faseeh-ai-engine.js"></script>
+<!-- التفصيحُ المباشرُ بالذكاءِ الاصطناعيِّ داخلَ اللوحة — بموافقةٍ صريحةٍ ولا إرسالَ قبلَها -->
+<script src="js/faseeh-fasih-ai.js"></script>
+<script src="js/faseeh-games-data.js"></script>
+<script src="js/faseeh-games-ui.js"></script>
+<script src="js/faseeh-persona-cloud.js"></script>
+<!-- بنكُ الأسئلةِ (٢٫٦ م.ب) يُحمَّلُ بعدَ أولِ رسمٍ عبرَ المحمّلِ في آخرِ الصفحة (5.16) -->
+<script src="js/faseeh-question-factory.js"></script>
+<script src="js/faseeh-accounts-cloud.js"></script>
+<script src="js/faseeh-music.js"></script>
+<script src="js/faseeh-extras.js"></script>
+<script src="js/faseeh-update.js"></script>
+<script src="js/faseeh-review.js"></script>
+  <script src="js/faseeh-v5-ui.js"></script>
+
+<script>
+/* ============================================================
+   التطبيق الرئيسي لـ «فصيح»
+   ============================================================ */
+const $  = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ============================================================
+   رقمُ الإصدار: يُقرأُ من AndroidManifest.xml وحدَه (عبرَ الجسر)،
+   فلا يُكتَبُ في الواجهةِ رقمٌ يدويٌّ يتعارضُ مع البيان.
+   ============================================================ */
+function faseehVersionName(){
+  try {
+    if (window.AndroidBridge && typeof window.AndroidBridge.appVersion === 'function') {
+      const v = JSON.parse(window.AndroidBridge.appVersion() || '{}');
+      if (v && v.name) return String(v.name);
+    }
+  } catch(e){}
+  return '';
+}
+function arDigits(s){ return String(s == null ? '' : s).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
+function paintAppVersion(){
+  const v = faseehVersionName();
+  const label = v ? arDigits(v) : '';
+  document.querySelectorAll('[data-app-ver]').forEach(el => { el.textContent = label; });
+  if (v) document.title = 'فصيح ' + label + ' | الذكاء الاصطناعي الهجين + ١٦ لعبة عليا + حسابات وموسيقى ومقامات';
+}
+window.FaseehVersionName = faseehVersionName;
+window.FaseehPaintVersion = paintAppVersion;
+window.addEventListener('load', function(){ try { paintAppVersion(); } catch(e){} });
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+function toast(msg){
+  const t = $('#toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), 3300);
+}
+window.toast = toast;
+
+function mdBold(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+}
+
+/* ---------- الإحصائيات ونقاط الضعف ---------- */
+const STATS_KEY = 'faseeh_stats_v1';
+function defaultStats(){ return { sessions:0, totalWords:0, correctWords:0, wordErrors:{}, letterErrors:{}, history:[] }; }
+function loadStats(){
+  try{ const s = JSON.parse(localStorage.getItem(STATS_KEY)); return s && typeof s === 'object' ? Object.assign(defaultStats(), s) : defaultStats(); }
+  catch(e){ return defaultStats(); }
+}
+let stats = loadStats();
+function saveStats(){ try{ faseehSetItem(STATS_KEY, JSON.stringify(stats)); }catch(e){} }
+
+function recordWordError(rawWord, specificLetter){
+  const w = String(rawWord || '').replace(/[^\u0621-\u0652]/g, '');
+  const cleanLetters = FaseehAI.normAr(w);
+  if(!cleanLetters) return;
+  stats.wordErrors[w] = (stats.wordErrors[w] || 0) + 1;
+  if(specificLetter && FaseehAI.normAr(specificLetter)){
+    const L = FaseehAI.normAr(specificLetter)[0];
+    stats.letterErrors[L] = (stats.letterErrors[L] || 0) + 2;
+  } else {
+    const hardSet = ['ض','ظ','ث','ذ','ق','ع','غ','ح','خ','ص','ط'];
+    hardSet.forEach(L => { if(cleanLetters.includes(L)) stats.letterErrors[L] = (stats.letterErrors[L] || 0) + 1; });
+  }
+}
+function overallAccuracy(){ return stats.totalWords ? Math.round(stats.correctWords / stats.totalWords * 100) : 0; }
+
+/* ---------- التنقل ودعم زر الرجوع في أندرويد ---------- */
+let currentScreen = 'home';
+function showScreen(name){
+  currentScreen = name;
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  const target = $('#screen-' + name);
+  if(target) target.classList.add('active');
+  $$('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.screen === name));
+
+  if(name === 'home') renderHomeStats();
+  if(name === 'games') FaseehGames.renderLobby();
+  if(name === 'weak') renderWeak();
+  if(name === 'persona') renderPersonaScreen();
+  if(name === 'conversation' && !convStarted) startConversation();
+}
+
+function handleGamesBack(){
+  if(window.FaseehGames && FaseehGames.isPlaying()){
+    FaseehGames.exitToLobby();
+  } else {
+    showScreen('home');
+  }
+}
+
+// استدعاء من زر الرجوع الفعلي في هاتف أندرويد
+window.onAndroidBack = function(){
+  if(currentScreen === 'games' && window.FaseehGames && FaseehGames.isPlaying()){
+    FaseehGames.exitToLobby();
+    return true;
+  }
+  if(currentScreen !== 'home'){
+    showScreen('home');
+    return true;
+  }
+  return false;
+};
+
+/* ---------- النطق الصوتي (TTS بسرعة عادية وبطيئة للتجويد اللغوي) ---------- */
+function speak(text, rate){
+  const r = rate || 0.88;
+  if(window.AndroidBridge){
+    try{
+      if(window.AndroidBridge.speakWithRate) window.AndroidBridge.speakWithRate(text, r);
+      else if(window.AndroidBridge.speak) window.AndroidBridge.speak(text);
+      return;
+    }catch(e){}
+  }
+  if(!('speechSynthesis' in window)){ toast('النطق الصوتي غير متاح في هذا المتصفح'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = r;
+  const voices = speechSynthesis.getVoices();
+  const arVoice = voices.find(v => v.lang && v.lang.startsWith('ar'));
+  if(arVoice) u.voice = arVoice;
+  speechSynthesis.speak(u);
+}
+window.speak = speak;
+
+/* ---------- التعرف الصوتي الموحّد مع دعم البدائل المتعددة (N-Best) ---------- */
+let activeRec = null;
+function isNative(){ return !!(window.AndroidBridge && window.AndroidBridge.startListening); }
+function getLang(){ const s = $('#langSelect'); return s ? s.value : 'ar-EG'; }
+
+function startRecognition(lang, opts){
+  if(isNative()){
+    window.onNativeSpeech = (text, status, altsJson) => {
+      let alts = [];
+      if(altsJson){
+        try{ alts = JSON.parse(altsJson); }catch(e){}
+      }
+      if(status === 'ok' && text){
+        opts.onFinal && opts.onFinal(text, alts);
+        if(opts.continuous && (!opts.shouldContinue || opts.shouldContinue())){
+          setTimeout(() => { try{ window.AndroidBridge.startListening(lang); }catch(e){ opts.onEnd && opts.onEnd(); } }, 350);
+        } else {
+          opts.onEnd && opts.onEnd();
+        }
+      } else {
+        opts.onError && opts.onError(status || 'cancelled');
+        opts.onEnd && opts.onEnd();
+      }
+    };
+    try{ window.AndroidBridge.startListening(lang); }catch(e){ opts.onError && opts.onError('native-error'); opts.onEnd && opts.onEnd(); }
+    return { native: true };
+  }
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ opts.onError && opts.onError('unsupported'); return null; }
+  if(activeRec){ try{ activeRec.stop(); }catch(e){} }
+  const rec = new SR();
+  rec.lang = lang;
+  rec.interimResults = true;
+  rec.continuous = !!opts.continuous;
+  rec.maxAlternatives = 5;
+  activeRec = rec;
+  rec.onresult = e => {
+    let interim = '', final = '';
+    const alts = [];
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const r = e.results[i];
+      if(r.isFinal){
+        final += r[0].transcript;
+        for(let a = 1; a < r.length; a++) alts.push(r[a].transcript);
+      } else {
+        interim += r[0].transcript;
+      }
+    }
+    if(interim && opts.onInterim) opts.onInterim(interim);
+    if(final && opts.onFinal) opts.onFinal(final, alts);
+  };
+  rec.onerror = e => { opts.onError && opts.onError(e.error); };
+  rec.onend = () => { if(activeRec === rec) activeRec = null; opts.onEnd && opts.onEnd(); };
+  try{ rec.start(); }catch(e){ opts.onError && opts.onError('start-failed'); }
+  return rec;
+}
+
+// مساعد مبسط لجولات الصوت في الألعاب
+window.startAppSpeechRecognition = function({ onResult, onError }){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!isNative() && !SR){ onError && onError('unsupported'); return; }
+  startRecognition(getLang(), {
+    continuous: false,
+    onFinal: (txt, alts) => onResult && onResult(txt, alts),
+    onError: err => onError && onError(err)
+  });
+};
+
+/* ============================================================
+   1. الشاشة الرئيسية والمختبر اللغوي الفوري
+   ============================================================ */
+function renderHomeStats(){
+  const rk = window.FaseehGames ? FaseehGames.getRankInfo() : { current:{icon:'🌱', title:'طالب لسان'} };
+  const gSt = window.FaseehGames ? FaseehGames.getState() : { xp:0 };
+  const badge = $('#homeRankBadge');
+  if(badge) badge.textContent = `${rk.current.icon} ${rk.current.title}`;
+
+  $('#homeStats').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${overallAccuracy()}%</div><div class="stat-label">دقّة النطق</div></div>
+    <div class="stat-card"><div class="stat-num">${stats.totalWords}</div><div class="stat-label">كلمة مقروءة</div></div>
+    <div class="stat-card"><div class="stat-num">${gSt.xp}</div><div class="stat-label">نقاط البيان</div></div>
+    <div class="stat-card"><div class="stat-num">${stats.sessions}</div><div class="stat-label">جلسات التدريب</div></div>
+  `;
+}
+
+function runHomeLab(mode){
+  const val = ($('#labInput').value || '').trim();
+  const out = $('#labOutput');
+  if(!val){ toast('اكتب كلمةً أو جملةً أولًا'); return; }
+
+  if(mode === 'sarf'){
+    const firstWord = val.split(/\s+/)[0];
+    const s = FaseehAI.SarfEngine.analyzeWord(firstWord);
+    if(!s) return;
+    out.innerHTML = `
+      <div><b>⚒️ تحليل كلمة «${esc(s.word)}»:</b></div>
+      <div>• <b>الجذر اللغوي:</b> (${esc(s.root)}) &nbsp;|&nbsp; <b>الميزان الصرفي:</b> <span style="color:var(--ruby);font-weight:900;">${esc(s.wazn)}</span></div>
+      <div>• <b>الصيغة والباب:</b> ${esc(s.type)}</div>
+      <div>• <b>الإعلال والإبدال:</b> ${esc(s.ilal)}</div>
+      <div>• <b>أصل المعنى (ابن فارس):</b> ${esc(s.originMeaning)}</div>
+    `;
+  } else if(mode === 'irab'){
+    const parsed = FaseehAI.NahwEngine.parseSentenceIrab(val);
+    out.innerHTML = `
+      <div><b>⚖️ الإعراب الآلي للجملة:</b></div>
+      ${parsed.map(p => `<div>• <b>${esc(p.word)}:</b> ${esc(p.irab)}</div>`).join('')}
+    `;
+  } else if(mode === 'fasih'){
+    const neural = FaseehAI.NeuralCore.predict(val);
+    const tr = FaseehAI.DialectTransformer.transformText(val);
+    const pct = Math.round(neural.fushaProb * 100);
+    out.innerHTML = `
+      <div><b>🧠 مؤشر الفصاحة العصبي:</b> <span style="color:var(--green-700);font-weight:900;">${pct}%</span></div>
+      <div>• <b>الفصحى السلسة:</b> ${esc(tr.modern)}</div>
+      <div>• <b>البيان الأدبي الرفيع:</b> <span style="color:var(--gold-dark);font-weight:800;">${esc(tr.literary)}</span></div>
+      ${tr.lahn.length ? `<div style="color:var(--red);margin-top:4px;">⚠️ <b>تنبيه نحوي/أسلوبي:</b> ${esc(tr.lahn[0].why)}</div>` : ''}
+    `;
+  }
+}
+
+/* ============================================================
+   2. وضع القراءة والمحاكاة الصوتية ومفتش الكلمات
+   ============================================================ */
+const READING_LIST = (window.FASEEH_CORPUS && window.FASEEH_CORPUS.READING_TEXTS_DB) || [];
+let readingIdx = 0;
+let readingWords = [];
+let readingStatuses = [];
+let readingDiagnostics = [];
+let readingAccum = '';
+let readingAlts = [];
+let readingListening = false;
+let readingRec = null;
+
+function renderReadingText(){
+  const t = READING_LIST[readingIdx] || { level:'المستوى ١', focus:'النطق السليم', title:'نص تدريبي', text:'الْعِلْمُ نُورٌ يُضِيءُ دَرْبَ الْحَيَاةِ.' };
+  readingWords = t.text.split(/\s+/).filter(Boolean).map(raw => ({ raw, norm: FaseehAI.normAr(raw) }));
+  readingStatuses = new Array(readingWords.length).fill(null);
+  readingDiagnostics = new Array(readingWords.length).fill(null);
+
+  $('#readingLevel').textContent = t.level;
+  $('#readingFocus').textContent = '🎯 ' + t.focus;
+  $('#readingTitle').textContent = t.title;
+  $('#readingText').innerHTML = readingWords.map((w, i) => `<span class="w" data-i="${i}">${esc(w.raw)}</span>`).join(' ');
+  $('#readingResult').classList.add('hidden');
+  $('#wordInspector').classList.add('hidden');
+  $('#typedReading').value = '';
+
+  $$('#textChips .text-chip').forEach((c, i) => c.classList.toggle('active', i === readingIdx));
+  $$('#readingText .w').forEach(el => {
+    el.addEventListener('click', () => inspectReadingWord(+el.dataset.i));
+  });
+}
+
+function inspectReadingWord(idx){
+  const wObj = readingWords[idx];
+  if(!wObj) return;
+  const sarf = FaseehAI.SarfEngine.analyzeWord(wObj.raw);
+  const diag = readingDiagnostics[idx];
+  const box = $('#wordInspector');
+  box.classList.remove('hidden');
+
+  // استخراج أبرز حرف صعب في الكلمة لعرض مخرجه
+  const normW = wObj.norm;
+  const hardOrder = ['ض','ظ','ث','ذ','ق','ع','غ','ص','ط','ح','خ','ج','ر'];
+  let makhrajHtml = '';
+  for(const L of hardOrder){
+    if(normW.includes(L) && FASEEH_CORPUS.MAKHARIJ_DB[L]){
+      const m = FASEEH_CORPUS.MAKHARIJ_DB[L];
+      makhrajHtml = `<div>🎙️ <b>مخرج ${esc(m.name)} (${L}):</b> ${esc(m.makhraj)} — <em>${esc(m.tip)}</em></div>`;
+      break;
+    }
+  }
+
+  box.innerHTML = `
+    <div class="word-inspector-head">
+      <strong>${esc(wObj.raw)}</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="ctrl-btn" onclick="speak('${esc(wObj.raw)}', 0.6)" style="padding:4px 10px;">🐢 نطق بطيء</button>
+        <button class="ctrl-btn" onclick="$('#wordInspector').classList.add('hidden')" style="padding:4px 8px;">✕</button>
+      </div>
+    </div>
+    ${diag ? `<div style="color:var(--red);font-weight:800;">⚠️ تشخيص نطقك: ${esc(diag.note)}</div>` : ''}
+    ${sarf ? `<div>⚒️ <b>الجذر:</b> (${esc(sarf.root)}) • <b>الوزن الصرفي:</b> <b>${esc(sarf.wazn)}</b> (${esc(sarf.type)})</div><div>📜 ${esc(sarf.ilal)}</div>` : ''}
+    ${makhrajHtml}
+  `;
+}
+
+function paintReading(){
+  $$('#readingText .w').forEach((el, i) => {
+    el.classList.remove('correct', 'makhraj', 'wrong');
+    if(readingStatuses[i]) el.classList.add(readingStatuses[i]);
+  });
+}
+
+function evaluateTranscript(transcript, alts, isFinal){
+  const aligned = FaseehAI.PhoneticsEngine.alignReading(readingWords, transcript, alts);
+  readingStatuses = aligned.statuses;
+  readingDiagnostics = aligned.diagnostics;
+  paintReading();
+
+  if(isFinal){
+    const attempted = aligned.correct + aligned.makhrajWarn + aligned.wrong;
+    if(attempted === 0){
+      toast('لم يُلتقط صوتٌ واضح. تأكد من إذن الميكروفون واقرأ بصوتٍ مسموع.');
+      return;
+    }
+    const weightedCorrect = aligned.correct + aligned.makhrajWarn * 0.65;
+    const acc = Math.round(weightedCorrect / attempted * 100);
+    stats.sessions++;
+    stats.totalWords += attempted;
+    stats.correctWords += aligned.correct;
+
+    const wrongWords = [];
+    const makhrajNotes = [];
+    readingStatuses.forEach((st, i) => {
+      if(st === 'wrong' || st === 'makhraj'){
+        const d = readingDiagnostics[i];
+        recordWordError(readingWords[i].raw, d && d.targetLetter);
+        wrongWords.push(readingWords[i].raw);
+        if(d && d.note && makhrajNotes.length < 4) makhrajNotes.push(`• <b>${esc(readingWords[i].raw)}</b>: ${esc(d.note)}`);
+      }
+    });
+    saveStats();
+    if(acc >= 80 && window.FaseehGames) FaseehGames.Audio.play('victory');
+    showReadingResult(acc, aligned.correct, aligned.makhrajWarn, aligned.wrong, wrongWords, makhrajNotes);
+  }
+}
+
+function showReadingResult(acc, correct, makhrajWarn, wrong, wrongWords, makhrajNotes){
+  const box = $('#readingResult');
+  box.classList.remove('hidden');
+  const msg = acc >= 90 ? 'إتقانٌ باهر! نطقك فصيحٌ نقيّ المخارج 🎉'
+            : acc >= 72 ? 'أحسنتَ الأداء! دقِّق قليلًا في الملاحظات الصوتية 👏'
+            : 'محاولةٌ طيّبة! استمع للنطق البطيء وحقِّق مخارج الحروف الملوّنة 💪';
+
+  box.innerHTML = `
+    <div class="result-score">${acc}%</div>
+    <div class="result-msg">${msg}</div>
+    <div class="result-detail">🟢 متقن: ${correct} • 🟠 انحراف مخرج: ${makhrajWarn} • 🔴 خطأ: ${wrong}</div>
+    ${makhrajNotes.length ? `<div class="diag-list"><b>🎙️ التشخيص الصوتي لمحرك المخارج:</b><br>${makhrajNotes.join('<br>')}</div>` : ''}
+    ${wrongWords.length ? `<div class="result-wrong"><b>انقرْ أيَّ كلمةٍ بالأعلى لكشف مخرجها، أو راجع:</b><br>${wrongWords.slice(0, 10).map(w => `<span class="weak-chip">${esc(w)}</span>`).join(' ')}</div>` : ''}
+    <div class="result-actions">
+      <button onclick="renderReadingText()">🔄 إعادة القراءة</button>
+      <button onclick="nextReading()">النص التالي ⬅</button>
+    </div>
+  `;
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function nextReading(){
+  readingIdx = (readingIdx + 1) % READING_LIST.length;
+  renderReadingText();
+}
+
+function toggleReadingMic(){
+  if(readingListening){
+    readingListening = false;
+    $('#micBtn').classList.remove('listening');
+    if(readingRec && readingRec.stop){ try{ readingRec.stop(); }catch(e){} }
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!isNative() && !SR){ toast('التعرف الصوتي غير مدعوم في هذا المتصفح؛ جرّب التجربة الكتابية بالأسفل.'); return; }
+  readingAccum = '';
+  readingAlts = [];
+  readingListening = true;
+  $('#micBtn').classList.add('listening');
+  toast('🎙️ أستمع لقراءتك الآن... حقِّق الحركات ومخارج الحروف');
+
+  readingRec = startRecognition(getLang(), {
+    continuous: true,
+    shouldContinue: () => readingListening,
+    onInterim: t => evaluateTranscript((readingAccum + ' ' + t).trim(), readingAlts, false),
+    onFinal: (t, alts) => {
+      readingAccum = (readingAccum + ' ' + t).trim();
+      if(alts && alts.length) readingAlts = alts;
+      evaluateTranscript(readingAccum, readingAlts, false);
+    },
+    onError: e => { if(e !== 'no-speech' && e !== 'aborted' && e !== 'cancelled') toast('تنبيه الميكروفون: ' + e); },
+    onEnd: () => {
+      readingListening = false;
+      $('#micBtn').classList.remove('listening');
+      if(readingAccum.trim()) evaluateTranscript(readingAccum, readingAlts, true);
+    }
+  });
+}
+
+/* ============================================================
+   3. المحادثة الذكية (المعلم المحلي المدمج + النطق الحيّ)
+   ============================================================ */
+let convStarted = false;
+let aiQueue = Promise.resolve();
+
+function addBubble(html, who, extraClass, plainForTts){
+  const area = $('#chatArea');
+  const div = document.createElement('div');
+  div.className = 'bubble ' + who + (extraClass ? ' ' + extraClass : '');
+  if(who === 'ai' && plainForTts){
+    const btn = document.createElement('button');
+    btn.className = 'bubble-tts';
+    btn.title = 'استمع لردّ المعلم';
+    btn.textContent = '🔊';
+    btn.addEventListener('click', () => speak(plainForTts, 0.9));
+    div.appendChild(btn);
+  }
+  const span = document.createElement('div');
+  span.innerHTML = html;
+  div.appendChild(span);
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  return div;
+}
+
+function aiSayMarkdown(mdText, extraClass){
+  const plain = String(mdText || '').replace(/[*_#`•🎯💬💡✏️📜⚖️⚒️🎙️]/g, '');
+  aiQueue = aiQueue.then(() => new Promise(res => {
+    const typing = addBubble('<span class="dots"><span></span><span></span><span></span></span>', 'ai');
+    setTimeout(() => {
+      typing.remove();
+      addBubble(mdBold(mdText), 'ai', extraClass, plain);
+      res();
+    }, 420);
+  }));
+  return aiQueue;
+}
+
+function startConversation(){
+  convStarted = true;
+  aiSayMarkdown('أهلًا ومرحبًا بك! أنا **«المعلّم فصيح»**؛ أحاورك **أونلاين** بذكاءٍ اصطناعيٍّ سحابيٍّ يعرف توجّهاتك، وأنتقل تلقائيًّا إلى **المحرك المدمج** حين ينقطع الإنترنت.\nأحاورك كما يحاور الأبُ أبناءَه بمحبّةٍ وعلم، وأجيبك فورًا عن **الإعراب، والميزان الصرفي، والجذور، والفروق اللغوية، ومخارج الحروف**!');
+  aiSayMarkdown('💬 **لنبدأ حوارَنا**: عرِّفْني بنفسك ومن أيِّ بلدٍ أنت، وما الذي حبَّبَ إليك اللغةَ العربية الفصيحة؟');
+}
+
+let chatHistory = [];
+
+function buildLocalAnalysis(userText){
+  const weakLetters = Object.entries(stats.letterErrors).sort((a,b) => b[1] - a[1]).map(e => e[0]);
+  const res = FaseehAI.HiwarTutor.generateReply(userText, weakLetters);
+  const recast = res.recastModern || '';
+  return {
+    raw: res,
+    weakLetters,
+    reply: res.scholarlyCard ? (res.scholarlyCard.badge + '\n\n' + res.scholarlyCard.body) : res.mainReply,
+    recast,
+    hasAdjustment: !!(res.corrections.length || res.lahn.length) && !!recast,
+    grammarFixes: (res.lahn || []).map(l => ({ rule: (l.science || '') + ': ' + l.said + ' ← ' + l.fusha }))
+  };
+}
+
+function handleAnswer(userText){
+  const neural = FaseehAI.NeuralCore.predict(userText);
+  const prelimPct = Math.round(neural.fushaProb * 100);
+  addBubble(`${esc(userText)}<br><span class="fusha-meter-tag">✨ مؤشر الفصاحة العصبي: ${prelimPct}%</span>`, 'user');
+  chatHistory.push({ who: 'user', text: userText });
+
+  const PC = window.FaseehPersonaCloud;
+  if(!PC || PC.getCloudConfig().mode === 'offline'){
+    if(PC) PC.observeUserUtterance(userText);
+    processLocalTutorReply(userText);
+    return;
+  }
+
+  const local = buildLocalAnalysis(userText);
+  local.raw.corrections.forEach(c => recordWordError(c.said));
+  if(local.raw.corrections.length || local.raw.lahn.length) saveStats();
+  const weakHint = local.weakLetters.slice(0, 4).join('، ');
+
+  aiQueue = aiQueue.then(async () => {
+    const typing = addBubble('<span class="dots"><span></span><span></span><span></span></span> <small style="color:var(--muted);">يفكّر المعلّم السحابي...</small>', 'ai');
+    const out = await PC.chatOnlineWithTutor(userText, chatHistory, local, weakHint, secs => {
+      const sm = typing.querySelector('small');
+      if(sm) sm.textContent = `السحابة المجانية مشغولة، سأعيد المحاولة خلال ${secs} ثانية...`;
+    });
+    typing.remove();
+    if(out.source === 'cloud'){
+      const html = mdBold(out.reply) + `<br><span class="cloud-source-tag">${esc(out.badge)}</span>`;
+      addBubble(html, 'ai', '', out.reply.replace(/[*_#`]/g, ''));
+      chatHistory.push({ who: 'ai', text: out.reply });
+      // بطاقة تقويم محلية مختصرة إن رُصد لحن أو عامية
+      if(local.raw.corrections.length || local.raw.lahn.length){
+        let corrMd = '✏️ **تقويمٌ لطيف من المحلّل المدمج:**';
+        local.raw.corrections.slice(0, 3).forEach(c => { corrMd += `\n🔹 «${c.said}» ⟵ **«${c.fusha}»**`; });
+        local.raw.lahn.slice(0, 2).forEach(l => { corrMd += `\n⚖️ «${l.said}» ⟵ **«${l.fusha}»** (${l.why})`; });
+        addBubble(mdBold(corrMd), 'ai', 'correction');
+      }
+      updateCloudStatusUI(true);
+    } else {
+      updateCloudStatusUI(false);
+      processLocalTutorReply(userText, true);
+    }
+    renderPersonaHome();
+  });
+}
+
+function processLocalTutorReply(userText, alreadyCounted){
+  const weakLetters = Object.entries(stats.letterErrors).sort((a,b) => b[1] - a[1]).map(e => e[0]);
+  const res = FaseehAI.HiwarTutor.generateReply(userText, weakLetters);
+
+  if(!alreadyCounted){
+    res.corrections.forEach(c => recordWordError(c.said));
+    if(res.corrections.length || res.lahn.length) saveStats();
+  }
+  chatHistory.push({ who: 'ai', text: res.scholarlyCard ? res.scholarlyCard.body : res.mainReply });
+
+  // إذا كان سؤالًا علميًّا في النحو أو الصرف أو الفروق أو المخارج
+  if(res.scholarlyCard){
+    aiSayMarkdown(`**${res.scholarlyCard.badge}**\n\n${res.scholarlyCard.body}`, 'scholarly');
+    return;
+  }
+
+  aiSayMarkdown(res.mainReply);
+
+  if(res.corrections.length || res.lahn.length){
+    let corrMd = '✏️ **تقويمٌ أبويٌّ لطيف وارتقاءٌ بالبيان:**\n';
+    if(res.recastModern){
+      corrMd += `• **الصياغة الفصيحة السلسة**: «${res.recastModern}»\n`;
+    }
+    if(res.recastLiterary && res.recastLiterary !== res.recastModern){
+      corrMd += `• **الصياغة الأدبية البليغة**: «${res.recastLiterary}»\n`;
+    }
+    res.corrections.slice(0, 4).forEach(c => {
+      corrMd += `\n🔹 قلتَ «${c.said}» ⟵ الأفصح **«${c.fusha}»**: ${c.why}`;
+    });
+    res.lahn.slice(0, 3).forEach(l => {
+      corrMd += `\n⚖️ **دقيقة في ${l.science}**: قلتَ «${l.said}» ⟵ الصواب **«${l.fusha}»** (${l.why})`;
+    });
+    aiSayMarkdown(corrMd, 'correction');
+  }
+
+  if(res.followUp){
+    aiSayMarkdown(res.followUp);
+  }
+}
+
+function sendConv(){
+  const v = $('#convInput').value.trim();
+  if(!v) return;
+  $('#convInput').value = '';
+  handleAnswer(v);
+}
+
+function convMic(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!isNative() && !SR){ toast('استعمل الكتابة إذا لم يتوافر الميكروفون في المتصفح'); return; }
+  const btn = $('#convMicBtn');
+  btn.classList.add('listening');
+  toast('🎙️ تحدّث الآن بالفصحى وسأحاورك وأقوّم نطقك...');
+  startRecognition(getLang(), {
+    continuous: false,
+    onFinal: t => { if(t && t.trim()) handleAnswer(t.trim()); },
+    onError: e => { if(e !== 'no-speech' && e !== 'cancelled') toast('تنبيه: ' + e); },
+    onEnd: () => btn.classList.remove('listening')
+  });
+}
+
+/* ============================================================
+   4. مختبر المخارج التشريحي ونقاط الضعف
+   ============================================================ */
+let selectedLetter = 'ض';
+
+function selectMakhrajLetter(L){
+  selectedLetter = L;
+  const db = FASEEH_CORPUS.MAKHARIJ_DB || {};
+  const info = db[L];
+  if(!info) return;
+
+  // تلوين منطقة المخرج في الرسم التشريحي SVG
+  $$('#vocalTractSvg .vt-dot, #vocalTractSvg .vt-zone').forEach(el => {
+    el.setAttribute('fill', el.classList.contains('vt-zone') ? '#e5d6b8' : '#cbd5e1');
+    el.removeAttribute('stroke');
+  });
+  const activeEl = document.getElementById('zone-' + info.zoneId);
+  if(activeEl){
+    activeEl.setAttribute('fill', '#c9a227');
+    activeEl.setAttribute('stroke', '#093829');
+    activeEl.setAttribute('stroke-width', '2.5');
+  }
+
+  $$('#letterPicker .lp-btn').forEach(b => b.classList.toggle('active', b.dataset.l === L));
+
+  $('#makhrajDetail').innerHTML = `
+    <div style="font-size:15px;font-weight:900;color:var(--green-900);">حرفُ ${esc(info.name)} (${esc(L)}) — <span style="color:var(--gold-dark);">${esc(info.zone)}</span></div>
+    <div><b>• المخرج:</b> ${esc(info.makhraj)}</div>
+    <div><b>• الصفات:</b> ${info.sifat.map(esc).join(' • ')}</div>
+    <div><b>• العلاج العملي:</b> ${esc(info.tip)}</div>
+    <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;">
+      ${info.drill.slice(0, 5).map(dw => `<button class="qp-chip" onclick="speak('${esc(dw)}', 0.65)">🔊 ${esc(dw)}</button>`).join('')}
+    </div>
+  `;
+}
+
+function renderLetterPicker(){
+  const db = FASEEH_CORPUS.MAKHARIJ_DB || {};
+  const letters = Object.keys(db);
+  $('#letterPicker').innerHTML = letters.map(L => {
+    const isWeak = (stats.letterErrors[L] || 0) > 0;
+    return `<button class="lp-btn ${L === selectedLetter ? 'active' : ''} ${isWeak ? 'weak-mark' : ''}" data-l="${L}">${L}</button>`;
+  }).join('');
+  $$('#letterPicker .lp-btn').forEach(b => b.addEventListener('click', () => selectMakhrajLetter(b.dataset.l)));
+  selectMakhrajLetter(selectedLetter);
+}
+
+function renderWeak(){
+  renderLetterPicker();
+  const acc = overallAccuracy();
+  $('#statsGrid').innerHTML = `
+    <div class="stat-card"><div class="stat-num">${stats.totalWords}</div><div class="stat-label">كلمة مقروءة</div></div>
+    <div class="stat-card"><div class="stat-num">${acc}%</div><div class="stat-label">دقّة النطق</div></div>
+    <div class="stat-card"><div class="stat-num">${FaseehGames.getState().xp}</div><div class="stat-label">رصيد البيان</div></div>
+    <div class="stat-card"><div class="stat-num">${Object.keys(stats.wordErrors).length}</div><div class="stat-label">مفردات للمراجعة</div></div>
+  `;
+
+  // أشرطة إتقان العلوم الأربعة
+  const sciences = [
+    { name: '🎙️ النطق', val: acc },
+    { name: '📜 الأصول', val: FaseehGames.masteryPct('usul') },
+    { name: '⚖️ النحو',  val: FaseehGames.masteryPct('nahw') },
+    { name: '⚒️ الصرف',  val: FaseehGames.masteryPct('sarf') },
+    { name: '💎 البلاغة', val: FaseehGames.masteryPct('balagha') }
+  ];
+  $('#scienceMasteryBars').innerHTML = sciences.map(s => `
+    <div class="bar-row">
+      <span class="bar-letter">${s.name}</span>
+      <div class="bar-track"><div class="bar-fill good" style="width:${s.val}%"></div></div>
+      <span class="bar-count" style="color:var(--green-800);">${s.val}%</span>
+    </div>
+  `).join('');
+
+  const letters = Object.entries(stats.letterErrors).sort((a,b) => b[1] - a[1]).slice(0, 6);
+  const max = letters.length ? letters[0][1] : 1;
+  const db = FASEEH_CORPUS.MAKHARIJ_DB || {};
+  $('#letterBars').innerHTML = letters.length
+    ? letters.map(([L, c]) => `
+      <div class="bar-row" onclick="selectMakhrajLetter('${L}')" style="cursor:pointer;">
+        <span class="bar-letter">${L} <small>(${db[L] ? db[L].name : ''})</small></span>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c / max * 100)}%"></div></div>
+        <span class="bar-count" style="color:var(--red);">${c}</span>
+      </div>`).join('')
+    : '<p class="empty">لم تُسجَّل عثراتٌ صوتية بعد. اقرأ من قسم «القراءة» أو انقر أي حرفٍ في الخريطة أعلاه لسماع أمثلته.</p>';
+
+  const words = Object.entries(stats.wordErrors).sort((a,b) => b[1] - a[1]).slice(0, 12);
+  $('#weakWords').innerHTML = words.length
+    ? words.map(([w, c]) => `<span class="weak-chip" onclick="speak('${esc(w)}', 0.65)" style="cursor:pointer;">🔊 ${esc(w)} <small>×${c}</small></span>`).join(' ')
+    : '<p class="empty">سجلّك خالٍ من الكلمات المتعثرة حاليًّا!</p>';
+}
+
+let drillWords = [], drillIdx = 0, drillCorrect = 0;
+function startDrill(){
+  const db = FASEEH_CORPUS.MAKHARIJ_DB || {};
+  const weakLetters = Object.entries(stats.letterErrors).sort((a,b) => b[1] - a[1]).map(e => e[0]);
+  const pool = [];
+  weakLetters.forEach(L => { if(db[L]) pool.push(...db[L].drill); });
+  Object.keys(stats.wordErrors).forEach(w => pool.push(w));
+  if(!pool.length && db[selectedLetter]) pool.push(...db[selectedLetter].drill);
+  drillWords = [...new Set(pool)].sort(() => Math.random() - 0.5).slice(0, 8);
+  drillIdx = 0; drillCorrect = 0;
+  const area = $('#drillArea');
+  area.classList.remove('hidden');
+  showDrillWord();
+  area.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showDrillWord(){
+  const area = $('#drillArea');
+  if(drillIdx >= drillWords.length){
+    area.innerHTML = `
+      <div style="font-size:15px;font-weight:900;color:var(--green-900);margin-bottom:10px;">
+        أتممتَ الجلسة! أصبتَ في ${drillCorrect} من ${drillWords.length} مفردات 🎉
+      </div>
+      <button class="primary-btn" onclick="startDrill()">جلسة جديدة</button>`;
+    return;
+  }
+  const w = drillWords[drillIdx];
+  area.innerHTML = `
+    <div style="font-size:12px;font-weight:800;color:var(--muted);">المفردة ${drillIdx + 1} من ${drillWords.length}</div>
+    <div class="drill-word">${esc(w)}</div>
+    <div style="display:flex;justify-content:center;gap:10px;align-items:center;">
+      <button class="ctrl-btn" onclick="speak('${esc(w)}', 0.6)">🐢 اسمعها ببطء</button>
+      <button id="drillMic" class="mic-btn small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></button>
+    </div>
+    <div id="drillFeedback" class="drill-feedback"></div>
+  `;
+  $('#drillMic').addEventListener('click', drillListen);
+}
+
+function drillListen(){
+  const target = drillWords[drillIdx];
+  const btn = $('#drillMic');
+  btn.classList.add('listening');
+  startRecognition(getLang(), {
+    continuous: false,
+    onFinal: (t, alts) => {
+      const aligned = FaseehAI.PhoneticsEngine.alignReading([{ raw: target, norm: FaseehAI.normAr(target) }], t, alts);
+      const ok = aligned.correct === 1;
+      stats.totalWords++;
+      if(ok){ drillCorrect++; stats.correctWords++; FaseehGames.Audio.play('correct'); }
+      else recordWordError(target);
+      saveStats();
+      const fb = $('#drillFeedback');
+      if(fb){
+        const diagNote = aligned.diagnostics[0] && aligned.diagnostics[0].note ? ' — ' + aligned.diagnostics[0].note : '';
+        fb.textContent = ok ? '✅ نطقٌ متقنٌ سليم المخرج!' : `❌ سمعتُ «${t}»${diagNote}`;
+        fb.className = 'drill-feedback ' + (ok ? 'ok' : 'bad');
+      }
+      setTimeout(() => { drillIdx++; showDrillWord(); }, 1800);
+    },
+    onEnd: () => btn.classList.remove('listening')
+  });
+}
+
+/* ============================================================
+   5. لوحة المفاتيح الفصيحة (المحاكي + تفعيل لوحة النظام في أندرويد)
+   ============================================================ */
+function enableSystemKeyboard(){
+  if(window.AndroidBridge && window.AndroidBridge.openKeyboardSettings){
+    window.AndroidBridge.openKeyboardSettings();
+  } else {
+    toast('هذه الميزة تعمل مباشرةً داخل تطبيق الأندرويد المثبّت (faseeh.apk) لتفعيل لوحة فصيح في واتساب وفيسبوك!');
+  }
+}
+function pickSystemKeyboard(){
+  if(window.AndroidBridge && window.AndroidBridge.showKeyboardPicker){
+    window.AndroidBridge.showKeyboardPicker();
+  } else {
+    toast('ثبّت ملف faseeh.apk على هاتفك لاختيار «لوحة فصيح الذكية» لوحةً رسميةً للهاتف!');
+  }
+}
+
+const HARAKAT_ROW = ['َ','ً','ُ','ٌ','ِ','ٍ','ْ','ّ'];
+const KB_DIGITS_EN = ['1','2','3','4','5','6','7','8','9','0'];
+const KB_DIGITS_AR = ['١','٢','٣','٤','٥','٦','٧','٨','٩','٠'];
+const KB_LAYOUTS = {
+  ar: {
+    dir: 'ltr', space: 'مسافة',
+    // لوحةُ جوجلِ الحقيقيةُ على الهاتف (قرارُ المالكِ ٣/١٢/٢٠٢٦): الصفُّ الأخيرُ ع ط ظ ذ د ز ر و ى ة أ
+    // والهمزاتُ (ئ ء ؤ) بضغطٍ مطوَّلٍ على ا/أ/و/ى كما في جوجل، و«لا» تُكتبُ ل+ا فتتصلُّ تلقائيًّا
+    rows: [
+      ['ض','ص','ث','ق','ف','غ','ع','ه','خ','ح','ج'],
+      ['ش','س','ي','ب','ل','ا','ت','ن','م','ك','ط'],
+      ['ع','ط','ظ','ذ','د','ز','ر','و','ى','ة','أ']
+    ]
+  },
+  en: {
+    dir: 'ltr', space: 'English',
+    rows: [
+      ['q','w','e','r','t','y','u','i','o','p'],
+      ['a','s','d','f','g','h','j','k','l'],
+      ['z','x','c','v','b','n','m']
+    ]
+  }
+};
+/* الترتيبُ الكلاسيكيُّ المعتمدُ سابقًا (خيارُ الترجيعِ — قرارُ المالكِ ٥.٢١) */
+const KB_ROWS_CLASSIC = ['ئ','ء','ؤ','ر','لا','ى','ة','و','ز','ظ','د'];
+let kbLang = 'ar';
+
+/* ===== إعدادات لوحة الكتابة (نمط شاومي) — تفضيلات + ثيمات ليلية ===== */
+const KB_PREFS_KEY = 'faseeh_kb_prefs_v2';
+const KB_DEFAULTS = { sound: true, vibe: true, digits: true, harakat: true, suggest: true, mode: 'auto', nightTheme: 'slate', digitStyle: 'en', rowGboard: true };
+function kbPrefs(){
+  // ترقيةُ v1→v2 (الإصدار ٥.١٥): نحملُ تخصيصاتِ المستخدمِ الشخصيةَ ونفرضُ الهيئةَ الجديدةَ: صفُ التشكيلِ ظاهرٌ + أرقامٌ إنجليزيةٌ 123
+  try {
+    const cur = JSON.parse(localStorage.getItem(KB_PREFS_KEY) || 'null');
+    if (cur) { try { localStorage.removeItem('faseeh_kb_prefs_v1'); } catch(e){} return Object.assign({}, KB_DEFAULTS, cur); }
+    const old = JSON.parse(localStorage.getItem('faseeh_kb_prefs_v1') || 'null');
+    if (old && !old.__m2) {
+      const m = Object.assign({}, KB_DEFAULTS, old, { harakat: true, digitStyle: 'en', __m2: true });
+      faseehSetItem(KB_PREFS_KEY, JSON.stringify(m));
+      // المفتاحُ القديمُ يُحذَفُ بعد الترقيةِ الناجحةِ حتى لا يبقى نسخةً ثانيةً من الحقيقةِ (تدقيقٌ بسيط)
+      try { localStorage.removeItem('faseeh_kb_prefs_v1'); } catch(e){}
+      return m;
+    }
+    try { localStorage.removeItem('faseeh_kb_prefs_v1'); } catch(e){}
+  } catch(e){}
+  return Object.assign({}, KB_DEFAULTS);
+}
+function setKbPrefs(p){
+  try { faseehSetItem(KB_PREFS_KEY, JSON.stringify(p)); } catch(e) { window.faseehSaveFailed && window.faseehSaveFailed(); }
+  pushKbPrefsToNative(p);
+  // مزامنةٌ فعليةٌ إلى لوحةِ النظامِ عبرَ الجسرِ (تدقيقُ #7 و#13) — تُطبَّقُ على اللوحتينِ حقًّا
+  applyKbTheme();
+  renderKeyboard();
+}
+// دفعُ التفضيلاتِ إلى لوحةِ النظامِ عندَ كلِّ تغييرٍ وعندَ الإقلاعِ (تدقيقُ #13)
+function pushKbPrefsToNative(p){
+  try { if (window.AndroidBridge && window.AndroidBridge.setKbPrefs) window.AndroidBridge.setKbPrefs(JSON.stringify(p)); } catch(e){}
+}
+window.addEventListener('load', function(){ try { pushKbPrefsToNative(kbPrefs()); } catch(e){} });
+const KB_NIGHT_THEMES = {
+  slate:  { name:'رمادي ليلي',  bg:'#17191C', key:'#26292E', ink:'#E8EAED', shadow:'#0C0D0F', digBg:'#1E2125', digInk:'#B9C0C7', specBg:'#3A3E44', specInk:'#E8EAED', accBg:'#3A3E44', accInk:'#FFFFFF', act:'#33373D' },
+  amoled: { name:'أسود نقي',    bg:'#000000', key:'#141414', ink:'#F2F2F2', shadow:'#000000', digBg:'#111111', digInk:'#BDBDBD', specBg:'#222222', specInk:'#F2F2F2', accBg:'#222222', accInk:'#FFFFFF', act:'#1E1E1E' },
+  blue:   { name:'أزرق ليلي',   bg:'#0F1622', key:'#1B2637', ink:'#DCE6F5', shadow:'#080D15', digBg:'#16202F', digInk:'#A9BDD6', specBg:'#24314A', specInk:'#DCE6F5', accBg:'#24314A', accInk:'#FFFFFF', act:'#22304A' },
+  green:  { name:'أخضر ليلي',   bg:'#0E1613', key:'#17251E', ink:'#D9EADC', shadow:'#070D0A', digBg:'#141F19', digInk:'#A9C4B2', specBg:'#1F3128', specInk:'#D9EADC', accBg:'#1F3128', accInk:'#FFFFFF', act:'#1E2F26' },
+  purple: { name:'بنفسجي ليلي', bg:'#150F22', key:'#221A38', ink:'#E6DCF8', shadow:'#0B0713', digBg:'#1C1530', digInk:'#C0B2E0', specBg:'#2C2248', specInk:'#E6DCF8', accBg:'#2C2248', accInk:'#FFFFFF', act:'#2A2044' }
+};
+const KB_VARS = ['--kb-bg','--kb-key','--kb-ink','--kb-shadow','--kb-dig-bg','--kb-dig-ink','--kb-spec-bg','--kb-spec-ink','--kb-acc-bg','--kb-acc-ink','--kb-act'];
+function applyKbTheme(){
+  const p = kbPrefs();
+  const night = p.mode === 'dark' || (p.mode !== 'light' && p.mode === 'auto' && document.documentElement.classList.contains('night'));
+  const r = document.documentElement.style;
+  const t = night ? (KB_NIGHT_THEMES[p.nightTheme] || KB_NIGHT_THEMES.slate) : null;
+  if (t) {
+    const m = { '--kb-bg': t.bg, '--kb-key': t.key, '--kb-ink': t.ink, '--kb-shadow': t.shadow, '--kb-dig-bg': t.digBg, '--kb-dig-ink': t.digInk, '--kb-spec-bg': t.specBg, '--kb-spec-ink': t.specInk, '--kb-acc-bg': t.accBg, '--kb-acc-ink': t.accInk, '--kb-act': t.act };
+    Object.keys(m).forEach(k => r.setProperty(k, m[k]));
+  } else {
+    KB_VARS.forEach(k => r.removeProperty(k));
+  }
+}
+window.FaseehApplyKbTheme = applyKbTheme;
+
+function renderKeyboard(){
+  const kb = $('#keyboard');
+  const P = kbPrefs();
+  const L = KB_LAYOUTS[kbLang];
+  const digits = (P.digitStyle === 'ar') ? KB_DIGITS_AR : KB_DIGITS_EN;
+  let html = '';
+  if(P.digits) html += `<div class="kb-row" dir="ltr">${digits.map(d => `<button class="kb-key digit" data-k="${digits.indexOf(d) < KB_DIGITS_EN.length ? KB_DIGITS_EN[digits.indexOf(d)] : d}">${d}</button>`).join('')}</div>`;
+  if(kbLang === 'ar' && P.harakat){
+    // نعرضُ الحركةَ على حاملٍ «ـ» لتظهرِ بوضوحٍ في وسطِ المفتاح — والترتيب من اليسار مثل جوجل
+    html += `<div class="kb-row" dir="ltr">${HARAKAT_ROW.map(h => `<button class="kb-key haraka" data-k="${h}">\u0640${h}</button>`).join('')}</div>`;
+  }
+  // صفوف الحروف بترتيب لوحة جوجل الحقيقية على الهاتف — أو الكلاسيكيُّ المُترجَّعُ من إعداداتِ اللوحةِ (قرارُ المالكِ ٥.٢١)
+  const rowsEff = (kbLang === 'ar' && P.rowGboard === false) ? [L.rows[0], L.rows[1], KB_ROWS_CLASSIC] : L.rows;
+  rowsEff.forEach((row, ri) => {
+    const keys = row.map(k => `<button class="kb-key" data-k="${k}">${k}</button>`).join('');
+    const del = (ri === L.rows.length - 1) ? `<button class="kb-key kback" data-k="back" title="حذف">⌫</button>` : '';
+    // صفٌّ بـ١٢ حرفًا (+⌫) يضيقُ فيه المفتاح، فنصغّرُ الخطَّ ليبقى مرتّبًا
+    html += `<div class="kb-row${row.length >= 12 ? ' dense' : ''}" dir="${L.dir}">${keys}${del}</div>`;
+  });
+  // الصف السفلي بترتيب لوحة جوجل: تبديل الأرقام • لغة • فاصلة • مسافة • نقطة • إعدادات • إرسال
+  const numToggleLabel = (P.digitStyle === 'ar') ? '123' : '؟٣٢١';
+  html += `<div class="kb-row">
+    <button class="kb-key lang kdigits" data-k="digits" title="تبديل نمط الأرقام">${numToggleLabel}</button>
+    <button class="kb-key lang" data-k="lang" title="تبديل اللغة">${kbLang === 'ar' ? 'EN' : 'ع'}</button>
+    <button class="kb-key punct" data-k="${kbLang === 'ar' ? '،' : ','}">${kbLang === 'ar' ? '،' : ','}</button>
+    <button class="kb-key space" data-k=" ">${L.space}</button>
+    <button class="kb-key punct" data-k=".">.</button>
+    <button class="kb-key kfasih" data-k="gemini" title="فصِّحِ نصَّكَ عبرَ جيميناي فلاش">✦ فصح</button>
+    <button class="kb-key kset" data-k="settings" title="إعدادات اللوحة">⚙</button>
+    <button class="kb-key wide kenter" data-k="enter">⏎</button>
+  </div>`;
+  kb.innerHTML = html;
+  kb.querySelectorAll('.kb-key').forEach(b => b.addEventListener('click', () => kbPress(b.dataset.k)));
+  /* الهمزاتُ بضغطٍ مطوَّلٍ كما في لوحة جوجل الحقيقية (قرارُ المالكِ): ا→أ إ آ ء • أ→إ آ ء • و→ؤ • ى→ئ */
+  const KB_ALTS = { 'ا': ['أ','إ','آ','ء'], 'أ': ['إ','آ','ء'], 'و': ['ؤ'], 'ى': ['ئ'] };
+  let altPop = null, altDocHandler = null, altSuppress = false;
+  const closeAltPop = () => {
+    if (altPop) { altPop.remove(); altPop = null; }
+    if (altDocHandler) { document.removeEventListener('pointerdown', altDocHandler, true); altDocHandler = null; }
+  };
+  const showAltPop = (key, alts) => {
+    closeAltPop();
+    const r = key.getBoundingClientRect();
+    const pop = document.createElement('div');
+    pop.style.cssText = 'position:fixed;z-index:99999;display:flex;gap:6px;padding:7px;border-radius:14px;background:#FFFFFF;border:1px solid #D8DCDF;box-shadow:0 10px 26px rgba(0,0,0,.22);';
+    alts.forEach(a => {
+      const ab = document.createElement('button');
+      ab.type = 'button';
+      ab.textContent = a;
+      ab.style.cssText = 'min-width:46px;height:46px;border:0;border-radius:10px;background:#F3F1EA;font-size:20px;font-weight:800;color:#1F2124;cursor:pointer;';
+      ab.addEventListener('click', ev => { ev.stopPropagation(); closeAltPop(); kbPress(a); });
+      pop.appendChild(ab);
+    });
+    document.body.appendChild(pop);
+    const pw = pop.offsetWidth;
+    let left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(6, Math.min(left, window.innerWidth - pw - 6));
+    pop.style.left = left + 'px';
+    pop.style.top = Math.max(6, r.top - pop.offsetHeight - 6) + 'px';
+    altPop = pop;
+    altDocHandler = e => { if (!altPop || !altPop.contains(e.target)) closeAltPop(); };
+    document.addEventListener('pointerdown', altDocHandler, true);
+  };
+  kb.querySelectorAll('.kb-key').forEach(b => {
+    const alts = KB_ALTS[b.dataset.k];
+    if (!alts) return;
+    let t = null;
+    b.addEventListener('pointerdown', () => { t = setTimeout(() => { t = null; showAltPop(b, alts); altSuppress = true; }, 330); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, () => { if (t) { clearTimeout(t); t = null; } }));
+  });
+  document.addEventListener('click', e => {
+    if (altSuppress && altPop) { altSuppress = false; e.stopPropagation(); e.preventDefault(); return; }
+    altSuppress = false;
+  }, { capture: true });
+  const sb = document.getElementById('suggestBar');
+  if (sb) sb.style.display = P.suggest ? '' : 'none';
+}
+
+function kbPress(k){
+  const P = kbPrefs();
+  if(P.sound && window.FaseehGames && FaseehGames.Audio) { try { FaseehGames.Audio.play('tap'); } catch(e){} }
+  if(P.vibe && navigator.vibrate) { try { navigator.vibrate(8); } catch(e){} }
+  if(k === 'settings'){ openKbSettings(); return; }
+  if(k === 'gemini'){
+    // التفصيحُ المباشرُ داخلَ اللوحة (بموافقةٍ صريحة)، والنسخُ وجيميناي خطةٌ بديلةٌ عندَ الفشل
+    if(window.FaseehFasihAI && typeof FaseehFasihAI.transformInPanel === 'function') FaseehFasihAI.transformInPanel();
+    else openGeminiFasihLegacy();
+    return;
+  }
+  if(k === 'lang'){
+    kbLang = kbLang === 'ar' ? 'en' : 'ar';
+    renderKeyboard();
+    updateSuggestions();
+    return;
+  }
+  if(k === 'digits'){
+    const p2 = kbPrefs();
+    p2.digitStyle = p2.digitStyle === 'ar' ? 'en' : 'ar';
+    setKbPrefs(p2);
+    return;
+  }
+  const input = $('#kbInput');
+  // الإدراجُ والحذفُ عندَ المؤشِّرِ لا في نهايةِ النصِّ (تدقيقُ #11)
+  const ss = (input.selectionStart == null) ? input.value.length : input.selectionStart;
+  const se = (input.selectionEnd == null) ? ss : input.selectionEnd;
+  if(k === 'back'){
+    if(ss !== se){ input.value = input.value.slice(0, ss) + input.value.slice(se); try{ input.setSelectionRange(ss, ss); }catch(e){} }
+    else if(ss > 0){ input.value = input.value.slice(0, ss - 1) + input.value.slice(ss); try{ input.setSelectionRange(ss - 1, ss - 1); }catch(e){} }
+  }
+  else if(k === 'enter'){ sendKb(); return; }
+  else {
+    const arIdx = KB_DIGITS_AR.indexOf(k);
+    const ch = (arIdx >= 0) ? KB_DIGITS_EN[arIdx] : k;
+    input.value = input.value.slice(0, ss) + ch + input.value.slice(se);
+    try{ input.setSelectionRange(ss + ch.length, ss + ch.length); }catch(e){}
+  }
+  updateSuggestions();
+}
+
+/* ===== الخطةُ البديلةُ لزرِّ «فصح» (السلوكُ القديم): نسخُ النصِّ وفتحُ جيميناي =====
+   صارت خطةً بديلةً: تُستدعى تلقائيًّا إذا تعذّر التفصيحُ المباشرُ، أو إذا أوقف المستخدمُ
+   الميزةَ من الإعدادات، أو رفض الموافقةَ الصريحة. ===== */
+const GEMINI_URL = 'https://gemini.google.com/app';
+function openGeminiFasihLegacy(textArg){
+  const input = $('#kbInput');
+  const txt = String(textArg != null ? textArg : ((input && input.value) || '')).trim();
+  const go = () => {
+    if (window.AndroidBridge && window.AndroidBridge.openExternal) { try { window.AndroidBridge.openExternal(GEMINI_URL); return; } catch(e){} }
+    try { const w = window.open(GEMINI_URL, '_blank'); if (!w) location.href = GEMINI_URL; }
+    catch(e){ location.href = GEMINI_URL; }
+    toast(txt ? 'نُسِخَ نصُّكَ ✓ الصِقْهُ في جيميناي واطلُبْ فصيحَه' : 'افتحْ جيمينايَ والصِقْ نصَّكَ واطلُبْ فصيحَه');
+  };
+  if (!txt) { go(); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(go).catch(() => go());
+  else {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    } catch(e){}
+    go();
+  }
+}
+window.openGeminiFasihLegacy = openGeminiFasihLegacy;
+
+/* ===== نافذة إعدادات اللوحة (نمط لوحات شاومي) ===== */
+function openKbSettings(){
+  let ov = document.querySelector('.v5-overlay[data-kbset]');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.className = 'v5-overlay';
+    ov.setAttribute('data-kbset', '1');
+    ov.addEventListener('click', e => { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+  }
+  const P = kbPrefs();
+  const seg = (val, label) => `<button data-mode="${val}" style="flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ${P.mode===val?'#1F2124':'transparent'};background:${P.mode===val?'#E8B94A':'rgba(255,255,255,.08)'};color:${P.mode===val?'#1F2124':'inherit'};">${label}</button>`;
+  const themeCard = (tid, t) => {
+    const sel = P.nightTheme === tid;
+    return `<button data-theme="${tid}" style="flex:1;min-width:100px;background:${t.bg};border:2px solid ${sel?'#E8B94A':'rgba(255,255,255,.15)'};border-radius:12px;padding:9px 6px;">
+      <span style="display:inline-flex;gap:3px;">
+        <span style="width:17px;height:24px;border-radius:4px;background:${t.key};color:${t.ink};font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">ض</span>
+        <span style="width:17px;height:24px;border-radius:4px;background:${t.key};color:${t.ink};font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">ص</span>
+        <span style="width:17px;height:24px;border-radius:4px;background:${t.accBg};color:${t.accInk};font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;">⌫</span>
+      </span>
+      <div style="color:${t.ink};font-size:11px;font-weight:900;margin-top:5px;">${t.name}${sel?' ✓':''}</div>
+    </button>`;
+  };
+  const tog = (key, label, desc) => `<button data-tog="${key}" style="display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;">
+      <span style="text-align:right;"><b style="font-size:13px;">${label}</b><br><span style="font-size:10.5px;color:var(--muted,#5A6A60);">${desc}</span></span>
+      <span style="font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:${P[key]?'#E7F3EA':'#F3DEDE'};color:${P[key]?'#1B5E36':'#8B2E2E'};">${P[key]?'✓ مُفعَّل':'✗ مُعطَّل'}</span>
+    </button>`;
+  const aiOn = !!(window.FaseehFasihAI && window.FaseehFasihAI.isEnabled());
+  const aiTog = () => `<button data-ai="1" style="display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;">
+      <span style="text-align:right;"><b style="font-size:13px;">🤖 التفصيح المباشر بالذكاء الاصطناعي</b><br><span style="font-size:10.5px;color:var(--muted,#5A6A60);">يرسل نصَّ خانة الكتابة إلى خدمة مجانية بلا مفتاح ويعيده فصيحًا في الخانة نفسها — ولا يرسل شيئًا بغير ضغط «فصح»</span></span>
+      <span style="font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:${aiOn?'#E7F3EA':'#F3DEDE'};color:${aiOn?'#1B5E36':'#8B2E2E'};">${aiOn?'✓ مُفعَّل':'✗ مُعطَّل'}</span>
+    </button>`;
+  ov.innerHTML = `<div class="v5-sheet">
+    <button class="v5-close">✕</button>
+    <h2>⚙️ إعدادات لوحة الكتابة</h2>
+    <p class="sub">خصِّص اللوحة كما تحب — تُحفظ إعداداتك تلقائيًّا وتُطبَّق فورًا.</p>
+    <div style="font-weight:900;margin-top:10px;">🎨 وضع اللوحة</div>
+    <div style="display:flex;gap:6px;margin-top:6px;">${seg('auto','🌙 تلقائي مع التطبيق')}${seg('light','☀️ فاتح دائمًا')}${seg('dark','🌑 داكن دائمًا')}</div>
+    <div style="font-weight:900;margin-top:14px;">🌙 ثيمات الوضع الداكن</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">${Object.keys(KB_NIGHT_THEMES).map(t => themeCard(t, KB_NIGHT_THEMES[t])).join('')}</div>
+    <div style="font-size:10.5px;color:var(--muted,#5A6A60);margin-top:5px;">الوضع الفاتح يظل أبيض وأسود كلاسيكيًّا — والثيمات تعمل في الوضع الداكن.</div>
+    <div style="font-weight:900;margin-top:14px;">🔧 الأزرار والمفاتيح</div>
+    ${tog('sound','🔊 صوت اللمس','نقرة صوتية مع كل ضغطة مفتاح')}
+    ${tog('vibe','📳 اهتزاز اللمس','اهتزاز خفيف عند الكتابة')}
+    ${tog('digits','🔢 صف الأرقام','إظهار صف الأرقام أعلى الحروف')}
+    <button data-dstyle="toggle" style="display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;">
+      <span style="text-align:right;"><b style="font-size:13px;">🔤 نمط الأرقام</b><br><span style="font-size:10.5px;color:var(--muted,#5A6A60);">١٢٣ عربية أو 123 إنجليزية — والتبديل متاح أيضًا من زر «؟٣٢١/123» في اللوحة</span></span>
+      <span style="font-size:13px;font-weight:900;padding:5px 10px;border-radius:99px;background:var(--card,#F2F5F3);border:1px solid var(--line,#D8DCDF);">${P.digitStyle === 'ar' ? '١٢٣ عربية' : '123 إنجليزية'}</span>
+    </button>
+    ${tog('harakat','✨ صف الحركات','إظهار صف الحركات (الفتحة والضمة…)')}
+    ${tog('rowGboard','⌨️ ترتيبُ جوجلِ الحقيقيُّ (ع ط ظ ذ د ز ر و ى ة أ)','أطفِطهُ للترجيعِ إلى الترتيبِ الكلاسيكيِّ المعتمدِ سابقًا (ئ ء ؤ ر لا ى ة و ز ظ د)')}
+    ${tog('suggest','💡 شريط اقتراحات الفصحى','شريط البدائل الفصيحة فوق اللوحة')}
+    ${aiTog()}
+    <div style="font-size:10.5px;color:var(--muted,#5A6A60);margin-top:10px;">فصيح <span data-app-ver></span> — الإعدادات تُطبَّق على لوحة التطبيق ولوحة النظام معًا.</div>
+  </div>`;
+  ov.querySelector('.v5-close').addEventListener('click', () => ov.remove());
+  ov.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { const p = kbPrefs(); p.mode = b.dataset.mode; setKbPrefs(p); openKbSettings(); }));
+  ov.querySelectorAll('[data-theme]').forEach(b => b.addEventListener('click', () => { const p = kbPrefs(); p.nightTheme = b.dataset.theme; setKbPrefs(p); openKbSettings(); }));
+  ov.querySelectorAll('[data-tog]').forEach(b => b.addEventListener('click', () => { const p = kbPrefs(); p[b.dataset.tog] = !p[b.dataset.tog]; setKbPrefs(p); openKbSettings(); }));
+  ov.querySelectorAll('[data-dstyle]').forEach(b => b.addEventListener('click', () => { const p = kbPrefs(); p.digitStyle = p.digitStyle === 'ar' ? 'en' : 'ar'; setKbPrefs(p); openKbSettings(); }));
+  ov.querySelectorAll('[data-ai]').forEach(b => b.addEventListener('click', () => {
+    const AI = window.FaseehFasihAI;
+    if (!AI) return;
+    if (AI.isEnabled()) { AI.setEnabled(false); openKbSettings(); return; }        // إيقافٌ فوريٌّ بلا إرسال
+    if (AI.hasConsent()) { AI.setEnabled(true); openKbSettings(); return; }        // موافقةٌ سابقةٌ كافية
+    AI.showConsentSheet(ok => { if (ok) openKbSettings(); });                       // أولُ تشغيل: شاشةُ موافقةٍ صريحة
+  }));
+}
+window.FaseehOpenKbSettings = openKbSettings;
+applyKbTheme();
+
+function renderSuggestChips(chips){
+  const bar = $('#suggestBar');
+  const input = $('#kbInput');
+  bar.innerHTML = '';
+  chips.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'suggest-chip ' + (c.cls || '');
+    b.textContent = c.label;
+    b.addEventListener('click', () => {
+      input.value = c.apply;
+      if(window.FaseehGames && FaseehGames.Audio) FaseehGames.Audio.play('tap');
+      updateSuggestions();
+    });
+    bar.appendChild(b);
+  });
+}
+
+function updateSuggestions(){
+  const input = $('#kbInput');
+  const val = input.value;
+  const bar = $('#suggestBar');
+  if(kbLang === 'en'){
+    bar.innerHTML = '<span class="suggest-hint">🔑 الوضع الإنجليزي — اضغط زر «ع» للعودة إلى لوحة الفصحى</span>';
+    return;
+  }
+  if(!val.trim()){
+    bar.innerHTML = '<span class="suggest-hint">💡 اكتب بالعامية مثل «عايز اروح الشغل دلوقتي» أو «الموضوع ده الغير مناسب» لترى البدائل الفصيحة والبليغة</span>';
+    return;
+  }
+
+  const tr = FaseehAI.DialectTransformer.transformText(val);
+  const chips = [];
+
+  if(tr.modern && FaseehAI.normAr(tr.modern) !== FaseehAI.normAr(val)){
+    chips.push({ cls: '', label: '✨ فصحى سلسة: ' + tr.modern, apply: tr.modern });
+  }
+  if(tr.literary && tr.literary !== tr.modern && FaseehAI.normAr(tr.literary) !== FaseehAI.normAr(val)){
+    chips.push({ cls: 'literary', label: '👑 بيان أدبي: ' + tr.literary, apply: tr.literary });
+  }
+  if(tr.lahn && tr.lahn.length){
+    chips.push({ cls: 'lahn', label: `⚖️ صوِّب: ${tr.lahn[0].fusha}`, apply: val.replace(tr.lahn[0].said, tr.lahn[0].fusha) });
+  }
+
+  if(!chips.length){
+    bar.innerHTML = '<span class="suggest-hint">✅ عبارتك فصيحةٌ سليمة! يمكنك تتويجها بالحركات من الصف الذهبي</span>';
+  } else {
+    renderSuggestChips(chips);
+  }
+  // أُزيلَ الإرسالُ السحابيُّ التلقائيُّ عندَ كلِّ كتابة: لا يُرسَلُ نصٌّ إلى أيِّ خدمةٍ
+  // خارجيةٍ بغيرِ طلبٍ صريحٍ من المستخدمِ (زرُّ «فصح») وبعدَ موافقتِه الصريحة. انظر faseeh-fasih-ai.js.
+}
+
+function fasihAll(){
+  const input = $('#kbInput');
+  if(!input.value.trim()) return;
+  const tr = FaseehAI.DialectTransformer.transformText(input.value);
+  input.value = tr.modern || input.value;
+  FaseehGames.Audio.play('correct');
+  updateSuggestions();
+  toast('تم تفصيح العبارة وتقويم بنائها النحوي ✨');
+}
+
+const FRIEND_REPLIES = [
+  'ما أجملَ هذا البيان! اتّفقنا على بركة الله 🌟',
+  'أفصحتَ وأجدتَ! سأوافيك في الموعد المحدّد إن شاء الله',
+  'بارك الله فيك، رسالتك تسرّ الخاطر برصانتها ✨',
+  'سمعًا وطاعةً يا صديقي الفصيح، نلتقي قريبًا!'
+];
+function addKbMsg(text, who){
+  const box = $('#kbMessages');
+  const d = document.createElement('div');
+  d.className = 'kb-msg ' + who;
+  d.textContent = text;
+  box.appendChild(d);
+  $('.kb-chat').scrollTop = $('.kb-chat').scrollHeight;
+}
+function sendKb(){
+  const input = $('#kbInput');
+  const v = input.value.trim();
+  if(!v) return;
+  addKbMsg(v, 'me');
+  input.value = '';
+  updateSuggestions();
+  setTimeout(() => addKbMsg(pick(FRIEND_REPLIES), 'friend'), 1000);
+}
+
+/* ---------- الذكاء السحابي الهجين: حالة الاتصال والإعدادات ---------- */
+function updateCloudStatusUI(lastOk){
+  const PC = window.FaseehPersonaCloud;
+  if(!PC) return;
+  const cfg = PC.getCloudConfig();
+  const lbl = $('#cloudModeLabel'), dot = $('#cloudDot');
+  if(!lbl || !dot) return;
+  if(cfg.mode === 'offline'){
+    lbl.textContent = '🧠 الوضع المحلي المدمج (بدون إنترنت)';
+    dot.style.background = '#fbbf24'; dot.style.boxShadow = '0 0 8px #fbbf24';
+  } else if(lastOk === false){
+    lbl.textContent = '⚠️ تعذّر الاتصال — يعمل المحرك المدمج مؤقّتًا';
+    dot.style.background = '#f87171'; dot.style.boxShadow = '0 0 8px #f87171';
+  } else {
+    const provName = { pollinations:'سحابة فصيح المجانية', gemini:'Gemini', groq:'Groq', openrouter:'OpenRouter', openai:'OpenAI' }[cfg.provider] || 'السحابة';
+    lbl.textContent = '🌐 المحادثة الحيّة أونلاين • ' + provName;
+    dot.style.background = '#4ade80'; dot.style.boxShadow = '0 0 8px #4ade80';
+  }
+}
+
+/* ---------- بوصلة التوجّهات في الرئيسية وشاشة التخصيص ---------- */
+function renderPersonaHome(){
+  const PC = window.FaseehPersonaCloud;
+  if(!PC) return;
+  const dom = PC.getDominantOrientation();
+  const p = PC.getPersona();
+  const ic = $('#homeOrientIcon'), tt = $('#homeOrientTitle'), sb = $('#homeOrientSub'), gem = $('#homeDailyGem');
+  if(ic) ic.textContent = dom.icon;
+  if(tt) tt.textContent = (p.userName ? p.userName + ' • ' : '') + dom.title;
+  if(sb) sb.textContent = p.customGoal ? ('🎯 هدفك: ' + p.customGoal) : dom.desc;
+  if(gem){
+    const dayIdx = new Date().getDate() % dom.gems.length;
+    gem.innerHTML = esc(dom.gems[dayIdx]) + `<br><b style="color:var(--green-800);">👣 خطوتك التالية:</b> ${esc(dom.nextStep)}`;
+  }
+}
+
+function renderPersonaScreen(){
+  const PC = window.FaseehPersonaCloud;
+  if(!PC) return;
+  const p = PC.getPersona();
+  $('#personaNameInput').value = p.userName || '';
+  $('#personaGoalInput').value = p.customGoal || '';
+  const ranked = PC.getRankedOrientations();
+  $('#orientationsList').innerHTML = ranked.map((o, i) => `
+    <button class="orient-card ${o.isPreferred || (!p.preferredId && i === 0) ? 'active' : ''}" data-oid="${o.id}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <b style="font-size:13.5px;color:var(--green-900);">${o.icon} ${esc(o.title)}</b>
+        <span style="font-size:11px;font-weight:900;color:var(--gold-dark);">${o.isPreferred ? '⭐ مختار يدويًّا' : o.pct + '%'}</span>
+      </div>
+      <div class="bar-track" style="margin:6px 0;"><div class="bar-fill good" style="width:${o.pct}%"></div></div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.6;">${esc(o.desc)}</div>
+    </button>`).join('');
+  $$('#orientationsList .orient-card').forEach(c => c.addEventListener('click', () => {
+    const cur = PC.getPersona().preferredId;
+    PC.setPreferredOrientation(cur === c.dataset.oid ? '' : c.dataset.oid);
+    FaseehGames.Audio.play('tap');
+    renderPersonaScreen(); renderPersonaHome();
+    toast(cur === c.dataset.oid ? 'تم إلغاء التثبيت — سيعود التطبيق للاكتشاف التلقائي' : 'تم تثبيت هذا المسار أولويةً لتطويرك ✨');
+  }));
+  renderUpdateLog();
+}
+
+function renderUpdateLog(){
+  const PC = window.FaseehPersonaCloud;
+  const box = $('#personaUpdateLog');
+  if(!PC || !box) return;
+  const notes = PC.getCoachNotes();
+  const p = PC.getPersona();
+  box.innerHTML = (p.updatesCount ? `<div style="font-weight:900;color:var(--green-800);margin-bottom:4px;">📦 عدد التحديثات المخصّصة: ${p.updatesCount} • آخر تحديث: ${esc(p.lastUpdatedAt || '')}</div>` : '')
+    + (notes.length ? notes.slice(0, 4).map(n => `<div style="padding:5px 8px;background:#fff;border-radius:9px;margin-bottom:4px;border-right:3px solid ${n.cloud ? 'var(--green-600)' : 'var(--gold)'};">${n.cloud ? '☁️' : '🧠'} <small>${esc(n.date)}</small> — ${esc(n.note)}</div>`).join('') : '<span style="color:var(--muted);">لم تُولَّد تحديثاتٌ بعد. اضغط الزرّ لتوليد أوّل حزمة مخصّصة لك!</span>');
+}
+
+let updatingNow = false;
+async function runSmartUpdate(btn){
+  const PC = window.FaseehPersonaCloud;
+  if(!PC || updatingNow) return;
+  updatingNow = true;
+  const oldLabel = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = '⏳ يؤلّف الذكاء الاصطناعي محتواك المخصّص...'; }
+  const weak = Object.entries(stats.letterErrors).sort((a,b) => b[1] - a[1]).slice(0, 4).map(e => e[0]).join('، ');
+  try{
+    const r = await PC.generatePersonalizedUpdate(weak, secs => { if(btn) btn.textContent = `⏳ السحابة مشغولة، إعادة المحاولة خلال ${secs}ث...`; });
+    mergeCustomReadingTexts();
+    toast((r.usedCloud ? '☁️ تحديث سحابي حيّ: ' : '🧠 تحديث مدمج: ') + 'أُضيف نصٌّ جديد و' + r.addedQuestionsCount + ' مسألة لتوجّه «' + r.orientation.short + '»');
+    renderUpdateLog(); renderPersonaHome();
+    // فتح النص الجديد مباشرةً في القراءة
+    const newIdx = READING_LIST.findIndex(t => t.text === r.addedText.text);
+    if(newIdx >= 0){ readingIdx = newIdx; renderReadingChips(); renderReadingText(); }
+  }catch(e){
+    toast('تعذّر التحديث الآن، حاول لاحقًا');
+  }finally{
+    updatingNow = false;
+    if(btn){ btn.disabled = false; btn.textContent = oldLabel; }
+  }
+}
+
+function mergeCustomReadingTexts(){
+  const PC = window.FaseehPersonaCloud;
+  if(!PC) return;
+  PC.getCustomTexts().slice().reverse().forEach(t => {
+    if(!READING_LIST.some(x => x.text === t.text)) READING_LIST.unshift(t);
+  });
+}
+
+function renderReadingChips(){
+  $('#textChips').innerHTML = READING_LIST.map((t, i) =>
+    `<button class="text-chip" data-i="${i}">${i + 1}. ${esc(t.title.split(':')[1] ? t.title.split(':')[1].trim() : t.title)}</button>`
+  ).join('');
+  $$('#textChips .text-chip').forEach(c => c.addEventListener('click', () => {
+    readingIdx = +c.dataset.i;
+    renderReadingText();
+  }));
+}
+
+/* ---------- مشاركة التطبيق مع الأصدقاء ---------- */
+const FASEEH_SHARE_TEXT = '📚 جرّب تطبيق «فصيح» لتعلّم العربية الفصحى: ١٦ لعبة و٤٨٢٦ سؤالًا من التراث، نطقٌ بمخارج الحروف، لوحة كتابة فصحى تعمل في واتساب، وتذكَّر يا فصيح للمراجعة — مجانًا وبلا إعلانات! ✨\nالتحميل والموقع الدائم: ';
+function getShareLink(){
+  // faseeh_share_link لم يُكتَبْ في أيِّ إصدارٍ قطُّ (تدقيقٌ بسيط) — أُزيلَ القارئُ الميتُ وبقيَ الموقعُ الدائم
+  return 'https://fasee7.github.io/fasee7/';
+}
+function shareAppWithFriends(){
+  const txt = FASEEH_SHARE_TEXT + getShareLink();
+  if(window.AndroidBridge && window.AndroidBridge.shareApp){ window.AndroidBridge.shareApp(txt); return; }
+  if(navigator.share){ navigator.share({ title: 'فصيح', text: txt }).catch(()=>{}); return; }
+  // الوعدُ لا يُنتظَر: كان يُعلِنُ النجاحَ قبلَ أن يعرفَ (تدقيقٌ متوسط)
+  if(!navigator.clipboard || !navigator.clipboard.writeText){ toast(txt); return; }
+  navigator.clipboard.writeText(txt)
+    .then(() => toast('📋 تم نسخ دعوة التحميل — الصقها لأصدقائك في واتساب!'))
+    .catch(() => toast(txt));
+}
+
+/* ---------- التهيئة عند الإقلاع ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  // أخفِ حالةَ التحميل بعدَ أولِ رسمٍ فعليٍّ (5.16)
+  setTimeout(() => {
+    const bs = document.getElementById('bootSplash');
+    if (bs) { bs.classList.add('bs-hide'); setTimeout(() => bs.remove(), 320); }
+  }, 80);
+  // شرائح نصوص القراءة (مع النصوص المولّدة سحابيًّا لتوجّهك)
+  mergeCustomReadingTexts();
+  renderReadingChips();
+
+  renderReadingText();
+  renderKeyboard();
+  renderHomeStats();
+  renderWeak();
+  updateSuggestions();
+  runHomeLab('sarf');
+  addKbMsg('أهلًا بك! اكتب رسالة بالعامية أو اضغط تفعيل لوحة «فصيح» لتستعملها في واتساب وفيسبوك ✨', 'friend');
+
+  // زر الصوت العلوي
+  const muteBtn = $('#muteToggleBtn');
+  muteBtn.textContent = FaseehGames.Audio.muted ? '🔇' : '🔊';
+  muteBtn.addEventListener('click', () => {
+    const m = FaseehGames.Audio.toggleMute();
+    if (window.FaseehMusic) FaseehMusic.setMuted(m);
+    muteBtn.textContent = m ? '🔇' : '🔊';
+    toast(m ? '🔇 تم كتم كل الأصوات والموسيقى' : '🔊 تم تشغيل الأصوات');
+  });
+  // تطبيق حالة الكتم المحفوظة على مشغّل الموسيقى عند الإقلاع
+  if (window.FaseehMusic && FaseehGames.Audio.muted) FaseehMusic.setMuted(true);
+  // إيقاف الصوت عند مغادرة البرنامج واستئنافه عند العودة
+  document.addEventListener('visibilitychange', () => {
+    const FA = FaseehGames.Audio;
+    if (document.hidden) {
+      if (window.FaseehMusic) FaseehMusic.suspendForBackground();
+      if (FA.bgmAudio && !FA.bgmAudio.paused) { FA._bgmResume = true; try { FA.bgmAudio.pause(); } catch (e) {} }
+    } else {
+      if (window.FaseehMusic) FaseehMusic.resumeFromBackground();
+      if (FA._bgmResume && FA.bgmAudio && !FA.muted) { FA._bgmResume = false; try { FA.bgmAudio.play().catch(() => {}); } catch (e) {} }
+    }
+  });
+
+  // التنقل السفلي
+  $$('.nav-item').forEach(n => n.addEventListener('click', () => showScreen(n.dataset.screen)));
+
+  // المختبر اللغوي الفوري في الرئيسية
+  $('#labSarfBtn').addEventListener('click', () => runHomeLab('sarf'));
+  $('#labIrabBtn').addEventListener('click', () => runHomeLab('irab'));
+  $('#labFasihBtn').addEventListener('click', () => runHomeLab('fasih'));
+
+  // أزرار القراءة
+  $('#micBtn').addEventListener('click', toggleReadingMic);
+  $('#listenBtn').addEventListener('click', () => speak(READING_LIST[readingIdx].text, 0.9));
+  $('#listenSlowBtn').addEventListener('click', () => speak(READING_LIST[readingIdx].text, 0.6));
+  $('#resetBtn').addEventListener('click', renderReadingText);
+  $('#nextTextBtn').addEventListener('click', nextReading);
+  $('#checkTypedBtn').addEventListener('click', () => {
+    const t = $('#typedReading').value.trim();
+    if(!t){ toast('اكتب النص أولًا'); return; }
+    evaluateTranscript(t, [], true);
+  });
+
+  // أزرار المحادثة
+  $('#convSendBtn').addEventListener('click', sendConv);
+  $('#convInput').addEventListener('keydown', e => { if(e.key === 'Enter') sendConv(); });
+  $('#convMicBtn').addEventListener('click', convMic);
+  $('#newQuestionBtn').addEventListener('click', () => {
+    handleAnswer('اطرح عليّ سؤالًا حواريًّا جديدًا');
+  });
+  $$('.quick-prompts .qp-chip').forEach(ch => ch.addEventListener('click', () => {
+    handleAnswer(ch.dataset.q);
+  }));
+
+  // مختبر المخارج
+  $('#drillBtn').addEventListener('click', startDrill);
+
+  // لوحة المفاتيح
+  $('#kbSendBtn').addEventListener('click', sendKb);
+  $('#kbInput').addEventListener('keydown', e => { if(e.key === 'Enter') sendKb(); });
+  $('#kbInput').addEventListener('input', updateSuggestions);
+  $('#fasihBtn').addEventListener('click', fasihAll);
+
+  // إعدادات المنصّة السحابية للذكاء الاصطناعي
+  const PCi = window.FaseehPersonaCloud;
+  if(PCi){
+    const cfg = PCi.getCloudConfig();
+    $('#cloudProviderSelect').value = cfg.provider;
+    $('#cloudApiKey').value = cfg.apiKey || '';
+    $('#cloudModel').value = cfg.customModel || '';
+    $('#cloudSaveBtn').addEventListener('click', () => {
+      PCi.updateCloudConfig({ provider: $('#cloudProviderSelect').value, apiKey: $('#cloudApiKey').value.trim(), customModel: $('#cloudModel').value.trim(), mode: 'hybrid' });
+      updateCloudStatusUI(); toast('تم حفظ إعدادات منصّة الذكاء الاصطناعي ✅');
+    });
+    $('#cloudModeToggle').addEventListener('click', () => {
+      const nm = PCi.getCloudConfig().mode === 'offline' ? 'hybrid' : 'offline';
+      PCi.updateCloudConfig({ mode: nm });
+      updateCloudStatusUI();
+      toast(nm === 'offline' ? '🧠 تم التحويل للمحرك المدمج (بدون إنترنت)' : '🌐 تم تفعيل المحادثة الحيّة أونلاين');
+    });
+    updateCloudStatusUI();
+
+    // بوصلة التوجهات والتحديث الذكي
+    renderPersonaHome();
+    $('#homeSmartUpdateBtn').addEventListener('click', e => runSmartUpdate(e.currentTarget));
+    $('#personaGenerateBtn').addEventListener('click', e => runSmartUpdate(e.currentTarget));
+    $('#savePersonaProfileBtn').addEventListener('click', () => {
+      PCi.setUserProfile($('#personaNameInput').value, $('#personaGoalInput').value);
+      PCi.observeUserUtterance($('#personaGoalInput').value);
+      renderPersonaScreen(); renderPersonaHome();
+      toast('تم حفظ هويّتك وهدفك — سيُفصَّل المحتوى على مقاسك ✨');
+    });
+  }
+
+  // موسيقى المقامات التراثية (درج الموسيقى المتعدد الأنماط)
+
+  if('speechSynthesis' in window) speechSynthesis.getVoices();
+});
+</script>
+<!-- تحميلُ الملفَّينِ الثقيلَينِ (نموذجُ الشبكةِ العصبيةِ ٢٫٧ م.ب + بنكُ الأسئلةِ ٢٫٦ م.ب) بعدَ أولِ رسم:
+     لا يعتمدُ عليهما شيءٌ في الشاشةِ الأولى، وكلُّ مستهلكٍ ينتظرُ window.FaseehHeavy.promise (5.16) -->
+<script>
+(function(){
+  var files = ['js/faseeh-neural-model.js', 'js/faseeh-imported-bank.js'];
+  var failed = [];
+  var p = new Promise(function(resolve){
+    var i = 0;
+    (function next(){
+      if (i >= files.length) { window.FaseehHeavy.ready = true; resolve(window.FaseehHeavy); return; }
+      var src = files[i++];
+      var sc = document.createElement('script');
+      sc.src = src; sc.async = false;
+      sc.onload = next;
+      sc.onerror = function(){ failed.push(src); next(); };
+      document.head.appendChild(sc);
+    })();
+  });
+  window.FaseehHeavy = { ready: false, failed: failed, promise: p };
+  // بعدَ وصولِ النموذجِ والبنك: أعِدْ رسمَ ما قد يكونُ نقصَ في اللحظةِ الأولى (جذورُ كلماتِ القراءة)
+  p.then(function(){
+    try { if (typeof renderReadingText === 'function') renderReadingText(); } catch (e) {}
+    try { if (typeof updateSuggestions === 'function') updateSuggestions(); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
