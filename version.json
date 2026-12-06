@@ -1,9 +1,10 @@
 {
  "appName": "فصيح — Faseeh",
- "versionCode": 17,
- "versionName": "5.11",
- "apkUrl": "https://gofile.io/d/d053252e-3ab8-46b4-9019-9782afc86431",
+ "versionCode": 19,
+ "versionName": "5.13",
+ "apkUrl": "https://fasee7.github.io/fasee7/faseeh-v5.13.apk",
  "minSupportedCode": 1,
- "notes": "لوحة جوجل بتفاصيلها + صف التشكيل ظاهرًا + أرقام إنجليزية 123 افتراضيًّا (والتبديل للعربية متاح) + أيقونة «✦ فصح» تنسخ نصك وتفتح جيميناي فلاش لتفصيحه بدقة",
- "updated": "2026-12-05"
+ "notes": "تحصين أمني: WebView مختوم للأصل المحلي + كل روابط التطبيق تفتح في المتصفح النظامي + إصلاحات تقرير التدقيق الخمسة السابقة",
+ "updated": "2026-12-05",
+ "apkSha256": "2f6f8c0001a957d47bd6c4337ee8d29fe045d4aaf1c0494c3f0768af7a93387f"
 }
