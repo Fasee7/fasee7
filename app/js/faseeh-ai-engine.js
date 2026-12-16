@@ -855,6 +855,45 @@
         }
       }
 
+      // ٢٫٥ (٥٫٢٧ — قرارُ المالكِ): قاعدةُ الإرادةِ والمكانِ: «أريد + أنْ + الفعلُ المضارعُ المنصوب»
+      // و«إلى» صريحةٌ قبلَ المكانِ بعدَ أفعالِ الذهابِ — من أعمالِ المصحِّحِ المحليِّ الحتميِّ
+      {
+        const WANT = ['اريد', 'نريد', 'ابغي', 'بدي', 'نود', 'عايز', 'عاوز'];
+        const VERB_FIX = { 'اروح':'أذهب','اذهب':'أذهب','اسوي':'أنفذ','اشوف':'أرى','العب':'ألعب','اكتب':'أكتب','اقرا':'أقرأ','اتكلم':'أتكلّم','اجرب':'أجرّب','اشتري':'أشتري','اسمع':'أسمع','ارجع':'أعود','اضيف':'أضيف','اساعد':'أساعد','اسافر':'أسافر','اتغدى':'أتغدّى','اتعشى':'أتتعشّى','انام':'أنام','اقابل':'أقابل','اتفرج':'أتفرّج','اشتغل':'أشتغل','ادرس':'أدرس' };
+        const MOTION = new Set(['اذهب','أذهبُ','اذهبَ','روح','اروح','سافر','أسافر','اسافر','عاد','أعود','ارجع','خرج','اتجه']);
+        const PLACE = new Set(['الشغل','البيت','المكان','السوق','الجامعة','المدرسة','المستشفى','المكتب','النادي','المسجد','العمل','المصنع','المزرعة','النزهة']);
+        const PLACE_FIX = { 'الشغل': 'العمل' };
+        const isW = w => WANT.indexOf(normAr(w)) >= 0;
+        /* همزةُ القطعِ أولَ الكلمةِ: انت→أنت، اين→أين، اريد→أريد (قرارُ المالكِ ٥٫٢٧) */
+        const HAMZA_FIX = { 'اريد':'أريد', 'انت':'أنت', 'انتما':'أنتما', 'انتم':'أنتم', 'اين':'أين' };
+        for (let i = 0; i < reordered.length; i++) {
+          const hf = HAMZA_FIX[normAr(reordered[i])];
+          if (hf && reordered[i] !== hf) { corrections.push({ said: reordered[i], fusha: hf, why: 'همزةُ القطعِ أولَ الكلمةِ.' }); reordered[i] = hf; }
+          if (!isW(reordered[i])) continue;
+          const nx = normAr(reordered[i + 1] || '');
+          const fixed = VERB_FIX[nx];
+          if (!fixed) continue;
+          const saidVerb = reordered[i + 1];
+          if (normAr(reordered[i + 2] || '') !== 'ان') reordered.splice(i + 1, 0, 'أن');
+          reordered[i + 2] = fixed;
+          corrections.push({ said: saidVerb, fusha: 'أنْ ' + fixed, why: 'بعدَ فعلِ الإرادةِ يأتي «أنْ» ثمُّ الفعلُ المضارعُ المنصوبُ (إرادةُ المستقبلِ).' });
+          i += 2;
+        }
+        for (let i = 1; i < reordered.length; i++) {
+          const w = normAr(reordered[i]);
+          if (!PLACE.has(w)) continue;
+          const prev = normAr(reordered[i - 1]);
+          if (['في','من','الى','إلى','عن'].indexOf(prev) >= 0) continue;
+          const afterVerb = MOTION.has(prev) || (VERB_FIX[prev] !== undefined && i >= 3 && isW(reordered[i - 4] || reordered[i - 3] || ''));
+          if (!afterVerb) continue;
+          const fixed = PLACE_FIX[w] || w;
+          reordered.splice(i, 0, 'إلى');
+          reordered[i + 1] = fixed;
+          corrections.push({ said: String(w), fusha: 'إلى ' + fixed, why: 'تُصَرَّحُ «إلى» قبلَ المكانِ بعدَ أفعالِ الذهابِ، و«الشغلُ» في الفصحى «العملُ».' });
+          i++;
+        }
+      }
+
       // 3. التحويل الصرفي والمعجمي كلمةً بكلمة
       const modernWords = [];
       const literaryWords = [];

@@ -33,6 +33,8 @@
     'مهمّتك: تحويلُ النصِّ الذي يكتبه المستخدمُ إلى عربيةٍ فصحى سليمةٍ طبيعيةٍ تحفظُ المعنى ونبرةَ الكلام.',
     'أعِدْ النصَّ الفصيحَ وحدَه، دونَ شرحٍ ولا مقدّمةٍ ولا علاماتِ اقتباسٍ ولا ترجمةٍ صوتية.',
     'إن كان النصُّ فصيحًا سليمًا فأعِدْه كما هو، وإن كان فيه خطأٌ نحويٌّ أو إملائيٌّ فصحّحه.',
+    'الهمزاتُ أصلٌ لازمٌ في أوائلِ الكلماتِ: صحِّحِ الهمزاتِ المقطوعةِ والموصولةِ (انت→أنتَ، انا→أنا، ان→إنَّ أو أنْ، اذا→إذا، ايضا→أيضًا)، ',
+    'وابدأْ الجملةَ الاستفهاميةَ بأداتِها لا بالضميرِ: (أين أنتَ؟) لا (انت أين)، (كيف حالُكَ؟) لا (انت كيف).',
     'لا تُغيّرْ أسماءَ الأعلامِ ولا الأرقامَ ولا الروابط.'
   ].join(' ');
 
@@ -182,8 +184,8 @@
     });
   }
 
-  /** يطلب التفصيح؛ يعيد {ok:true, text} أو {ok:false, reason, wait} */
-  function requestFasih(text) {
+  /** محاولةٌ واحدةٌ؛ يعيد {ok:true, text} أو {ok:false, reason, wait} */
+  function attemptFasih(text) {
     var body = {
       model: MODEL,
       messages: [
@@ -209,47 +211,23 @@
     });
   }
 
-  /* ---------- ٣ـب. الأوفلاين: تفصيحٌ بالقاعدةِ المحليةِ عندَ فشلِ الاتصالِ (قرارُ المالكِ ٥.٢١) ----------
-     تطابقاتٌ حرفيةٌ فقط من قاعدةِ اللهجاتِ (عاليةَ الثقةِ وحدها) — لا إعادةُ صياغةٍ ولا تخمينٌ،
-     والفشلُ يعودُ إلى الخطةِ البديلةِ (نسخٌ+جيميناي) كما كان. */
-  function localFasih(text) {
-    try {
-      var DB = window.FASEEH_DIALECT_DB;
-      if (!DB || typeof DB.lookup !== 'function') return { ok: false, why: 'لا قاعدةَ محلية' };
-      var parts = text.split(/(\s+)/);
-      var out = [], count = 0;
-      for (var i = 0; i < parts.length; i++) {
-        var w = parts[i];
-        if (!w || /^\s+$/.test(w)) { out.push(w); continue; }
-        var core = w.replace(/^[^\u0621-\u064A\u0651\u0670]+|[^\u0621-\u064A\u0651\u0670]+$/g, '');
-        var hit = core ? DB.lookup(core) : null;
-        if (hit && hit.conf === 'high' && hit.f && hit.f !== core) {
-          out.push(core ? w.replace(core, hit.f) : w);
-          count++;
-        } else out.push(w);
-      }
-      var res = out.join('');
-      if (!count || res === text) return { ok: false, why: 'لا تطابقٍ حرفيًّا في القاعدة' };
-      return { ok: true, text: res, count: count };
-    } catch (e) { return { ok: false, why: 'خطأ محلي' }; }
-  }
-
-  /* ---------- ٤. الخطة البديلة: النسخ + فتح جيميناي (السلوك القديم) ---------- */
-  function fallbackLegacy(text, note) {
-    if (typeof window.openGeminiFasihLegacy === 'function') {
-      window.openGeminiFasihLegacy(text);
+  /* مواصفةُ ٥٫٢٧ §٥ وتعديلُ المالكِ: عندَ الفشلِ تُعادُ المحاولةُ صامتًا مرّتينِ، ثم سطرٌ واحدٌ بلا ذكرِ شبكةٍ */
+  function requestFasih(text) {
+    var tries = 0;
+    function go() {
+      tries++;
+      return attemptFasih(text).then(function (res) {
+        var retryable = !res.ok && tries < 3 &&
+          (res.reason === 'network' || res.reason === 'timeout' || res.reason === 'busy' || res.reason === 'garbled' || res.reason === 'http');
+        if (retryable) return go();
+        return res;
+      });
     }
-    if (note && typeof window.toast === 'function') window.toast(note);
+    return go();
   }
 
-  var REASON_TEXT = {
-    busy: 'الخدمة المجانية مشغولة الآن (طلب واحد كل ٤٥ ثانية)',
-    timeout: 'تأخّر ردّ الخدمة',
-    network: 'تعذّر الاتصال بالإنترنت',
-    empty: 'لم يصل نصٌّ صالح',
-    garbled: 'جاء الردّ غير مفهوم',
-    http: 'رفضت الخدمة الطلب'
-  };
+
+
 
   /* ---------- ٥. التنفيذ داخل اللوحة: مؤشر + استبدال + تراجع ---------- */
   var undoState = null;
@@ -345,14 +323,11 @@
 
     var prefs = loadPrefs();
     if (!prefs.consent) {
-      showConsentSheet(function (ok) {
-        if (ok) run();
-        else fallbackLegacy(target, 'نسخنا النصَّ وفتحنا جيميناي — التفصيح المباشر لم يُفعَّل');
-      });
+      showConsentSheet(function (ok) { if (ok) run(); });
       return;
     }
     if (prefs.enabled === false) {
-      fallbackLegacy(target, 'التفصيح المباشر متوقّف من الإعدادات — نسخنا النصَّ وفتحنا جيميناي');
+      if (typeof window.toast === 'function') window.toast('التفصيحُ المباشرُ موقوفٌ من الإعدادات');
       return;
     }
     run();
@@ -384,25 +359,8 @@
           applyReplacement(newText, prevValue, prevStart, prevEnd);
           if (window.FaseehGames && FaseehGames.Audio) { try { FaseehGames.Audio.play('correct'); } catch (e) {} }
         } else {
-          var why = REASON_TEXT[res.reason] || 'تعذّر التفصيح';
-          /* أوفلاين أولًا: القاعدةُ المحليةُ (تطابقاتٌ حرفيةٌ عاليةَ الثقةِ فقط) ثم الخطةُ البديلةُ */
-          var loc = localFasih(target);
-          if (loc.ok) {
-            var locPrev = full;
-            var locStart = selStart, locEnd = selEnd;
-            var locNew;
-            if (selected) {
-              locNew = full.slice(0, selStart) + loc.text + full.slice(selEnd);
-              locEnd = selStart + loc.text.length;
-            } else {
-              locNew = loc.text;
-            }
-            applyReplacement(locNew, locPrev, locStart, locEnd);
-            if (window.FaseehGames && FaseehGames.Audio) { try { FaseehGames.Audio.play('correct'); } catch (e) {} }
-            if (typeof window.toast === 'function') window.toast('📴 أوفلاين: فُصِّحَ بالقاعدةِ المحليةِ (' + loc.count + ' كلمةً) — بديلٌ أخفُّ من الذكاءِ الاصطناعيِّ');
-          } else {
-            fallbackLegacy(target, '⚠️ ' + why + ' — نسخنا النصَّ وفتحنا جيميناي');
-          }
+          /* مواصفةُ ٥٫٢٧ §٥: النصُّ يبقى كما كان، وسطرٌ واحدٌ قصيرٌ بلا ذكرِ شبكةٍ ولا اتصالٍ ولا وضعِ بلا إنترنت */
+          if (typeof window.toast === 'function') window.toast('تعذّر التحليل، أعد المحاولة');
         }
       });
     }

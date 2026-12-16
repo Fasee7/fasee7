@@ -878,20 +878,25 @@
   };
 
   // الألعاب الأربع الجديدة (من البنك النهائي مباشرة عبر buildRaw)
-  GEN.tadqiq = function () { return []; };
-  GEN.qul = function () { return []; };
-  GEN.afsah = function () { return []; };
-  GEN.khata = function () { return []; };
+  /* tadqiq وqul وafsah وkhata: لا مولّدَ لها. صارت تُقرأ من صفوفِ البنكِ بمفاتيحِها،
+     فإن لم تكنْ لها صفوفٌ اختفتْ بطاقتُها من اللوبي (playableMeta) بدلَ أن تُفتح على لا شيء. */
 
   function buildRaw(gameId) {
     if (_cache[gameId]) return _cache[gameId];
     // البنكُ النهائيُّ المعتمد (faseeh_final.json — ٤٨٢٦) هو مصدرُ الحقيقةِ الوحيد — استبدالٌ كاملٌ لا دمج
     var B = (typeof window !== 'undefined' && window.FaseehImportedBank) || {};
-    if (B[gameId] && B[gameId].length) { _cache[gameId] = B[gameId]; return _cache[gameId]; }
+    if (B[gameId] && B[gameId].length) {
+      // بوابةُ عقدِ الصفِّ (مواصفةُ المالكِ §٥.١): المحكِّمُ يفحصُ كلَّ صفٍّ قبلَ العرضِ ويرفضُ المخالفَ
+      var _V = (typeof window !== 'undefined') ? window.FaseehBankValidator : null;
+      var _rows = _V ? _V.enforce(B[gameId], gameId) : B[gameId];
+      _cache[gameId] = _rows; return _rows;
+    }
     const fn = GEN[gameId];
     const res = fn ? fn() : [];
-    // لا تُخزَّن نتيجةُ البناءِ الاحتياطيِّ قبلَ وصولِ البنك، وإلا خُدِمَ المولَّدُ بدلَ المعتمدِ طوالَ الجلسة (5.16)
-    if (window.FaseehImportedBank) _cache[gameId] = res;
+    /* لا تُخزَّن النتيجةُ الفارغةُ إطلاقًا (تدقيقُ الأقسامِ المولَّدةِ): كانَ إقلاعُ اللوبيِ قبلَ
+       وصولِ البنكِ يُخزِّنُ الفراغَ (لوجودِ الطارئِ في FaseehImportedBank) فتبقى مجمعةُ أيِّ
+       قسمٍ جديدٍ خاويةً طوالَ الجلسةِ — والنتيجةُ الفارغةُ تُحسَبُ من جديدٍ كلَّ استدعاءٍ */
+    if (window.FaseehImportedBank && res.length) _cache[gameId] = res;
     return res;
   }
 

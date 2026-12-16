@@ -167,7 +167,9 @@
     const curCode = parseInt(cur && cur.code, 10) || 0;
     const newCode = parseInt(manifest && manifest.versionCode, 10) || 0;
     // لا «تحديث متاح» إلا لنسخةٍ أحدثَ فعلًا: versionCode الوارد > المثبَّت، وإلا فلا إشعار (تدقيقُ فحص النسخة)
-    if (newCode > curCode && newCode > 0) {
+    /* بندُ المالكِ ٥٫٢٧٫١-أ: مقارنةٌ رقميةٌ صارمةٌ — ما دونَ نسخةِ التطبيقِ يُتجاهَلُ تمامًا بلا أيِّ شريطٍ،
+       وما كانتْ نسخةُ التطبيقِ فيها مجهولةً (كودٌ ٠ في الويبِ أو قبلَ جاهوزيةِ الجسرِ) فلا إشعارَ أصلًا فلا إنذارٌ زائف */
+    if (curCode > 0 && newCode > curCode) {
       showHomeBanner(manifest);
       // النافذةُ تُعرَضُ مرّةً واحدةً لكلِّ إصدارٍ فلا حلقةَ إشعارٍ مع كلِّ فحص (تدقيقُ فحص النسخة)
       const shownKey = 'faseeh_update_shown_' + newCode;
@@ -198,6 +200,7 @@
 
   window.FaseehUpdate = {
     check, getURL, setURL(u) { try { localStorage.setItem(LS_KEY, (u || '').trim()); } catch (e) {} },
-    openURL, appVersion, autoCheckIfNeeded
+    openURL, appVersion, autoCheckIfNeeded,
+    _gate: (cur, neu) => (parseInt(cur, 10) > 0 && parseInt(neu, 10) > parseInt(cur, 10))
   };
 })();

@@ -18,15 +18,24 @@
   }
   function legacyStateKey(){ return GAME_SAVE_KEY; }
 
+  /* المقاماتُ العلميةُ — أربعُ طبقاتٍ بأسمائها النهائيةِ (قرارُ المالكِ ٥٫٢٧) بلا أرقامٍ مجردةٍ */
   const RANKS = [
-    { min: 0,    title: 'طَالِبُ لِسَان',                   icon: '🌱' },
-    { min: 150,  title: 'فَصِيحُ المَنْطِق',                icon: '✨' },
-    { min: 400,  title: 'أَدِيبٌ نَبِيل',                   icon: '📜' },
-    { min: 750,  title: 'صَرْفِيٌّ بَارِع',                 icon: '⚒️' },
-    { min: 1200, title: 'نَحْوِيٌّ مُحَقِّق',               icon: '⚖️' },
-    { min: 1800, title: 'بَلَاغِيٌّ عَرُوضِيّ',             icon: '💎' },
-    { min: 2600, title: 'فَقِيهُ اللُّغَة',                 icon: '🏛️' },
-    { min: 3600, title: 'إِمَامُ البَيَان (مَقَامُ سِيبَوَيْه)', icon: '👑' }
+    { min: 0,    title: 'مقام الأَلِف',      icon: '🌱' },
+    { min: 120,  title: 'مقام النَّفَس',      icon: '🪶' },
+    { min: 260,  title: 'مقام اللسان',      icon: '🗣️' },
+    { min: 420,  title: 'مقام البيان',      icon: '✨' },
+    { min: 600,  title: 'مقام التبيان',     icon: '📖' },
+    { min: 820,  title: 'مقام الإبانة',     icon: '🕯️' },
+    { min: 1080, title: 'مقام الفصل',       icon: '⚖️' },
+    { min: 1400, title: 'مقام الإحكام',     icon: '💠' },
+    { min: 1750, title: 'مقام الإعراب',     icon: '🧭' },
+    { min: 2150, title: 'مقام الصرف',       icon: '⚒️' },
+    { min: 2600, title: 'مقام البلاغة',     icon: '💎' },
+    { min: 3100, title: 'مقام الإيجاز',     icon: '✂️' },
+    { min: 3700, title: 'مقام الخليل',      icon: '🏛️' },
+    { min: 4400, title: 'مقام سيبويه',      icon: '📚' },
+    { min: 5200, title: 'مقام عبد القاهر',  icon: '👑' },
+    { min: 6200, title: 'مقام الزمخشري',    icon: '🌙' }
   ];
 
   const GAME_META = [
@@ -38,18 +47,18 @@
       theme: 'emerald',
       art: 'img/card-usul.jpg',
       icon: '🏛️',
-      badge: 'الثعالبي والعسكري',
+      badge: 'فقه اللغة والفروق',
       desc: 'رتِّب سلالمَ المعاني التراثية وافصلْ بين أدقِّ المترادفات في السياق.'
     },
     {
       id: 'usul',
-      title: '٢. خِزَانَةُ ابْنِ جِنِّي',
+      title: '٢. خِزَانَةُ أُصولِ اللغةِ',
       science: 'علم أصول اللغة وأصول النحو',
       scienceKey: 'usul',
       theme: 'gold',
       art: 'img/card-usul.jpg',
       icon: '📜',
-      badge: 'الخصائص والاقتراح',
+      badge: 'أصول اللغة والنحو',
       desc: 'الاشتقاقُ الأكبر، النَّحت، الأضداد، المعرَّب، ونظريةُ العامل والقياس.'
     },
     {
@@ -86,6 +95,17 @@
       desc: 'زِنْ أعاجيبَ الإعلال والإبدال والقلب المكاني، وصُغِ التصغيرَ والنَّسَب.'
     },
     {
+      id: 'munnawwar',
+      title: 'المنوّع — من كلِّ بستانٍ زهرة',
+      science: 'من جميع الأقسام',
+      scienceKey: 'all',
+      theme: 'emerald',
+      art: 'img/card-usul.jpg',
+      icon: '🎲',
+      badge: 'توزيعٌ متساوٍ بين الأقسام',
+      desc: 'أسئلةٌ من جميع أقسامِ علومِ العربيةِ في جلسةٍ واحدة، واسمُ القسمِ على كلِّ سؤالٍ، وتوزيعٌ متساوٍ لا يُغلبُ فيهِ علمٌ على علم.'
+    },
+    {
       id: 'derive',
       title: '٦. مَصْنَعُ الاشْتِقَاق وَسَبْكُ الصِّيَغ',
       science: 'الصرف التوليدي والمشتقات السبع',
@@ -99,7 +119,7 @@
     {
       id: 'nazm',
       title: '٧. مِعْمَارُ الجُمَل وَنَظْمُ البُلَغَاء',
-      science: 'نظرية النظم والتراكيب (الجرجاني)',
+      science: 'نظرية النظم والتراكيب',
       scienceKey: 'nahw',
       theme: 'sapphire',
       art: 'img/card-nahw.jpg',
@@ -120,7 +140,7 @@
     },
     {
       id: 'arud',
-      title: '٩. مِيزَانُ الشِّعْر وَبُحُورُ الخَلِيل',
+      title: '٩. مِيزَانُ الشِّعْرِ وَعِلْمُ البُحُورِ',
       science: 'علم العَروض والقافية وموسيقى الشعر',
       scienceKey: 'balagha',
       theme: 'emerald',
@@ -153,7 +173,7 @@
     },
     {
       id: 'sibawayh',
-      title: '١٢. مَقَامُ سِيبَوَيْه — المُنَاظَرَةُ الكُبْرَى',
+      title: '١٢. مَقَامُ النُّحاةِ — المُنَاظَرَةُ الكُبْرَى',
       science: 'البطولة الملحمية الجامعة + النطق الحيّ',
       scienceKey: 'all',
       theme: 'royal',
@@ -205,8 +225,222 @@
       icon: '🔍',
       badge: 'صرَّافُ اللحن',
       desc: 'ميَّزْ الكلمةَ الخاطئةَ في الجملة وعلِلْ صوابَها الفصيحَ المصروع.'
+    },
+    {
+      id: 'shir',
+      title: 'الشعرُ وشِعرُ العربِ',
+      science: 'علم الشعر وشعر العرب',
+      scienceKey: 'shir',
+      theme: 'emerald',
+      art: 'img/card-usul.jpg',
+      icon: '🌿',
+      badge: 'قسمٌ مولَّدٌ من البنكِ',
+      desc: 'أبياتٌ وأحكامٌ من قسمِ الشعرِ في البنكِ الكاملِ — تُقرأُ بمعرّفاتِها كما وردتْ.'
+    },
+    {
+      id: 'quran',
+      title: 'سُؤالُ القُرآنِ وضَبطُ التِّلاوة',
+      science: 'القرآن الكريم وأحكام التلاوة',
+      scienceKey: 'quran',
+      theme: 'emerald',
+      art: 'img/card-usul.jpg',
+      icon: '📖',
+      badge: 'قسمُ القرآنِ منَ البنكِ الكاملِ',
+      desc: 'العدُّ والرسمُ والوضعُ والإعرابُ القرآنيُّ من قسمِ القرآنِ في البنكِ الكاملِ — بخياراتِهِ كما وردتْ.'
+    },
+    {
+      id: 'dakhil',
+      title: 'مِيزانُ الدَّخيلِ وَالأَصيلِ',
+      science: 'فقه اللغة: أصلُ الألفاظِ ومصادرُها',
+      scienceKey: 'usul',
+      theme: 'gold',
+      art: 'img/card-usul.jpg',
+      icon: '🌍',
+      badge: 'تصنيفُ اللفظِ بتاريخِه',
+      desc: 'مَيِّزْ بينَ الدَّخيلِ والمُعرَّبِ والمُوَلَّدِ والأصيلِ بحسبِ انتقالِ اللفظِ وبنائِهِ في العربيةِ.'
+    },
+    {
+      id: 'rasm',
+      title: 'أَسْرارُ الرَّسْمِ العُثمانيِّ',
+      science: 'أصولُ الرسمِ العثمانيِّ وعدُّ المصحفِ',
+      scienceKey: 'sarf',
+      theme: 'emerald',
+      art: 'img/card-sarf.jpg',
+      icon: '📜',
+      badge: 'ما كُتِبَ في المصحفِ لا ما نُطِق',
+      desc: 'الهمزةُ والألفُ الصغيرةُ والحذفُ والوصلُ في رسمِ المصحفِ، وعدُّ الحروفِ على المرسومِ في السطرِ لا على المنطوقِ.'
+    },
+    {
+      id: 'dabt',
+      title: 'ضَبْطُ المَصادِرِ وَالأَوزانِ',
+      science: 'الضبطُ الصرفيُّ للمصادرِ والأوزانِ',
+      scienceKey: 'sarf',
+      theme: 'ruby',
+      art: 'img/card-sarf.jpg',
+      icon: '✒️',
+      badge: 'الحركةُ تُغيِّرُ الوزنَ والمعنى',
+      desc: 'اضبطْ مصدرَ الفعلِ ووزنَه ومرّتَه وهيئتَه، واعتمدْ على المعجمِ حيثُ يكونُ القياسُ غيرَ كافٍ.'
+    },
+    {
+      id: 'alghaz',
+      title: 'أَلْغازُ الدِّقَّةِ اللَّفْظيَّةِ',
+      science: 'دقةُ اللفظِ وتعدُّدُ المعنى بالحركةِ',
+      scienceKey: 'balagha',
+      theme: 'sapphire',
+      art: 'img/card-balagha.jpg',
+      icon: '🧩',
+      badge: 'حركةٌ واحدةٌ تبدّلُ المعنى',
+      desc: 'الكلمةُ قد تحتملُ معنيين بحركةٍ واحدةٍ، والألفُ قد تُكتبُ قائمةً أو ممالةً بحسبِ أصلِها؛ فاختبرْ دقّتَك في اللفظِ.'
+    },
+    {
+      id: 'gharib',
+      title: 'غَريبُ الحَديثِ وَالأَثَرِ',
+      science: 'فقه اللغة: غريبُ الحديثِ والأثرِ',
+      scienceKey: 'usul',
+      theme: 'crimson',
+      art: 'img/card-usul.jpg',
+      icon: '📿',
+      badge: 'لفظٌ نادرٌ في نصٍّ صحيح',
+      desc: 'ما معنى اللفظةِ الغريبةِ في الحديثِ أو الأثرِ أو الشاهدِ الشعريِّ؟ الشاهدُ يُعرضُ معها كما وردَ، والمعنى يُستخرجُ من المعجمِ لا من الحدسِ.'
+    },
+    {
+      id: 'qirab',
+      title: 'مِيزانُ الإِعرابِ في الكِتابِ',
+      science: 'إعرابُ القرآنِ الكريمِ وعلاماتُ الرفعِ والنصبِ والجرِّ',
+      scienceKey: 'nahw',
+      theme: 'royal',
+      art: 'img/card-nahw.jpg',
+      icon: '⚖️',
+      badge: 'الإعرابُ في موضعِه من الآيةِ',
+      desc: 'أيُّ إعرابٍ تحملُ الكلمةُ في الآيةِ كما وردتْ؟ كلُّ سؤالٍ يعرضُ الآيةَ شاهدًا، فتعرفُ الموضعَ قبلَ العلامةِ.'
+    },
+    {
+      id: 'nathr',
+      title: 'مَنثورُ الوَصايا وَالأَمثالِ',
+      science: 'النثرُ العربيُّ: الوصايا والخطبُ والأمثالُ',
+      scienceKey: 'balagha',
+      theme: 'sapphire',
+      art: 'img/card-balagha.jpg',
+      icon: '📜',
+      badge: 'من قائلِ القولِ ومن كتابِ روايتِه',
+      desc: 'وصايا العربِ وخُطَبُها وأمثالُها المنثورةُ: من قالَها لمن، وأيُّ كتابٍ رواها، وأيُّ كلمةٍ تُكمِلُ النصَّ الناقص.'
+    },
+    {
+      id: 'adab',
+      title: 'أَلقابُ الشُّعَراءِ وَعُصورُهم',
+      science: 'تاريخُ الأدبِ: العصورُ وألقابُ الشعراءِ ونسبةُ الأبياتِ',
+      scienceKey: 'balagha',
+      theme: 'gold',
+      art: 'img/card-balagha.jpg',
+      icon: '🖋️',
+      badge: 'الشاعرُ في عصرِه ولقبِه',
+      desc: 'لقبُ كلِّ شاعرٍ وعصرُه، ومن قائلُ البيتِ الذي يُعرَضُ أمامَك، من الجاهليةِ إلى العصرِ الحديثِ.'
+    },
+    {
+      id: 'masdar',
+      title: 'سُلَّمُ المَصادِرِ وَالصِّيَغ',
+      science: 'المصدرُ والصيغُ الصرفية',
+      scienceKey: 'masdar',
+      theme: 'gold',
+      art: 'img/card-sarf.jpg',
+      icon: '🌱',
+      badge: 'من الفعلِ إلى مصدرِه',
+      lead: 'اخترِ المصدرَ الصحيحَ لهذا الفعلِ، ولا تُقنعْك كثرةُ الصيغ.',
+      desc: 'علاقةُ الفعلِ بمصدرِه: أيُّ الأوزانِ يصحُّ لهذا الفعلِ، وأيُّها شاذٌّ عن قاعدتِه.'
+    },
+    {
+      id: 'tahwil',
+      title: 'مِحْوَلُ التَّحويلِ إِلى الفُصحى',
+      science: 'التحويلُ من العاميةِ إلى الفصحى',
+      scienceKey: 'tahwil',
+      theme: 'royal',
+      art: 'img/card-nahw.jpg',
+      icon: '🔄',
+      badge: 'حوِّلِ العاميةَ إلى فصحى',
+      lead: 'اخترِ الصيغةَ الفصيحةَ التي تُؤدّي المعنى نفسَه.',
+      desc: 'جملةٌ عاميةٌ تُعرضُ، وأمامَك صيغٌ فصيحةٌ؛ واحدةٌ تُؤدّي المعنى، والباقي يغيّرُه أو يفسدُه.'
+    },
+    {
+      id: 'alfaz',
+      title: 'مَعَاجِمُ الأَلفاظ',
+      science: 'معاني الألفاظِ ودلالاتها',
+      scienceKey: 'alfaz',
+      theme: 'emerald',
+      art: 'img/card-usul.jpg',
+      icon: '🗝️',
+      badge: 'اللفظةُ ومعناها',
+      lead: 'ما معنى هذه اللفظةِ في لسانِ العرب؟',
+      desc: 'الدلالةُ تُطلبُ من المعجمِ لا من السياقِ وحدَه؛ فاختبرْ معرفتَك بمعاني الألفاظِ كما وردتْ.'
+    },
+    {
+      id: 'amthal',
+      title: 'سِرَاجُ الأَمثال',
+      science: 'الأمثالُ العربيةُ ومورِدُها',
+      scienceKey: 'amthal',
+      theme: 'sapphire',
+      art: 'img/card-balagha.jpg',
+      icon: '🌾',
+      badge: 'أتمِمِ المثلَ بمثلِه',
+      lead: 'أتمِمِ المثلَ بلفظِه الذي جرى به العربُ.',
+      desc: 'المثلُ يُعرضُ ناقصًا، وأمامَك إتماماتٌ؛ واحدةٌ هي لفظُ العربِ، والباقي يُشبِهُه ولا يقومُ مقامَه.'
+    },
+    {
+      id: 'kutub',
+      title: 'خِزَانَةُ الكُتُب',
+      science: 'الكتبُ والمؤلّفاتُ ونسبةُ النقول',
+      scienceKey: 'kutub',
+      theme: 'crimson',
+      art: 'img/card-usul.jpg',
+      icon: '📕',
+      badge: 'الكتابُ ومؤلّفُه',
+      lead: 'إلى أيِّ كتابٍ يُنسَب هذا النقلُ أو هذا المؤلّف؟',
+      desc: 'نسبةُ الكتابِ إلى مؤلّفِه، والنقلُ إلى أصلِه، لا إلى ما يشيعُ على الألسنة.'
+    },
+    {
+      id: 'adhad',
+      title: 'مِيزَانُ الأَعدادِ وَالمَعدود',
+      science: 'الأعدادُ والعدادُ ومطابقتُهما',
+      scienceKey: 'adhad',
+      theme: 'gold',
+      art: 'img/card-balagha.jpg',
+      icon: '🔢',
+      badge: 'العددُ والمعدود',
+      lead: 'طابِقِ العددَ بالمعدودِ في التذكيرِ والتأنيثِ والصيغة.',
+      desc: 'من واحدٍ إلى عشرةٍ وما بعدَها: صيغُ العددِ وحكمُ المعدودِ معَه، والمطابقةُ التي يخطئُ فيها كثيرٌ.'
+    },
+    {
+      id: 'diyajir',
+      title: 'الدَّيَاجِير',
+      science: 'مفرداتُ الدياجيرِ ودلالاتُها',
+      scienceKey: 'diyajir',
+      theme: 'royal',
+      art: 'img/card-nahw.jpg',
+      icon: '🔤',
+      badge: 'من مفرداتِ الدياجير',
+      lead: 'اخترِ الصوابَ في هذه المفردةِ من قسمِ الدياجير.',
+      desc: 'أسئلةُ قسمِ الدياجير كما وردتْ في البنك، بخياراتِها وتعليلِها وشاهدِها إن وُجد.'
     }
   ];
+
+  /* المداخل التي تُعرض في اللوبي: تُخفى البطاقةُ التي لا أسئلةَ لها بعد تحميل البنك،
+     لأن بطاقةً تُفتح على لا شيء أسوأُ من غيابِها. وقبلَ وصولِ البنكِ تُعرض كلُّها. */
+  function poolSize(id){ try { return (window.FaseehQuestionFactory ? (window.FaseehQuestionFactory.buildPool(id) || []) : []).length; } catch(e){ return 0; } }
+  function bankLoaded(){
+    try {
+      if (window.FaseehSections && FaseehSections.total && FaseehSections.total() > 0) return true;   // صفوفٌ مسكوبةٌ بأيِّ طريقٍ (الطارئُ المضمَّنُ أو البنكُ الكاملُ)
+      var B = window.FaseehImportedBank;
+      if (B && typeof B === 'object' && Object.keys(B).length) return true;
+      var s = window.FaseehBankLoader && window.FaseehBankLoader.stats ? window.FaseehBankLoader.stats() : null;
+      return !!(s && s.rows > 0);
+    } catch(e){ return false; }
+  }
+  function playableMeta(){
+    /* بطاقةُ كلِّ لعبةٍ تُعرضُ إن كان لها أسئلةٌ؛ وألعابُ scienceKey==='all' (المنوّعُ ومقامُ سيبويه)
+       تُبنى جلساتُها من أقسامٍ حيَّةٍ في buildSessionDeck، فتُعرضُ دائمًا ولا تُحكَمُ بمجمّعةٍ واحدةٍ */
+    if(!bankLoaded()) return GAME_META;
+    return GAME_META.filter(function(gm){ return gm.scienceKey === 'all' || poolSize(gm.id) > 0; });
+  }
+
 
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -235,6 +469,7 @@
     bgmTrack: 'off', // 'off' | 'maqam_rast' | 'maqam_hijaz' | 'maqam_nahawand'
     bgmAudio: null,
     cache: {},
+
     play(name){
       if(this.muted) return;
       try{
@@ -432,6 +667,29 @@
       return shuffleOpts(pickUniquePrompts(shuffle(mFresh), 12)).map(q => Object.assign({}, q, { _sci: q.sci }));
     }
 
+    /* «المنوّع» (٥٫٢٧ — قرارُ المالكِ): أسئلةٌ من جميع الأقسامِ بتوزيعٍ متساوٍ (دورةٌ كاملةٌ على
+       كلِّ قسمٍ في كلِّ لفة)، واسمُ القسمِ مرفقٌ بكلِّ سؤالٍ ليبقى المستخدمُ عارفًا مصدرَهُ */
+    if(gameId === 'munnawwar'){
+      const gens = ['usul','nahw','sarf','balagha','irab','furuq','derive','nazm','arud','imla','adab','alfaz','qul','tashwih','masadir','rasm'];
+      let pools = gens.map(g => (FQF.buildPool(g) || []).filter(q => !isSeen(q)));
+      if (pools.reduce((a, p) => a + p.length, 0) < 12) pools = gens.map(g => (FQF.buildPool(g) || []));
+      const TARGET = 15;
+      const deckM = [];
+      let added = true;
+      while (deckM.length < TARGET && added) {
+        added = false;
+        for (let i = 0; i < pools.length && deckM.length < TARGET; i++) {
+          if (pools[i].length) {
+            const q = pools[i].splice(Math.floor(Math.random() * pools[i].length), 1)[0];
+            deckM.push(Object.assign({}, q, { _sci: q.sci }));
+            added = true;
+          }
+        }
+      }
+      return shuffleOpts(pickUniquePrompts(shuffle(deckM), TARGET)).map(q =>
+        Object.assign({}, q, { _sec: window.FaseehSections ? FaseehSections.titleOf(q.sci || q._sci) : (q.sci || '') }));
+    }
+
     // البنكُ النهائيُّ المعتمدُ (٤٨٢٦) كما هو — كلُّ سؤالٍ بخياراتِهِ الأصليَّةِ بلا توليد
     const base = FQF ? FQF.buildPool(gameId) : [];
     // دمجُ الأسئلةِ المولَّدةِ سحابيًّا في الجلساتِ فعليًّا — بتحقيقِ البنيةِ ووسمِ الصوابِ (تدقيقُ #10)
@@ -497,11 +755,33 @@
     const root = document.getElementById('gamesRoot');
     if(!root) return;
 
+    /* ٦٫٠٠ (تصميمُ المالكِ): حالةُ «لا بنكٍ بعدُ» — شاشةُ انتظارٍ بزرِّ إعادةِ المحاولةِ، لا كروتَ فارغةً ولا انهيارًا */
+    if (window.FaseehSections && FaseehSections.total() === 0) {
+      /* حالةُ «لا بنكٍ بعدُ»: شاشةُ انتظارٍ بزرِّ إعادةِ المحاولةِ — وأثناءِ فكِّ الضغطِ أولَ تشغيلٍ نسبةٌ حيةٌ */
+      const Rp0 = window.FaseehBankRemote;
+      const busy = Rp0 && (Rp0.state() === 'decompress' || Rp0.state() === 'reading' || Rp0.state() === 'parsing');
+      const waitLine = busy
+        ? '<div style="font-size:11.5px;font-weight:700;margin-top:6px;">جارٍ تجهيزُ البنكِ الكاملِ من أصولِ التطبيقِ… <span id="bankPctTxt">' + Rp0.pct() + '٪</span></div>'
+        : '<div style="font-size:11.5px;font-weight:700;margin-top:6px;">البنكُ الكاملُ يُجهَّزُ من أصولِ التطبيقِ — أو أعدِ المحاولةَ الآنَ</div>';
+      root.innerHTML = '<div class="g-bank-wait" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:14px;padding:18px 14px;text-align:center;font-weight:800;color:var(--green-900);font-size:15px;">⏳ بانتظارِ بنكِ الأسئلةِ' + waitLine + '<button id="bankRetryBtn" type="button" style="margin-top:10px;background:var(--green-900);color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:800;font-size:13px;cursor:pointer;">أعدِ المحاولةَ</button></div>';
+      const rbt0 = root.querySelector('#bankRetryBtn');
+      if (rbt0) rbt0.addEventListener('click', () => { FaseehAudio.play('tap'); if (window.FaseehBankRemote) FaseehBankRemote.retry(); });
+      return;
+    }
+    /* شريطُ حالةِ البنكِ الكاملِ: تنزيلٌ بتقدُّمٍ / تجهيزٌ / خطأٌ بإعادةِ المحاولةِ / جاهزٌ بالعدِّ الكاملِ */
+    const BRs = window.FaseehBankRemote;
+    const bankBanner = !BRs ? '' :
+      BRs.state() === 'decompress' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ جارٍ تجهيزُ البنكِ الكاملِ من الأصولِ… <span id="bankPctTxt">' + BRs.pct() + '٪</span></div>' :
+      (BRs.state() === 'gunzip' || BRs.state() === 'reading' || BRs.state() === 'parsing') ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ تجهيزُ البنكِ الكاملِ (فكُّ الضغطِ والقراءةُ)…</div>' :
+      BRs.state() === 'error' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">' + (BRs.errorText ? BRs.errorText(BRs.error()) : 'تعذّر تحميل بنك الأسئلة. أعد المحاولة.') + ' <button id="bankRetryBtn" type="button" style="background:var(--green-900);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-weight:800;font-size:11px;cursor:pointer;">أعدِ المحاولةَ</button></div>' :
+      BRs.ready() ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">✓ البنكُ الكاملُ مُحمَّلٌ (' + FaseehSections.total() + ' سؤالًا)</div>' : '';
+
     const rk = getRankInfo(gState.xp);
     const uPct = masteryPct('usul'), nPct = masteryPct('nahw'), sPct = masteryPct('sarf'), bPct = masteryPct('balagha');
     const customCount = getDynamicCloudQuestions().length;
 
-    const visibleGames = GAME_META.filter(gm => gState.catFilter === 'all' || gm.scienceKey === gState.catFilter || gm.scienceKey === 'all');
+    const PLAYABLE = playableMeta();
+    const visibleGames = PLAYABLE.filter(gm => gState.catFilter === 'all' || gm.scienceKey === gState.catFilter || gm.scienceKey === 'all');
 
     root.innerHTML = `
       <!-- بطاقة المقام العلمي المزوّدة بلوحة دار الحكمة -->
@@ -509,7 +789,7 @@
         <div class="g-rank-top">
           <div class="g-rank-emblem">${rk.current.icon}</div>
           <div class="g-rank-info">
-            <div class="g-rank-sub">مَقَامُكَ العِلْمِيُّ • ١٦ لُعْبَةً عُلْيَا</div>
+            <div class="g-rank-sub">مَقَامُكَ العِلْمِيُّ • أربعُ طبقاتٍ ومقامُكَ الحاليُّ</div>
             <div class="g-rank-title">${esc(rk.current.title)}</div>
           </div>
           <div class="g-currencies">
@@ -533,15 +813,16 @@
 
       ${customCount ? `<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:11.5px;font-weight:800;color:var(--green-900);">✨ تم دمج <b>${customCount}</b> تحدّيات سحابية مولَّدة خصيصًا لتوجّهاتك داخل الألعاب!</div>` : ''}
 
-      <!-- تصفية حسب العلم -->
-      <div class="g-tier-bar" style="grid-template-columns:repeat(5,1fr);margin-bottom:7px;">
-        ${[
-          {v:'all', l:'الكل (' + GAME_META.length + ')'},
+      ${bankBanner}
+      <!-- تصفية حسب العلم — تتولَّدُ من البنكِ نفسِهِ (§٥): كارتٌ لكلِّ قسمٍ لهُ صفوفٌ، بالاسمِ والمجموعِ، ولا يُخفى قسمٌ لأنَّ لعبةً لم تُعلِنْ علمَهُ -->
+      <div class="g-tier-bar" style="grid-template-columns:repeat(auto-fit,minmax(88px,1fr));margin-bottom:7px;">
+        ${(window.FaseehSections ? window.FaseehSections.chips(PLAYABLE) : [
+          {v:'all', l:'الكل (' + PLAYABLE.length + ')'},
           {v:'usul', l:'📜 الأصول'},
           {v:'nahw', l:'⚖️ النحو'},
           {v:'sarf', l:'⚒️ الصرف'},
           {v:'balagha', l:'💎 البلاغة'}
-        ].map(c => `<button class="g-tier-btn ${gState.catFilter===c.v?'active':''}" data-cat="${c.v}">${c.l}</button>`).join('')}
+        ]).map(c => `<button class="g-tier-btn ${gState.catFilter===c.v?'active':''}" data-cat="${c.v}">${c.l}</button>`).join('')}
       </div>
 
       <!-- تصفية حسب طبقة الصعوبة -->
@@ -573,6 +854,7 @@
           </button>
         `).join('')}
       </div>
+      ${visibleGames.length === 0 && gState.catFilter !== 'all' ? '<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:12px;font-weight:700;color:var(--green-900);">📚 أسئلةُ هذا القسمِ محفوظةٌ في البنكِ وستُمارَسُ ضمنَ ألعابِهِ — لعبةُ القسمِ قيدُ الإعدادِ</div>' : ''}
     `;
 
     root.querySelectorAll('[data-cat]').forEach(btn => {
@@ -583,6 +865,9 @@
         renderLobby();
       });
     });
+
+    const rbtn = root.querySelector('#bankRetryBtn');
+    if (rbtn) rbtn.addEventListener('click', () => { FaseehAudio.play('tap'); if (window.FaseehBankRemote) FaseehBankRemote.retry(); renderLobby(); });
 
     root.querySelectorAll('[data-tier]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -601,6 +886,29 @@
     });
   }
 
+  /* شاشةُ الأقسامِ تتولَّدُ من البنكِ (§٥): عندَ وصولِ البنكِ المدمجِ (أو حزمةٍ عندَ الطلبِ)
+     تُعادُ رسمُ اللوبي حصرًا إنْ كانتْ ظاهرةً — فتظهرَ كروتُ الأقسامِ بمجموعاتِها من البياناتِ */
+  if (window.FaseehSections && FaseehSections.onChange) {
+    FaseehSections.onChange(function () {
+      const r = document.getElementById('gamesRoot');
+      if (r && r.children.length) { try { renderLobby(); } catch (e) {} }
+    });
+  }
+
+  /* البنكُ الكاملُ: تحديثُ النسبةِ حيًّا بلا إعادةِ رسمٍ، وإعادةُ الرسمِ عندَ تغيُّرِ الحالةِ إنْ كانتِ اللوبيُّ ظاهرةً */
+  if (window.FaseehBankRemote && FaseehBankRemote.onProgress) {
+    FaseehBankRemote.onProgress(function (p) {
+      const el = document.getElementById('bankPctTxt');
+      if (el) el.textContent = p + '٪';
+    });
+    FaseehBankRemote.onState(function (s) {
+      if (s === 'ready' || s === 'error' || s === 'decompress' || s === 'reading' || s === 'parsing') {
+        const r3 = document.getElementById('gamesRoot');
+        if (r3 && r3.querySelector('[data-cat]')) { try { renderLobby(); } catch (e) {} }
+      }
+    });
+  }
+
   let pendingGameId = null;
   function startGame(gameId){
     // البنكُ يُحمَّلُ بعدَ أولِ رسمٍ (5.16): لا نبدأُ لعبةً قبلَ وصولِه، وإلا بُنِيَ الدَّورُ من المولِّدِ لا من المعتمد
@@ -613,7 +921,9 @@
       return;
     }
     const meta = GAME_META.find(g => g.id === gameId);
-    const deck = buildSessionDeck(gameId, gState.tierFilter);
+    let deck = buildSessionDeck(gameId, gState.tierFilter);
+    /* بندُ ٣ من البوصلةِ (٥٫٢٧): الأولويةُ تُغيِّرُ ترتيبَ الأسئلةِ فعلًا — أسئلةُ المسارِ المختارِ تتقدَّمُ في الجلسةِ */
+    if (window.FaseehCompass && FaseehCompass.orderedByPreference) deck = FaseehCompass.orderedByPreference(deck);
     if(gameId === 'blitz'){
       startBlitzMode(meta, deck);
       return;
@@ -698,6 +1008,8 @@
           session.combo = 0;
           FaseehAudio.play('wrong');
         }
+        /* بوصلةُ التوجهاتِ (٥٫٢٧): إحصاءٌ حقيقيٌّ لكلِّ مسارٍ وقسمٍ — يُحفَظُ محليًّا ويُحدَّثُ بعدَ كلِّ جلسةٍ */
+        if (window.FaseehCompass && typeof FaseehCompass.record === 'function') FaseehCompass.record(q.sci || q._sci || session.meta.scienceKey, !!ok);
         saveGameState();
         session.idx++;
         drawBlitz({ ok, msg: (ok ? '✅ أحسنت! ' : '❌ تنبّه: ') + itemNote });
@@ -800,7 +1112,7 @@
       <div class="g-arena-wrap theme-${session.meta.theme}">
         <div class="g-arena-top">
           <button class="g-exit-btn" id="gExitLobby">✕ خروج</button>
-          <div class="g-arena-progress">المسألة ${session.idx + 1} / ${session.deck.length}</div>
+          <div class="g-arena-progress">المسألة <span dir="ltr">${session.idx + 1} / ${session.deck.length}</span></div>
           <div class="g-arena-stats">
             ${heartsHtml}
             <span class="g-combo-badge ${session.combo >= 2 ? 'hot' : ''}">🔥 ×${Math.max(1, session.combo)}</span>
@@ -844,10 +1156,28 @@
       gState.dirhams -= 10; saveGameState();
       session.usedHint = true; btnHint.disabled = true;
       FaseehAudio.play('tap');
-      const shortHint = (q.explain || '').split(/[؛.!]/)[0] + '...';
+      /* إضاءةٌ تُلمِّحُ لا تُحلِّ (طلبُ المالكِ): إشارةُ اتجاهٍ علميَّةٌ من نوعِ السؤالِ — لا كشفُ الصوابِ ولا موضعِه */
+      const HINT_BY_CAT = {
+        'الصرف': 'فكِّرْ في وزنِ الصيغةِ وحروفِ الجذرِ الأصليةِ — أيُّ الخياراتِ وحدها تقعُ من الجذرِ نفسِهِ؟',
+        'النحو': 'تابِعْ العاملَ في الجملةِ واسألْ: ماذا يُلزمُهُ هذا العاملُ من إعرابٍ؟',
+        'البلاغة': 'ابحثْ عن الصورةِ الأرشقِ معنًى لا الأوضحَ حرفيًّا — وأشرِفْ على أسلوبِ الحكمِ',
+        'الإملاء': 'ركِّزْ على همزاتِ أوائلِ الكلماتِ والقاعدةِ الحاكمةِ لكلِّ موضعٍ',
+        'القراءة': 'اقرأْ الجملةَ كاملةً بإيقاعها — الخطأُ يُكشفُ بالإيقاعِ قبلَ الوعيِ',
+      };
+      const catKey = (q.category || q.sci || q.scienceKey || '').toString();
+      /* سلسلةُ الأولويةِ (عقدُ الصفِّ §٢): تلميحا الصفِّ أولًا، ثم أولُ جملةِ الشرحِ إن
+         لم تُسلّمِ الجوابَ، ثم إضاءةُ الفئةِ — ولا يسمّي أيُّها الجوابَ أبدًا */
+      const _V = window.FaseehBankValidator || null;
+      const _ans = (q.ct || q.correct_text || '');
+      const _rowHints = [q.hint1, q.hint2].filter(h => h && (!_V || _V.revealFree(h, _ans)));
+      const _fs = _V ? _V.firstSentence(q.explain || q.explanation || '') : (q.explain || q.explanation || '');
+      const hintTxt = _rowHints[0]
+        || (_fs && (!_V || _V.revealFree(_fs, _ans)) ? _fs : '')
+        || HINT_BY_CAT[catKey]
+        || 'راجِعْ قاعدةَ الدرسِ المرتبطةِ بهذا النوعِ — وامنحْ كلَّ خيارٍ فرصةَ تفكيرٍ';
       const box = document.getElementById('gFeedbackBox');
       box.classList.remove('hidden');
-      box.innerHTML = `<div class="g-hint-peek">💡 <b>إضاءةٌ من القاعدة:</b> ${esc(shortHint)}</div>`;
+      box.innerHTML = `<div class="g-hint-peek">💡 <b>إضاءةٌ دونَ حلٍّ:</b> ${esc(hintTxt)}</div>`;
     });
 
     btn5050.addEventListener('click', () => {
@@ -1101,6 +1431,7 @@
 
     // 7. الاختيار العلمي المحقّق (أصول • فروق • بلاغة • عروض • إملاء)
     body.innerHTML = `
+      ${(session.meta && session.meta.lead) ? `<p class="g-sub-prompt" style="margin:0 0 7px;font-weight:800;">${esc(session.meta.lead)}</p>` : ''}
       <div class="g-manuscript-box"><p class="g-prompt-text">${esc(q.prompt)}</p></div>
       <div class="g-opts-stack">
         ${q._preparedOpts.map((opt, idx) => `<button class="g-opt-btn" data-idx="${idx}" data-ok="${opt.isCorrect ? '1' : '0'}">${optLetter(idx)}${esc(opt.text)}</button>`).join('')}
@@ -1170,8 +1501,10 @@
       fb.innerHTML = `
         <div class="g-scholarly-card ${ok ? 'ok' : 'bad'}">
           <div class="g-sc-head">${ok ? '✅ ' : '📖 '}${esc(headline)}</div>
-          ${leveledUp ? `<div class="g-rankup-alert">👑 ارتقيتَ إلى مقامٍ علميٍّ جديد: <b>${esc(newRank)}</b>!</div>` : ''}
+          ${leveledUp ? `<div class="g-rankup-alert">ارتقيتَ إلى: <b>${esc(newRank)}</b></div>` : ''}
           <div class="g-sc-explain"><b>📜 بطاقةُ التحقيقِ والتعليل:</b><br>${esc(q.explain)}</div>
+          ${q.source ? `<div class="g-src" style="margin-top:6px;font-size:13px;color:var(--ink-2,#5a4634);"><b>📕 المصدرُ:</b> ${esc(q.source)}</div>` : ''}
+          ${(q.shahid && (!window.FaseehBankValidator || window.FaseehBankValidator.shahidText(q.shahid))) ? `<div class="g-shahid" style="margin-top:4px;font-size:13px;color:var(--ink-2,#5a4634);"><b>📜 الشاهدُ:</b> ${esc(window.FaseehBankValidator.shahidText(q.shahid))}${(typeof q.shahid === 'object' && q.shahid.context) ? ' — <i>' + esc(q.shahid.context) + '</i>' : ''}</div>` : ''}
           <button class="g-next-btn" id="gNextTurnBtn">
             ${(session.idx + 1 >= session.deck.length || (session.hearts !== null && session.hearts <= 0)) ? '🏁 عرضُ حصيلةِ الجولة' : 'المسألةُ التالية ⬅'}
           </button>
@@ -1211,7 +1544,7 @@
         </div>
         <div class="g-sum-actions">
           <button class="g-confirm-btn ready" id="gReplayBtn">🔄 جولةٌ جديدةٌ بمسائلَ مختلفة</button>
-          <button class="g-back-lobby-btn" id="gBackLobbyBtn">🏛️ العودةُ إلى ميدانِ الألعاب (١٦ لعبة)</button>
+          <button class="g-back-lobby-btn" id="gBackLobbyBtn">🏛️ العودةُ إلى ميدانِ الألعاب (${GAME_META.length} لعبة)</button>
         </div>
       </div>
     `;
@@ -1222,8 +1555,11 @@
 
   window.FaseehGames = {
     renderLobby, startGame,
+    gameCount: () => playableMeta().length,
+    visibleIds: () => playableMeta().map(g => g.id),
     getState: () => gState,
     getRankInfo: () => getRankInfo(gState.xp),
+    rankTitle: () => getRankInfo(gState.xp).current.title,
     masteryPct,
     isPlaying: () => !!session,
     exitToLobby: renderLobby,

@@ -50,6 +50,15 @@
   /* ============================================================
      شاشة اختيار المرحلة العمرية (١٣+ فقط) — قبل البدء
      ============================================================ */
+  /* أيقوناتُ المراحلِ العُمْرِيَّةِ: SVG مضمَّنٌ بدل الإيموجي — لا يعتمدُ على خطِّ إيموجي في الجهازِ
+     (كانَ 🌱 U+1F331 و📚 U+1F4DA يظهرانِ مربّعًا فارغًا حينَ لا يغطّيهما خطُّ النظام). */
+  var AGE_ICONS = {
+    t13: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a10 10 0 1 0 20 0"/><path d="M12 19a10 10 0 0 1 10 -10"/><path d="M2 9a10 10 0 0 1 10 10"/><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5"/><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5"/></svg>',
+    t18: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6"/><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4"/></svg>',
+    t25: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M9 4m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z"/><path d="M5 8h4"/><path d="M9 16h4"/><path d="M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041z"/><path d="M14 9l4 -1"/><path d="M16 16l3.923 -.98"/></svg>',
+    tpro: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6l4 6l5 -4l-2 10h-14l-2 -10l5 4z"/></svg>'
+  };
+
   function showOnboarding(prefill, onDone) {
     const ov = el(`<div class="onboard-overlay">
       <span class="onboard-badge">فَصِيح • للأعمار ١٣ فأكثر</span>
@@ -62,7 +71,7 @@
     const grid = ov.querySelector('#ageGrid');
     A.AGE_TIERS.forEach(t => {
       const c = el(`<div class="age-card ${t.id === sel ? 'sel' : ''}" data-id="${t.id}">
-        <div class="ic">${t.id === 't13' ? '🌱' : t.id === 't18' ? '🎓' : t.id === 't25' ? '📚' : '👑'}</div>
+        <div class="ic">${AGE_ICONS[t.id] || AGE_ICONS.t13}</div>
         <div class="t">${t.label}</div><div class="d">${t.desc}</div></div>`);
       c.addEventListener('click', () => { sel = t.id; grid.querySelectorAll('.age-card').forEach(x => x.classList.remove('sel')); c.classList.add('sel'); ov.querySelector('#ageGo').disabled = false; });
       // زرُّ البدءِ مفعَّلٌ ما دامتْ مرحلةٌ مختارةٌ سلفًا (تدقيقُ #20)
@@ -265,6 +274,8 @@
   function renderStories() {
     const root = document.getElementById('screen-stories');
     if (!root) return;
+    /* قارئُ القصصِ المسموعةِ (٥٫٢٨): يستولي على الشاشةِ فقط إذا وصلَ stories.json — وإلا تبقى الشاشةُ الحاليةُ */
+    if (window.FaseehStoriesV2 && FaseehStoriesV2.takeover(root, renderStories._cat)) return;
     clear(root);
     let curCat = renderStories._cat || 'all';
     const CATS = [
@@ -296,6 +307,7 @@
       root.appendChild(card);
     });
   }
+  window.FaseehRenderStories = renderStories;
   function openStory(s) {
     let i = 0, score = 0;
     function frame() {
@@ -403,7 +415,7 @@
       const streak = (prev.daily && Number(prev.daily.streak)) || 0;
       const done = el(`<div class="cert-wrap"><h2 style="color:var(--green-800)">✅ أنجزتَ تحدي اليوم</h2>
         <p class="sub">عُدْ غدًا لتحدٍّ جديد. إعادةُ اللعبِ لا تُضيفُ نقاطًا ولا تُغيّرُ سلسلتك.</p>
-        <div class="acc-row"><div class="acc-mini"><b>${prevScore}/${total}</b><span>صحيح</span></div><div class="acc-mini"><b>${streak}</b><span>سلسلة أيام</span></div></div>
+        <div class="acc-row"><div class="acc-mini"><b dir="ltr">${prevScore}/${total}</b><span>صحيح</span></div><div class="acc-mini"><b dir="ltr">${streak}</b><span>سلسلة أيام</span></div></div>
         <button class="v5-btn green" id="dDone">تم</button></div>`);
       sheet.querySelector('#dailyBody').appendChild(done);
       done.querySelector('#dDone').addEventListener('click', () => sheet.remove());
@@ -429,7 +441,7 @@
       if (qi >= qs.length) { finish(); return; }
       const q = qs[qi];
       const opts = q.options || [];
-      const div = el(`<div class="story-q"><div class="pq">${qi + 1}/${qs.length}: ${esc(q.prompt)}</div>
+      const div = el(`<div class="story-q"><div class="pq"><span dir="ltr">${qi + 1}/${qs.length}</span>: ${esc(q.prompt)}</div>
         ${opts.map((o, i) => `<button class="story-opt" data-i="${i}"><b>${OPT_LETTERS[i] || ''}</b> ${esc(stripBakedLetter(o))}</button>`).join('')}</div>`);
       body.appendChild(div);
       div.querySelectorAll('.story-opt').forEach(b => b.addEventListener('click', () => {
@@ -525,23 +537,21 @@
     const sheet = el(`<div class="v5-overlay"><div class="v5-sheet about-sheet">
       <button class="v5-close">✕</button>
       <div class="about-hero"><span class="ah-logo">ف</span><div><b>فصيح</b><small id="aboutVer">الإصدار <span data-app-ver></span></small></div></div>
-      <p class="sub">رفيقك الذكي لإتقان العربية الفصحى: محادثة حيّة بالذكاء الاصطناعي، ١٦ لعبةً و٤٨٢٦ سؤالًا محقَّقًا بلا تكرار، قراءة مشكولة بنطق ملوَّن، قصص وأدب، إملاء صوتي، حسابات ونسخ احتياطي، موسيقى مقامات، تحدٍّ يومي ووضع ليلي.</p>
+      <p class="sub">رفيقك الذكي لإتقان العربية الفصحى: محادثة حيّة بالذكاء الاصطناعي، ${(window.FaseehCounts ? FaseehCounts.ar(FaseehCounts.games() || 0) : '')} لعبةً و${(window.FaseehCounts ? FaseehCounts.ar(FaseehCounts.questions() || 0) : '')} سؤالًا محقَّقًا بلا تكرار، قراءة مشكولة بنطق ملوَّن، قصص وأدب، إملاء صوتي، حسابات ونسخ احتياطي، موسيقى مقامات، تحدٍّ يومي ووضع ليلي.</p>
       <div class="section-title"><span>👤 المطوّر</span></div>
       <div class="dev-card">
         <div class="dev-name">دكتور حماده سعد</div>
-        <div class="dev-row"><span>📧 البريد</span><a href="mailto:H.saad1991@gmail.com">H.saad1991@gmail.com</a></div>
         <div class="dev-row"><span>📞 الهاتف</span><a href="tel:01068457205">01068457205</a></div>
         <div class="dev-row"><span>🌐 فيسبوك</span><a href="https://www.facebook.com/HaMaDaSaaDmedoo" target="_blank" rel="noopener">HaMaDaSaaDmedoo</a></div>
       </div>
       <div class="section-title"><span>🔄 التحديثات</span></div>
-      <input class="v5-input" id="updUrlInput" placeholder="رابط ملف التحديث (version.json) من موقعك" dir="ltr" />
       <div class="dev-links" style="margin-top:8px;">
-        <button class="v5-btn green" id="updSave">💾 حفظ الرابط</button>
-        <button class="v5-btn gold" id="updCheck">🔄 تحقق الآن</button>
+        <button class="v5-btn gold" id="updCheck">🔄 تحقّقْ من التحديثات الآن</button>
       </div>
       <div class="dev-links">
-        <a class="v5-btn green" href="mailto:H.saad1991@gmail.com">✉️ راسل المطور</a>
-        <a class="v5-btn gold" href="https://www.facebook.com/HaMaDaSaaDmedoo" target="_blank" rel="noopener">💬 صفحة فيسبوك</a>
+        <a class="v5-btn green" href="https://wa.me/201068457205?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D0%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%81%D8%B5%D9%8A%D8%AD" target="_blank" rel="noopener">💬 راسل المطوّر على واتساب</a>
+        <a class="v5-btn gold" href="https://www.facebook.com/HaMaDaSaaDmedoo" target="_blank" rel="noopener">🌐 صفحة فيسبوك</a>
+        <a class="v5-btn green" href="privacy.html" target="_blank" rel="noopener">🔒 سياسة الخصوصية</a>
       </div>
       <p class="sub" style="text-align:center;margin-top:12px;">صُنع بحبٍ لخدمة لغة الضاد 🌿</p>
     </div></div>`);
@@ -551,14 +561,7 @@
     try {
       const av = (window.FaseehUpdate && FaseehUpdate.appVersion());
       if (av && av.name) sheet.querySelector('#aboutVer').textContent = 'الإصدار ' + av.name;
-      const inp = sheet.querySelector('#updUrlInput');
-      inp.value = (window.FaseehUpdate && FaseehUpdate.getURL()) || '';
-      sheet.querySelector('#updSave').addEventListener('click', () => {
-        FaseehUpdate.setURL(inp.value);
-        toast(inp.value.trim() ? '✅ تم حفظ رابط التحديثات' : '🗑 تم مسح رابط التحديثات');
-      });
       sheet.querySelector('#updCheck').addEventListener('click', () => {
-        FaseehUpdate.setURL(inp.value);
         FaseehUpdate.check(true);
       });
     } catch (e) {}

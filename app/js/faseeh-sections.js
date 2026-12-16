@@ -1,0 +1,195 @@
+/* =====================================================================
+   فصيح — سجلُّ الأقسامِ (V2 — ٦٫٠٠) — متطلبُ صاحبِ المشروعِ المسجَّلُ في §٥:
+   «شاشةُ الأقسامِ تتولَّدُ من البنكِ الجديدِ نفسِهِ، لا من قائمةٍ ثابتةٍ»:
+   - كلُّ قسمٍ لهُ صفوفٌ في البنكِ يظهرُ بكارتٍ باسمِهِ ومجموعِ أسئلتِهِ،
+     محسوبًا من البياناتِ وقتَ العرضِ — لا مكتوبًا في الكودِ.
+   - ظهورُ الكارتِ تابعٌ لوجودِ صفوفٍ في البنكِ فقط: لا يبقى قسمٌ مخفيًّا
+     لأنَّ لعبةً لم تُعلِنْ علمَهُ (تُلغي قاعدةَ §٤ القديمةِ في الظهورِ).
+   - meta هنا سجلُّ عَلَمٍ للعرضِ حصرًا (مفتاحٌ ← اسمٌ وأيقونةٌ)، لا قائمةُ
+     ظهورٍ؛ قسمٌ اسمُهُ غيرُ معروفٍ هنا يظهرُ تلقائيًّا باسمِ بياناتِهِ.
+   - الدياجيرُ قسمٌ ظاهرٌ بكارتٍ مستقلٍّ (قاعدةُ ٤٠٣ مدخلَ لهجةٍ) متى وردتْ
+     صفوفُهُ في البنكِ — معَ النحوِ والصرفِ والبلاغةِ والإملاءِ والعروضِ
+     والإعرابِ والفروقِ والأصولِ والنظمِ والأدبِ.
+   الإدخالُ الآليُّ: البنكُ المدمجُ إنْ حاضرٍ، وإلا معَ وصولِ الحميلِ الثقيلِ
+   (FaseehHeavy) — ثمَّ تُبلَّغُ الواجهةُ عبرَ onChange لإعادةِ رسمِ الشاشةِ.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var DIAC = /[\u064B-\u065F\u0670\u0640]/g;
+  function bare(s, stripParens) {
+    var t = String(s == null ? '' : s).replace(DIAC, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    if (stripParens) t = t.replace(/[(（][^)）]*[)）]/g, '');
+    return t.replace(/\s+/g, '');
+  }
+
+  var ALIAS = { diajir: 'diyajir' }; /* مرادفاتُ المفاتيحِ بينَ الإصداراتِ */
+  var META = [
+    { key: 'usul',      title: 'الأصول',               icon: '📜' },
+    { key: 'nahw',      title: 'النحو',                icon: '⚖️' },
+    { key: 'sarf',      title: 'الصرف',                icon: '⚒️' },
+    { key: 'balagha',   title: 'البلاغة',              icon: '💎' },
+    { key: 'irab',      title: 'الإعراب',              icon: '🧭' },
+    { key: 'quranirab', title: 'إعرابُ آياتِ القرآن',   icon: '📖' },
+    { key: 'quran',     title: 'القرآن',               icon: '📖' },
+    { key: 'masdar',    title: 'المصدرُ والصيغُ',      icon: '🌱' },
+    { key: 'qirab',     title: 'الأقرابُ',             icon: '🧿' },
+    { key: 'derive',    title: 'الاشتقاقُ',            icon: '⚙️' },
+    { key: 'khata',     title: 'الخطأُ اللغويُّ',      icon: '🚩' },
+    { key: 'tadqiq',    title: 'التدقيقُ اللغويُّ',    icon: '🔬' },
+    { key: 'sniper',    title: 'كشفُ اللحنِ',          icon: '🎯' },
+    { key: 'blitz',     title: 'متنوعُ (برقُ الفصاحةِ)', icon: '⚡' },
+    { key: 'adhad',     title: 'الأعدادُ والعدادُ',    icon: '🔢' },
+    { key: 'dakhil',    title: 'الأفعالُ الداخلةُ',    icon: '🚪' },
+    { key: 'dabt',      title: 'الضبطُ والإعرابُ',     icon: '🎧' },
+    { key: 'gharib',    title: 'الغريب',               icon: '🪔' },
+    { key: 'imla',      title: 'الإملاء',              icon: '✍️' },
+    { key: 'adab',      title: 'الأدب',                icon: '🏛️' },
+    { key: 'shir',      title: 'الشعر',                icon: '🎋' },
+    { key: 'nathr',     title: 'النثر',                icon: '📃' },
+    { key: 'amthal',    title: 'الأمثال',              icon: '🌾' },
+    { key: 'alfaz',     title: 'الألفاظ',              icon: '🗝️' },
+    { key: 'furuq',     title: 'الفروق',               icon: '🔍' },
+    { key: 'rasm',      title: 'الرسم',                icon: '🖋️' },
+    { key: 'arud',      title: 'العروض',               icon: '🥁' },
+    { key: 'nazm',      title: 'النظم',                icon: '🧶' },
+    { key: 'masadir',   title: 'المصادر',              icon: '📚' },
+    { key: 'tahwil',    title: 'التحويلُ من العامية',   icon: '🔄' },
+    { key: 'diyajir',   title: 'الدياجير',             icon: '🔤' },
+    { key: 'afsah',     title: 'الأفصحُ',              icon: '⚖️' },
+    { key: 'qul',       title: 'قل ولا تقل',           icon: '🗣️' },
+    { key: 'tashwih',   title: 'التصويب',              icon: '✅' },
+    { key: 'kutub',     title: 'الكتبُ والمؤلفات',      icon: '📕' },
+    { key: 'alghaz',    title: 'الألغاز',              icon: '🧩' },
+    { key: 'mix',       title: 'متنوع',                icon: '🎯' }
+  ];
+
+  var counts = {};      /* مفتاحُ القسمِ ← عددُ الصفوفِ المُدخلةِ */
+  var extraTitles = {}; /* أسماءُ الأقسامِ المستحدثةِ الأصليةُ (ما قبلَ التطبيعِ) */
+  var listeners = [];   /* الواجهةُ تُعيدُ الرسمَ عندَ وصولِ البنكِ */
+
+  function catKey(cat) {
+    var c = String(cat).trim();
+    if (!c) return null;
+    if (ALIAS[c]) c = ALIAS[c];
+    /* المخططُ الحقيقيُّ (M3) يجيءُ بمفاتيحَ إنجليزيةٍ (sarf…) — تُعرَفُ مباشرةً */
+    for (var j = 0; j < META.length; j++) if (META[j].key === c) return c;
+    for (var i = 0; i < META.length; i++) if (META[i].title === c) return META[i].key;
+    var b = bare(c);
+    for (i = 0; i < META.length; i++) if (bare(META[i].title) === b) return META[i].key;
+    var b2 = bare(c, true);
+    for (i = 0; i < META.length; i++) if (bare(META[i].title, true) === b2) return META[i].key;
+    var k = 'c_' + (b2 || b); /* قسمٌ جديدٌ كليًّا — كارتٌ باسمِ بياناتِهِ الأصليِّ */
+    if (!extraTitles[k]) extraTitles[k] = c;
+    return k;
+  }
+
+  function keyFor(row) {
+    if (!row) return null;
+    var cat = row.category != null ? String(row.category).trim() : '';
+    var sci = row.sci != null ? String(row.sci).trim() : '';
+    if (cat) return catKey(cat);
+    if (sci === 'all') return 'mix';
+    if (sci) return catKey(sci) || sci; /* المرادفاتُ معروفةٌ هنا أيضًا */
+    return null;
+  }
+
+  function notify() {
+    listeners.slice().forEach(function (f) { try { f(); } catch (e) {} });
+  }
+
+  /* تأجيلٌ آمنٌ (خارجَ دورةِ الإدخالِ) — يعملُ بلا setTimeout في البيئاتِ المحدودةِ */
+  function later(f) {
+    if (typeof setTimeout === 'function') { try { setTimeout(f, 0); return; } catch (e) {} }
+    f();
+  }
+
+  /* الاستبدالُ الكاملُ (٦٫٠٠): يُمحى العدُّ الحاليُّ (البنكُ الطارئُ) قبلَ إدخالِ البنكِ الكاملِ المُنزَّلِ */
+  function reset() {
+    counts = {};
+    extraTitles = {};
+    notify();
+  }
+
+  /* يقبلُ مصفوفةَ صفوفٍ أو كائنًا قيمُهُ مصفوفاتٌ (بنكُ الألعابِ/المستوياتِ) — والجمعُ تراكميٌّ */
+  function ingest(data) {
+    if (!data) return 0;
+    var rows = [];
+    if (Array.isArray(data)) rows = data;
+    else Object.keys(data).forEach(function (k) { if (Array.isArray(data[k])) rows = rows.concat(data[k]); });
+    var added = 0;
+    rows.forEach(function (r) {
+      var k = keyFor(r);
+      /* صفٌّ بلا قسمٍ — البوابةُ ترفضُهُ في البناءِ؛ هنا نتجاهلُهُ */
+      counts[k] = (counts[k] || 0) + 1;
+      added++;
+    });
+    if (added) later(notify);
+    return added;
+  }
+
+  function displayOf(key) {
+    for (var i = 0; i < META.length; i++) if (META[i].key === key) return META[i];
+    if (extraTitles[key]) return { key: key, title: extraTitles[key], icon: '📖' };
+    return { key: key, title: String(key).replace(/^c_/, ''), icon: '📖' };
+  }
+
+  /* كروتُ الأقسامِ من البنكِ: count > 0 فقط، مرتبةً نزولًا بالمجموعِ */
+  function cards() {
+    return Object.keys(counts).filter(function (k) { return counts[k] > 0; })
+      .map(function (k) { var m = displayOf(k); return { key: k, title: m.title, icon: m.icon, count: counts[k] }; })
+      .sort(function (a, b) { return b.count - a.count || (a.title < b.title ? -1 : 1); });
+  }
+
+  function totalCount() {
+    return Object.keys(counts).reduce(function (a, k) { return a + counts[k]; }, 0);
+  }
+
+  function chips(GAME_META) {
+    if (totalCount() > 0) { /* من البنكِ حصرًا — الظهورُ تابعٌ للصفوفِ لا لإعلانِ الألعابِ */
+      var out = [{ v: 'all', l: 'الكل (' + totalCount() + ')' }];
+      cards().forEach(function (c) { out.push({ v: c.key, l: c.icon + ' ' + c.title + ' (' + c.count + ')' }); });
+      return out;
+    }
+    /* ما قبلَ وصولِ البنكِ مؤقتًا — وبمجيءِ الصفوفِ يُحكَمُ بالصفوفِ حصرًا */
+    var active = {};
+    (GAME_META || []).forEach(function (g) {
+      if (g && g.scienceKey && g.scienceKey !== 'all') active[g.scienceKey] = 1;
+    });
+    var out2 = [{ v: 'all', l: 'الكل (' + GAME_META.length + ')' }];
+    META.forEach(function (m) { if (active[m.key]) out2.push({ v: m.key, l: m.icon + ' ' + m.title }); });
+    return out2;
+  }
+
+  window.FaseehSections = {
+    meta: META,
+    titleOf: function (key) {
+      var k = ALIAS[key] || key;
+      for (var i = 0; i < META.length; i++) if (META[i].key === k) return META[i].title;
+      return key || '';
+    },
+    title: function (key) {
+      var hit = null;
+      META.forEach(function (m) { if (m.key === key) hit = m; });
+      return hit ? hit.title : key;
+    },
+    chips: chips,
+    cards: cards,
+    ingest: ingest,
+    reset: reset,
+    keyFor: keyFor,
+    counts: function () { return counts; },
+    total: totalCount,
+    onChange: function (f) { if (typeof f === 'function') listeners.push(f); }
+  };
+
+  /* الإدخالُ الآليُّ للبنكِ المدمجِ (المُحمَّلُ بعدَ أولِ رسمٍ) */
+  if (window.FaseehImportedBank) {
+    ingest(window.FaseehImportedBank);
+  } else if (window.FaseehHeavy && window.FaseehHeavy.promise) {
+    window.FaseehHeavy.promise.then(function () {
+      ingest(window.FaseehImportedBank);
+      notify();
+    });
+  }
+})();
