@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "content_version": "2026-12-18",
+ "published_at": "2026-12-18T17:35:36+02:00",
+ "min_days_between": 5,
+ "packs": [
+  {
+   "id": "ناشئ",
+   "file": "banks/bank-nashia.json.gz",
+   "rows": 3730,
+   "bytes": 716889,
+   "md5": "4f018f4ff8a498e9131a0123ef95531a"
+  },
+  {
+   "id": "شباب",
+   "file": "banks/bank-shabab.json.gz",
+   "rows": 25305,
+   "bytes": 4899166,
+   "md5": "bcd0b5134203c85fd27cca3f0edc11b7"
+  },
+  {
+   "id": "محب",
+   "file": "banks/bank-muhibu.json.gz",
+   "rows": 34585,
+   "bytes": 7658912,
+   "md5": "bd12dd574d7297db7d6f2f7b9ab7d1ae"
+  },
+  {
+   "id": "متخصص",
+   "file": "banks/bank-mutakhasis.json.gz",
+   "rows": 22227,
+   "bytes": 5056637,
+   "md5": "606837c238916bbb59191dfbfa44e633"
+  }
+ ],
+ "stories": {}
+}
