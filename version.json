@@ -1,10 +1,10 @@
 {
  "appName": "فصيح — Faseeh",
- "versionCode": 60,
- "versionName": "6.03.8",
- "apkUrl": "https://github.com/Fasee7/fasee7/releases/download/v6.03.8/faseeh-v6.03.8.apk",
+ "versionCode": 55,
+ "versionName": "6.03.3",
+ "apkUrl": "https://github.com/Fasee7/fasee7/releases/download/v6.03.3/faseeh-v6.03.3.apk",
  "minSupportedCode": 1,
- "notes": "صارت أسئلةُ مستوى الناشئينَ والقصصُ كلُّها محزومةً داخلَ التطبيق، فلا يحتاجُ بعدَ التثبيت إلى تنزيلِها.\nوتُفتحُ القصصُ بلا تأخّرٍ، وبلا صوتٍ يُشغَّلُ معها.\nوأُضيفَ زرُّ «تحديث الأسئلة» لتحديثِ البنكِ متى شاء المستخدم.\nوأُضيفَ الحسابُ والدخول، وإحصاءُ الاستخدامِ بموافقةِ المستخدمِ وحدَه.",
+ "notes": "إصلاحُ عرضِ «أسئلة مستواك» في شاشةِ الأرقام، وتوحيدُ عددِ الألعاب، ورسالةُ المختبرِ بالعربيةِ بلا رمزٍ تقني",
  "updated": "2026-12-18",
- "apkSha256": "9437fcb8270ad078ceb6f1714d801b8107230cabb47fe254d3c69b467ccc696a"
+ "apkSha256": "9bcdd520c44b6a49e2dc2f9f4ad69455cc1728eacc433d6667de83aa52308c1b"
 }
