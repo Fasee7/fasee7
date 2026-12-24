@@ -1147,7 +1147,8 @@
           .replace(/^.*?(أعرب|اعرب|ما إعراب|ما اعراب|إعراب جملة|اعراب جمله)\s*[:：\-«"]?\s*/i, '')
           .replace(/[»"؟?]/g, '')
           .trim();
-        if(targetSent.length >= 3){
+        /* ١٧٥: لا بطاقةَ إعرابٍ من المحرّكِ المدمجِ حتى يُتحقَّقَ من دقّتِه (قِيسَ ٥/١٠ جملًا) */
+        if(false && targetSent.length >= 3){
           const parsed = NahwEngine.parseSentenceIrab(targetSent);
           if(parsed.length){
             const lines = parsed.map(p => `• **${p.word}**: ${p.irab}`).join('\n');

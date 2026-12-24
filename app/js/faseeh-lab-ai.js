@@ -150,9 +150,23 @@
     lastFailed = busyMode; busyMode = null;
   }
 
+
+  /* ١٧٥: لا يُعرَضُ إعرابٌ ولا وزنٌ غيرُ متحقَّقٍ منه — رسالةُ حقيقةٍ فقط، بلا زرٍّ ولا وعدٍ */
+  function unverifiedMsg(mode) {
+    const out = document.getElementById('labOutput');
+    if (!out) return;
+    out.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'lab-fail';
+    box.textContent = mode === 'irab'
+      ? 'الإعراب غير متاح في هذه النسخة.'
+      : 'الميزان والجذر غير متاحين في هذه النسخة.';
+    out.appendChild(box);
+  }
   function render(mode, j) {
     const out = document.getElementById('labOutput');
     if (!out) return;
+    if (mode === 'irab') { unverifiedMsg('irab', ''); return; }
     if (mode === 'irab' && j && Array.isArray(j.words) && j.words.length) {
       out.innerHTML = '<div class="lab-title">الإعرابُ كلمةً كلمة</div>' + j.words.map(w =>
         '<div class="lab-word"><b class="lw"></b><div class="lr"><span></span><i></i></div></div>').join('');
@@ -165,6 +179,7 @@
       });
       return;
     }
+    if (mode === 'sarf') { unverifiedMsg('sarf', ''); return; }
     if (mode === 'sarf' && j && (j.root || j.wazan)) {
       out.innerHTML = '<div class="lab-title">الميزانُ والجذرُ</div>' +
         '<div class="lab-row"><b>الجذر:</b> <span class="lr-root"></span></div>' +
@@ -203,6 +218,8 @@
   }
 
   function run(mode) {
+    /* ١٧٥: لا نداءَ ولا عرضَ لإعرابٍ أو وزنٍ غيرِ متحقَّقٍ منه — والبوّابةُ العامّةُ لا تُستعمَلُ لهما */
+    if (mode === 'irab' || mode === 'sarf') { unverifiedMsg(mode); return; }
     const inp = document.getElementById('labInput');
     if (!inp) return;
     const text = String(inp.value || '').trim();
