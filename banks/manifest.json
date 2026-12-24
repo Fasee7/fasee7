@@ -1,7 +1,7 @@
 {
  "v": 1,
- "generated_at": "2026-12-24T06:15:00+02:00",
- "source_md5": "0b045052de061f4ca7bbe84723ae7fa7",
+ "generated_at": "2026-12-24T06:20:00+02:00",
+ "source_md5": "7b1c9e4c053b7ce7f69075e4edc2c0b7",
  "banks": [
   {
    "level": "kids",
@@ -13,19 +13,19 @@
   },
   {
    "level": "muhibu",
-   "file": "muhibu-77d9f758.json.gz",
+   "file": "muhibu-4d5a0fad.json.gz",
    "rows": 34585,
    "sections": 31,
-   "bytes": 7099139,
-   "sha256": "77d9f7582e98528b5ab5d39e3e213f6dc827a87c3ed50d99d62fe2400b8043d0"
+   "bytes": 7099141,
+   "sha256": "4d5a0fadb0e35fdb09170ad1656a936f6a67cc6461766119c1cc59e6ed4323a7"
   },
   {
    "level": "mutakhasis",
-   "file": "mutakhasis-675a68cb.json.gz",
+   "file": "mutakhasis-2334e7f9.json.gz",
    "rows": 22224,
    "sections": 31,
-   "bytes": 4698145,
-   "sha256": "675a68cb1e753afc3609f3db09dd6ea27ff26d1e55edc45348359d90f10f9386"
+   "bytes": 4698168,
+   "sha256": "2334e7f98518f8c550f59401d3d419a0129f908825568bc385debc1dbc57ebac"
   },
   {
    "level": "nashia",
@@ -37,11 +37,11 @@
   },
   {
    "level": "shabab",
-   "file": "shabab-1c2e9325.json.gz",
+   "file": "shabab-666cf2bd.json.gz",
    "rows": 25300,
    "sections": 31,
-   "bytes": 4667736,
-   "sha256": "1c2e93259c7357823e7cabdaec64d5fc8bee8f472b26f78df5f422037700a4e6"
+   "bytes": 4667756,
+   "sha256": "666cf2bd730be6d557db563ff902f9dfcf52cbe13c29b2b38dbaaa004aefb229"
   }
  ]
 }
