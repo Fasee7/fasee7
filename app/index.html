@@ -1562,21 +1562,11 @@ function runHomeLab(mode){
 
   if(mode === 'sarf'){
     const firstWord = val.split(/\s+/)[0];
-    const s = FaseehAI.SarfEngine.analyzeWord(firstWord);
-    if(!s) return;
-    out.innerHTML = `
-      <div><b>⚒️ تحليل كلمة «${esc(s.word)}»:</b></div>
-      <div>• <b>الجذر اللغوي:</b> (${esc(s.root)}) &nbsp;|&nbsp; <b>الميزان الصرفي:</b> <span style="color:var(--ruby);font-weight:900;">${esc(s.wazn)}</span></div>
-      <div>• <b>الصيغة والباب:</b> ${esc(s.type)}</div>
-      <div>• <b>الإعلال والإبدال:</b> ${esc(s.ilal)}</div>
-      <div>• <b>أصل المعنى (ابن فارس):</b> ${esc(s.originMeaning)}</div>
-    `;
+    /* ١٧٥: لا يُعرَضُ وزنٌ غيرُ متحقَّقٍ منه */
+    out.innerHTML = '<div style="color:var(--red);font-weight:800;">الميزان والجذر غير متاحين في هذه النسخة.</div>';
   } else if(mode === 'irab'){
-    const parsed = FaseehAI.NahwEngine.parseSentenceIrab(val);
-    out.innerHTML = `
-      <div><b>⚖️ الإعراب الآلي للجملة:</b></div>
-      ${parsed.map(p => `<div>• <b>${esc(p.word)}:</b> ${esc(p.irab)}</div>`).join('')}
-    `;
+    /* ١٧٥: لا يُعرَضُ إعرابٌ غيرُ متحقَّقٍ منه */
+    out.innerHTML = '<div style="color:var(--red);font-weight:800;">الإعراب غير متاح في هذه النسخة.</div>';
   } else if(mode === 'fasih'){
     const neural = FaseehAI.NeuralCore.predict(val);
     const tr = FaseehAI.DialectTransformer.transformText(val);
