@@ -1,47 +1,47 @@
 {
- "v": 1,
- "generated_at": "2026-12-24T05:20:00+02:00",
- "source_md5": "52f60db4ecb29eaaaaad1006c3e5b3b4",
- "banks": [
-  {
-   "level": "kids",
-   "file": "kids-9dade93a.json.gz",
-   "rows": 300,
-   "sections": 5,
-   "bytes": 40237,
-   "sha256": "9dade93a6873ed8960b920a4ea37a54b579163706e2994bdbc815df059141749"
-  },
-  {
-   "level": "muhibu",
-   "file": "muhibu-de5f9242.json.gz",
-   "rows": 34585,
-   "sections": 31,
-   "bytes": 7099115,
-   "sha256": "de5f924273f633dc9ebbf321688625afb9e13c68b8597e7470cd26d6cb3ea2b9"
-  },
-  {
-   "level": "mutakhasis",
-   "file": "mutakhasis-23b4466b.json.gz",
-   "rows": 22225,
-   "sections": 31,
-   "bytes": 4698353,
-   "sha256": "23b4466b8af128ac00bd97d93e77d24214ac726e3d3a9b0bb07785be0e48859b"
-  },
-  {
-   "level": "nashia",
-   "file": "nashia-17b63270.json.gz",
-   "rows": 4724,
-   "sections": 32,
-   "bytes": 884750,
-   "sha256": "17b63270971996de201241a691df9b6a8257715d3874b7af42a3ac837bd22d41"
-  },
-  {
-   "level": "shabab",
-   "file": "shabab-669ea838.json.gz",
-   "rows": 25300,
-   "sections": 31,
-   "bytes": 4667549,
-   "sha256": "669ea83825e41f6900aabaab56c0154f926527605b0a61514e1915c735f167f4"
-  }
- ]
+  "v": 1,
+  "generated_at": "2026-12-24T06:05:00+02:00",
+  "source_md5": "52f60db4ecb29eaaaaad1006c3e5b3b4",
+  "banks": [
+    {
+      "level": "kids",
+      "file": "bank-kids.json.gz",
+      "rows": 300,
+      "sections": 5,
+      "bytes": 40569,
+      "sha256": "6b6f06ca494be31d101579d5fa44adffd3b977bb9d5892a27460a86665ca66fe"
+    },
+    {
+      "level": "muhibu",
+      "file": "muhibu-de5f9242.json.gz",
+      "rows": 34585,
+      "sections": 31,
+      "bytes": 7099115,
+      "sha256": "de5f924273f633dc9ebbf321688625afb9e13c68b8597e7470cd26d6cb3ea2b9"
+    },
+    {
+      "level": "mutakhasis",
+      "file": "mutakhasis-23b4466b.json.gz",
+      "rows": 22225,
+      "sections": 31,
+      "bytes": 4698353,
+      "sha256": "23b4466b8af128ac00bd97d93e77d24214ac726e3d3a9b0bb07785be0e48859b"
+    },
+    {
+      "level": "nashia",
+      "file": "nashia-17b63270.json.gz",
+      "rows": 4724,
+      "sections": 32,
+      "bytes": 884750,
+      "sha256": "17b63270971996de201241a691df9b6a8257715d3874b7af42a3ac837bd22d41"
+    },
+    {
+      "level": "shabab",
+      "file": "shabab-669ea838.json.gz",
+      "rows": 25300,
+      "sections": 31,
+      "bytes": 4667549,
+      "sha256": "669ea83825e41f6900aabaab56c0154f926527605b0a61514e1915c735f167f4"
+    }
+  ]
 }
