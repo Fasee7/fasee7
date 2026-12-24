@@ -1,7 +1,7 @@
 {
  "v": 1,
- "generated_at": "2026-12-24T06:20:00+02:00",
- "source_md5": "7b1c9e4c053b7ce7f69075e4edc2c0b7",
+ "generated_at": "2026-12-24T06:22:00+02:00",
+ "source_md5": "bb63a842abe531723a3dbed55e59c3a3",
  "banks": [
   {
    "level": "kids",
@@ -21,11 +21,11 @@
   },
   {
    "level": "mutakhasis",
-   "file": "mutakhasis-2334e7f9.json.gz",
+   "file": "mutakhasis-89a09e21.json.gz",
    "rows": 22224,
    "sections": 31,
-   "bytes": 4698168,
-   "sha256": "2334e7f98518f8c550f59401d3d419a0129f908825568bc385debc1dbc57ebac"
+   "bytes": 4698515,
+   "sha256": "89a09e2107b512471dc7138e158d55d628240edfb26c07f7c5faeee2302325f3"
   },
   {
    "level": "nashia",
