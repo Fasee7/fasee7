@@ -381,13 +381,8 @@
         label: 'OpenAI'
       };
     }
-    // الافتراضي المجاني الفوري بدون أي مفتاح! (ويقبل مفتاح Pollinations اختياريًّا لإزالة حدّ السرعة)
-    return {
-      url: 'https://text.pollinations.ai/openai',
-      headers: cloudCfg.apiKey ? { 'Authorization': 'Bearer ' + cloudCfg.apiKey.trim() } : {},
-      model: 'openai',
-      label: 'سحابة فصيح الذكية (مباشر)'
-    };
+    /* ١٧٣: لا وجهةَ سحابيةً بلا مفتاح — ولا بوّابةَ عامّةً في هذا الملفّ */
+    return null;
   }
 
   /* ---------- ٧. المحادثة السحابية الحيّة المدركة لتوجّهات المستخدم ---------- */
@@ -398,13 +393,15 @@
     }
 
     const dom = getDominantOrientation();
+    /* ١٧٣: لا بوّابةَ مجّانيةَ إطلاقًا — بلا مفتاحٍ نعملُ على المحرّكِ المدمجِ العربيِّ بلا أيِّ إرسال */
+    if(!cloudCfg.apiKey){
+      return { source: 'local', reply: (localAnalysis && localAnalysis.reply) || '', recast: (localAnalysis && localAnalysis.recast) || null,
+               badge: '🧠 المحرك المدمج (بلا مفتاح — بلا إرسال)' };
+    }
     const ep = resolveProviderEndpoint();
-    if(cloudCfg.provider !== 'pollinations' && !cloudCfg.apiKey){
-      // إن اختار مزوّدًا بمفتاح ولم يُدخل المفتاح بعد، نعود تلقائيًّا للسحابة المجانية الفورية
-      ep.url = 'https://text.pollinations.ai/openai';
-      ep.headers = {};
-      ep.model = 'openai';
-      ep.label = 'سحابة فصيح الذكية (مباشر)';
+    if(!ep){
+      return { source: 'local', reply: (localAnalysis && localAnalysis.reply) || '', recast: (localAnalysis && localAnalysis.recast) || null,
+               badge: '🧠 المحرك المدمج (بلا مفتاح — بلا إرسال)' };
     }
 
     const localDiagNotes = [];
@@ -460,6 +457,8 @@
       }
 
       aiReply = aiReply.trim();
+    /* ١٧٣: حارسُ العربية — ردٌّ بلا حرفٍ عربيٍّ واحدٍ مرفوضٌ ولا يُعرَض */
+    if(aiReply && !/[\u0600-\u06FF]/.test(aiReply)){ throw new Error('non_arabic_reply'); }
       if(!aiReply) throw new Error('استجابة فارغة');
 
       return {
@@ -483,12 +482,7 @@
   async function cloudComplete(systemText, userText, timeoutMs, onWait){
     if(cloudCfg.mode === 'offline') throw new Error('الوضع المحلي مفعّل');
     const ep = resolveProviderEndpoint();
-    if(cloudCfg.provider !== 'pollinations' && !cloudCfg.apiKey){
-      ep.url = 'https://text.pollinations.ai/openai';
-      ep.headers = {};
-      ep.model = 'openai';
-      ep.label = 'سحابة فصيح الذكية (مباشر)';
-    }
+    if(!ep || !cloudCfg.apiKey){ throw new Error('NO_KEY_LOCAL'); }
     const rawTxt = await postWithRetry(ep.url, ep.headers, {
       model: ep.model,
       messages: [
@@ -654,9 +648,7 @@
     // ٢. التوليد السحابي الحيّ المخصّص لتوجّهات المستخدم ونقاط ضعفه عبر الذكاء الاصطناعي متّصل!
     if(!addedText && cloudCfg.mode !== 'offline'){
       const ep = resolveProviderEndpoint();
-      if(cloudCfg.provider !== 'pollinations' && !cloudCfg.apiKey){
-        ep.url = 'https://text.pollinations.ai/openai'; ep.headers = {}; ep.model = 'openai';
-      }
+      if(!ep || !cloudCfg.apiKey){ throw new Error('NO_KEY_LOCAL'); }
       const prompt = [
         'أنتَ مصمِّمُ مناهجَ لغويةٍ خبيرٌ في تطبيق «فصيح».',
         `ولِّدْ حزمةَ تحديثٍ تعليميةٍ عربيةٍ جديدةً مخصَّصةً لمتعلِّمٍ توجُّهُه الفكريُّ هو: «${dom.title}» (${dom.desc}).`,
