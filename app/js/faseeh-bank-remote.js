@@ -19,7 +19,7 @@
      (version/size/md5) — البوابتانِ تُقرآنِ من البيانِ وقتَ التشغيلِ فاستبدالُ الأصلِ بملفٍّ واحدٍ
      (معَ بيانهِ) لا يمسُّ المنطقَ ولا يفتضي إعادةَ بناءٍ من الصفرِ (tools/swap-bank.sh) */
   var CONFIG = {
-    VERSION: 'v6w',
+    VERSION: 'v7w-kids',
     SLOT_GZ: 'bank-slot.gz',
     SLOT_MANIFEST: 'bank-slot.json',
     SIZE: 17952744,
@@ -112,17 +112,32 @@
       setState('error'); errKind = 'web-no-support'; return;
     }
     setState('decompress'); setPct(0);
-    fetch(CONFIG.SLOT_MANIFEST).then(function (r) {
+    /* ١٦٦: البيانُ نفسُه يُجلَبُ بلا تخزينٍ مؤقّتٍ — بيانٌ قديمٌ في الكاشِ يُبطلُ كلَّ ما بعدَه */
+    fetch(CONFIG.SLOT_MANIFEST + '?ts=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP_' + r.status + ' في ' + CONFIG.SLOT_MANIFEST);
       return r.json();
     }).then(function (man) {
       var total = man && man.size ? man.size : CONFIG.SIZE;
+      var ver = encodeURIComponent((man && man.version) || CONFIG.VERSION);
       setPct(5);
-      return fetch(CONFIG.SLOT_GZ).then(function (resp) {
-        if (!resp.ok) throw new Error('HTTP_' + resp.status + ' في ' + CONFIG.SLOT_GZ);
-        return resp.arrayBuffer();
+      /* ١٦٦: كسرُ الكاشِ بالنسخةِ لا بالحجم — زائرٌ عنده الملفُّ القديمُ في الكاشِ كانَ يقرأُ
+         بيانًا جديدًا فتفشلُ بوّابةُ الحجمِ ويُحرَمُ البنكَ كلَّه. */
+      function grab(url) {
+        return fetch(url, { cache: 'no-store' }).then(function (resp) {
+          if (!resp.ok) throw new Error('HTTP_' + resp.status + ' في ' + CONFIG.SLOT_GZ);
+          return resp.arrayBuffer();
+        });
+      }
+      return grab(CONFIG.SLOT_GZ + '?v=' + ver).then(function (ab) {
+        if (ab && ab.byteLength === total) return ab;
+        /* ١٦٦: حاجزٌ ثانٍ — محاولةٌ واحدةٌ بعنوانٍ مختلفٍ قبلَ إعلانِ الفشل.
+           زائرٌ يرى «تعذّر تحميل البنك» لا يعود. */
+        return grab(CONFIG.SLOT_GZ + '?nocache=' + Date.now()).then(function (ab2) {
+          if (ab2 && ab2.byteLength === total) return ab2;
+          fail('size'); return null;
+        });
       }).then(function (ab) {
-        if (ab.byteLength !== total) { fail('size'); return null; }
+        if (!ab) return null;
         setPct(60);
         var src = new Response(ab).body;
         return new Response(src.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -142,6 +157,7 @@
       fail('web:' + (e && e.message || 'io'));
     });
   }
+
 
   /* رسالةُ الفشلِ: جملةٌ واحدةٌ هادئةٌ بالفصحى للطالبِ — ونوعُ الخطأِ الحقيقيُّ في سجلٍّ داخليٍّ لا على الشاشةِ
      (أمرُ المالكِ: لا نصَّ إنجليزيًّا ولا اسمَ تقنيًّا ولا لفظَ «طارئ» أمامَ الطالبِ) */
