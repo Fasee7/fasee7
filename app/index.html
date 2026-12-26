@@ -131,6 +131,18 @@
   display:inline-block; margin-top:6px; padding:2px 8px; border-radius:999px;
   font-size:10px; font-weight:800; background:var(--green-50); color:var(--green-800); border:1px solid #cce8d9;
 }
+/* ٢٦٨: شارةُ المحتوى المولَّدِ بالذكاءِ الاصطناعيِّ — مطلبُ هواوي: نصٌّ يحوي «AI» و«مولَّد» */
+.ai-gen-label{ display:inline-flex; align-items:center; gap:6px; margin-top:7px; padding:4px 9px;
+  border-radius:10px; background:#F1FAF5 !important; border:1.5px solid #0F684C !important; max-width:100%; }
+.ai-gen-label .ai-chip{ display:inline-block; background:#0F684C !important; color:#FFFFFF !important; font-weight:900;
+  font-size:11px; line-height:1.5; letter-spacing:.5px; padding:1px 7px; border-radius:6px; direction:ltr; unicode-bidi:isolate; }
+.ai-gen-label .ai-txt{ color:#0B2E22 !important; font-weight:800; font-size:11.5px; line-height:1.6; }
+html.night .ai-gen-label{ background:#18211C !important; border-color:#E8B94A !important; }
+html.night .ai-gen-label .ai-chip{ background:#E8B94A !important; color:#1F2124 !important; }
+html.night .ai-gen-label .ai-txt{ color:#FFFFFF !important; }
+/* ٢٦٩: لا تراكبَ بين الشارةِ وزرِّ الصوتِ داخلَ فقاعةِ المحادثة */
+.bubble.ai{ padding-bottom:22px; }
+.bubble.ai .ai-gen-label{ margin-inline-start:36px; }
 
 :root{
   --green-950:#06251b; --green-900:#093829; --green-800:#0e4d38; --green-700:#0f684c;
@@ -2113,6 +2125,21 @@ function addBubble(html, who, extraClass, plainForTts) {
   area.scrollTop = area.scrollHeight;
   return div;
 }
+/* ٢٦٨: شارةُ النصِّ المولَّدِ بالذكاءِ الاصطناعيِّ (مطلبُ هواوي) — تُلحَقُ بالناتجِ السحابيِّ وحدَه */
+function aiGenLabelHtml() {
+  return '<span class="ai-gen-label" role="note"><span class="ai-chip">AI</span><span class="ai-txt">نصٌّ مولَّدٌ بالذكاء الاصطناعي</span></span>';
+}
+window.faseehAiLabelHtml = aiGenLabelHtml;
+window.faseehAiLabelInto = function (el) {
+  try {
+    if (!el) return null;
+    var w = document.createElement('div');
+    w.innerHTML = aiGenLabelHtml();
+    var n = w.firstChild;
+    if (n) el.appendChild(n);
+    return n;
+  } catch (e) { return null; }
+};
 function aiSayMarkdown(mdText, extraClass) {
   var plain = String(mdText || '').replace(/[*_#`•🎯💬💡✏️📜⚖️⚒️🎙️]/g, '');
   aiQueue = aiQueue.then(function () {
@@ -2247,7 +2274,7 @@ function handleAnswer(userText) {
             return _context.a(2);
           }
           if (out.source === 'cloud') {
-            html = mdBold(out.reply) + "<br><span class=\"cloud-source-tag\">".concat(esc(out.badge), "</span>");
+            html = mdBold(out.reply) + "<br><span class=\"cloud-source-tag\">".concat(esc(out.badge), "</span>") + aiGenLabelHtml();
             addBubble(html, 'ai', '', out.reply.replace(/[*_#`]/g, ''));
             chatHistory.push({
               who: 'ai',
@@ -2287,7 +2314,7 @@ window.__faseehAskCloud = function (text) {
       var last = ph.length ? ph[ph.length - 1].closest('.bubble') : null;
       if (last && last.parentNode) last.parentNode.removeChild(last);
       if (out && out.source === 'cloud' && out.reply) {
-        addBubble(mdBold(out.reply) + '<br><span class="cloud-source-tag">' + esc(out.badge) + '</span>', 'ai', '', String(out.reply).replace(/[*_#`]/g, ''));
+        addBubble(mdBold(out.reply) + '<br><span class="cloud-source-tag">' + esc(out.badge) + '</span>' + aiGenLabelHtml(), 'ai', '', String(out.reply).replace(/[*_#`]/g, ''));
         chatHistory.push({ who: 'ai', text: out.reply });
       } else {
         addBubble('تعذّر الوصول إلى خدمة التحليل الآن. أعد المحاولة بعد قليل.', 'ai');
