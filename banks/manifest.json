@@ -1,10 +1,6 @@
 {
- "v": 1,
- "generated_at": "2026-12-24T09:42:00+02:00",
- "source_md5": "3f60590e7f0ba49a44828f8b14412e01",
  "banks": [
   {
-   "level": "kids",
    "file": "bank-kids.json.gz",
    "rows": 300,
    "sections": 5,
@@ -12,36 +8,35 @@
    "sha256": "2c05d0a4f6f980849592c4f13b6d1ca0a56a1a4184d399785760563a7f9893d0"
   },
   {
-   "level": "muhibu",
-   "file": "muhibu-16168302.json.gz",
-   "rows": 35144,
+   "file": "bank-nashia.json.gz",
+   "rows": 4722,
    "sections": 32,
-   "bytes": 7251747,
-   "sha256": "16168302b75319c526f6b713c514096c40f7ff5dbdf2f78140e2d77dc4b6fa59"
+   "bytes": 903392,
+   "sha256": "450616dd4efce054adb648bc16e0dbbd604c29c9f60a966f1f14e9f8395fe163"
   },
   {
-   "level": "mutakhasis",
-   "file": "mutakhasis-4eeccdc4.json.gz",
-   "rows": 22345,
-   "sections": 32,
-   "bytes": 4763487,
-   "sha256": "4eeccdc4e0c4086f74cc5aec518832a9db6fb3ab5e45b913ab7b0dfd7244d530"
-  },
-  {
-   "level": "nashia",
-   "file": "nashia-4eaa8cb2.json.gz",
-   "rows": 3783,
-   "sections": 19,
-   "bytes": 719578,
-   "sha256": "4eaa8cb2c6a7d1e8e6718fbc38f8decc037efc7b021c65dfc17c5f54f29b8fcc"
-  },
-  {
-   "level": "shabab",
-   "file": "shabab-27dcc7a1.json.gz",
+   "file": "bank-shabab.json.gz",
    "rows": 25273,
-   "sections": 32,
-   "bytes": 4901970,
-   "sha256": "27dcc7a12fbddc2868640abb9a537294ea35240a022b99fb117d8fd6ad9e8ce7"
+   "sections": 31,
+   "bytes": 5028698,
+   "sha256": "418066036b62ed61854314d0bf959799560fc1f3e7d146131ebabf5b1cbe7903"
+  },
+  {
+   "file": "bank-muhibu.json.gz",
+   "rows": 35143,
+   "sections": 31,
+   "bytes": 7484049,
+   "sha256": "c12cb9393ad327138cb7798b3fa5c038cd59ce722fe3c0e8c8aeefea74d34151"
+  },
+  {
+   "file": "bank-mutakhasis.json.gz",
+   "rows": 22342,
+   "sections": 31,
+   "bytes": 4852446,
+   "sha256": "cbcd2aca6ea3e5ae51b2a5503962c2802a7335577c5d33d843db8eec981caadf"
   }
- ]
+ ],
+ "generated": "2026-12-25T22:30:00+02:00",
+ "appVersion": "6.5",
+ "versionCode": 267
 }
