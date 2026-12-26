@@ -42,7 +42,7 @@
 
 /* ===== شاشة العمر (Onboarding) ===== */
 .onboard-overlay {
-  position: fixed; inset: 0; z-index: 9000;
+  position: fixed; top:0; right:0; bottom:0; left:0; z-index: 9000;
   background: linear-gradient(160deg, #07271c, #0c3a29 60%, #114a34);
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
   padding: 38px 18px 24px; overflow-y: auto; color: #fff;
@@ -62,10 +62,11 @@
 .age-card .d { font-size: 11px; color: #bcd6c8; line-height: 1.6; margin-top: 4px; }
 .onboard-go { margin-top: 20px; background: linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1c2b1f; border:none; border-radius: 14px; padding: 13px 40px; font-size: 15px; font-weight: 900; cursor: pointer; font-family: inherit; }
 .onboard-go:disabled { opacity:.4; cursor: not-allowed; }
+.onboard-warn { font-size: 12.5px; color: #f1dc92; text-align:center; margin-top: 8px; line-height:1.6; }
 
 /* ===== عام: الأدراج والنوافذ المنبثقة ===== */
 .v5-overlay {
-  position: fixed; inset: 0; z-index: 8000; background: rgba(4,18,12,.62);
+  position: fixed; top:0; right:0; bottom:0; left:0; z-index: 8000; background: rgba(4,18,12,.62);
   display: flex; align-items: flex-end; justify-content: center; backdrop-filter: blur(3px);
 }
 .v5-sheet {
@@ -90,20 +91,23 @@
 .acc-meta { font-size:11px; color: var(--muted); }
 .acc-row { display:flex; gap:8px; flex-wrap:wrap; margin: 10px 0; }
 .acc-mini { flex:1; min-width:70px; background: var(--paper2); border:1px solid var(--line); border-radius:12px; padding:9px; text-align:center; }
-.acc-mini b { display:block; font-size:17px; color: var(--green-800); }
+.acc-mini b { display:block; font-size:20px; font-weight:900; line-height:1.45; color: var(--green-800); }
 .acc-mini span { font-size:10px; color: var(--muted); }
 .avatar-grid { display:grid; grid-template-columns: repeat(6,1fr); gap:7px; margin:8px 0 4px; }
 .avatar-pick { font-size:22px; height:40px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper2); cursor:pointer; }
 .avatar-pick.sel { border-color: var(--gold); background: var(--gold-bg); }
 .v5-btn { border:none; border-radius:12px; padding:11px; font-family:inherit; font-weight:900; font-size:13px; cursor:pointer; width:100%; margin-top:8px; }
+/* زرُّ ورقةِ المستوياتِ داخلَ صفٍّ مرنٍ: لا يمتصُّ العرضَ كلَّه فيسحقَ النصَّ (تدقيقُ ١٧ ديسمبر) */
+#lvList .v5-btn{ flex:0 0 auto; width:auto; min-height:44px; padding:11px 14px; margin-top:0; white-space:nowrap; }
+#lvList > div > div{ min-width:0; }
 .v5-btn.green { background: linear-gradient(135deg,var(--green-700),var(--green-900)); color:#fff; }
 .v5-btn.gold { background: linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#1c2b1f; }
 .v5-btn.ghost { background: var(--paper2); color: var(--ink); border:1px solid var(--line); }
 .v5-input { width:100%; box-sizing:border-box; padding:11px 12px; border-radius:12px; border:1.5px solid var(--line); background:var(--paper2); color:var(--ink); font-family:inherit; font-size:14px; margin-top:6px; }
 
 /* ===== الموسيقى ===== */
-.music-tabs { display:flex; gap:7px; margin-bottom:12px; }
-.music-tab { flex:1; border:none; border-radius:11px; padding:10px 4px; font-family:inherit; font-weight:900; font-size:12px; cursor:pointer; background:var(--paper2); color:var(--muted); }
+.music-tabs { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px; }
+.music-tab { flex:1 1 calc(33.333% - 7px); min-width:0; white-space:nowrap; border:none; border-radius:11px; padding:10px 4px; font-family:inherit; font-weight:900; font-size:12px; cursor:pointer; background:var(--paper2); color:var(--muted); }
 .music-tab.active { color:#fff; }
 .track-list { display:flex; flex-direction:column; gap:8px; }
 .track-item { display:flex; align-items:center; gap:10px; background:var(--paper2); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px; cursor:pointer; }
@@ -337,7 +341,8 @@
   background:#232a22; color:var(--gold-light); border-color:#3a4a38;
 }
 :root.night .g-card-art-icon{ background:#2b2614; }
-:root.night .g-card-art-strip{ background:#1d231c !important; background-image:linear-gradient(135deg,#1d231c,#232a22) !important; }
+/* ١٠٩: تعتيمٌ خفيفٌ فوقَ صورةِ الغلاف — ٠٫٤٢ + multiply كانا يُطفئانِ الصورةَ كلَّها */
+:root.night .g-card-art-strip{ background-color:#1d231c !important; box-shadow:inset 0 0 0 999px rgba(10,20,15,.20); }
 :root.night .g-confirm-btn{ background:#232a22; border-color:#3a4a38; color:var(--ink); }
 :root.night .g-confirm-btn.ready{ background:linear-gradient(135deg,#0f684c,#13825f); color:#fff; border-color:transparent; }
 :root.night .g-scale-svg, :root.night .g-rank-emblem{ background:#2b2614; }
@@ -409,8 +414,52 @@
 .kb-key.haraka, .kb-key.punct, .kb-key.space{ color:var(--kb-ink) !important; }
 .kb-key.kback, .kb-key.kenter{ background:var(--kb-acc-bg) !important; color:var(--kb-acc-ink) !important; box-shadow:0 1.5px 0 var(--kb-shadow) !important; }
 .kb-key.lang, .kb-key.kset{ background:var(--kb-spec-bg) !important; color:var(--kb-spec-ink) !important; }
-:root.night .kb-input-row input{ background:#fff !important; color:#1F2124 !important; border-color:#C8CCD1 !important; }
-:root.night .suggest-chip, :root.night .suggest-chip.literary, :root.night .suggest-chip.cloud, :root.night .suggest-chip.lahn{ background:#fff !important; color:#1F2124 !important; border-color:#1F2124 !important; }
-:root.night .fasih-btn{ background:#1F2124 !important; color:#fff !important; }
-:root.night .kb-msg.me{ background:#1F2124 !important; color:#fff !important; }
-:root.night .kb-msg.friend{ background:#fff !important; color:#1F2124 !important; }
+/* ٦٫٠٢ (١٧ ديسمبر): كانتْ هذه الكتلةُ تَقْلِبُ عناصرَ شاشةِ اللوحةِ إلى أبيضَ ساطعٍ في الوضعِ الليليِّ
+   (حقلٌ وشرائحُ وفقاعاتُ رسائل) — فصارتْ داكنةً مثلَ بقيّةِ الشاشة. */
+:root.night .kb-input-row input{ background:#121A15 !important; color:#F0EBDE !important; border-color:#2A342D !important; }
+:root.night .suggest-chip, :root.night .suggest-chip.literary, :root.night .suggest-chip.cloud, :root.night .suggest-chip.lahn{ background:#1B231D !important; color:#EAF3EC !important; border-color:#2A342D !important; border-color:#1F2124 !important; }
+:root.night .fasih-btn{ background:#2A2410 !important; color:#F3E7C6 !important; border-color:#4A3D15 !important; }
+:root.night .kb-msg.me{ background:#14352A !important; color:#D9F2E4 !important; }
+:root.night .kb-msg.friend{ background:#17241D !important; color:var(--ink) !important; }
+
+/* حساب فصيح (٦٫٠٣) */
+.account603-dialog{position:fixed;margin:auto;width:min(calc(100% - 24px),480px);max-height:calc(100% - 24px);box-sizing:border-box;border:1px solid var(--line);border-radius:18px;direction:rtl;overflow:auto;z-index:2100;}
+.account603-dialog::backdrop{background:rgba(4,15,10,.72);}
+.account603-dialog a{color:var(--green-900);}
+.account603-dialog label{display:block;margin:10px 0;}
+.account603-dialog button,#reminder603 button{min-height:44px;}
+.account603-nonmodal{top:0;right:0;bottom:0;left:0;}
+#reminder603{position:fixed;inset-inline:10px;bottom:76px;z-index:65;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:13px;}
+#reminder603 span{flex:1;}
+#reminder603 button{padding:6px 10px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:10px;font:inherit;}
+.stats603-actions{display:flex;gap:8px;margin-top:10px;}
+.stats603-actions .v5-btn{flex:1;min-width:0;min-height:44px;}
+.account603-dialog{animation:none;}
+.account603-dialog .v5-input{display:block;min-height:44px;border:1px solid var(--muted,#5a6a60);background:var(--paper2,#f6f2e6);color:var(--ink,#1f2124);}
+.account603-dialog .v5-btn.ghost{border:1px solid var(--muted,#5a6a60);}
+.preview603-note{border:1px solid #9A7824;background:#FFF0CD;color:#513705;padding:8px 10px;border-radius:9px;font-weight:700;line-height:1.55;}
+html.night #deletion603 .preview603-note{border-color:#AD8B39;background:#3D2D0D;color:#FFF0CD;}
+html.night .account603-dialog.v5-sheet button.v5-btn.green,html.night .report603-overlay .v5-sheet #rSend{background:#24694F !important;color:#FFFFFF !important;border:1px solid #84BF9E !important;}
+html.night .account603-dialog.v5-sheet button.v5-btn.gold{background:#684F17 !important;color:#FFF3D6 !important;border:1px solid #C6A95A !important;}
+html.night .account603-dialog.v5-sheet button.v5-btn.ghost,html.night .report603-overlay .v5-sheet #rCancel{background:#162019 !important;color:#E9E4D6 !important;border:1px solid #8E9F93 !important;}
+.report603-overlay #rState.report603-confirmed{color:#126345 !important;font-weight:800;}
+html.night .report603-overlay #rState{color:#C7D6C9 !important;}
+html.night .report603-overlay #rState.report603-confirmed{color:#A5ECC2 !important;}
+
+/* ══ ١٫٢٠: ألوانٌ كانت تُحسَبُ في JS عندَ الإنشاءِ فتبقى على حالِها بعدَ تبديلِ الوضع ══ */
+.rep-btn{color:#5A6A60;border:1px solid #E0E4E7;background:#fff}
+.rep-btn.rep-inline{color:#3A4A40}
+.rep-btn.rep-sent{color:#1B5E20;border-color:#C9E3C9;background:#F1F8F1}
+html.night .rep-btn{color:#EAF3EC;border-color:#2A342D;background:#1B231D}
+html.night .rep-btn.rep-inline{color:#D7E2D9}
+html.night .rep-btn.rep-sent{color:#BFE3C6;border-color:#2A342D;background:#1E2A22}
+.msg-ok{color:#1B5E36}
+.msg-warn{color:#8A6D1F}
+.msg-err{color:#B3261E}
+html.night .msg-ok{color:#8FD3A6}
+html.night .msg-warn{color:#E8C46A}
+html.night .msg-err{color:#F08A80}
+/* ١٫٢٠: مقطوعةٌ غيرُ مشحونةٍ ولا منزَّلة — زرُّ تنزيلٍ صريحٌ بدلَ تشغيلِ بديل */
+.track-item.dl-only .track-dl{border:1px solid var(--line,#E0E4E7);background:#F1F4F2;color:#5A6A60;font-family:inherit;font-size:11.5px;font-weight:700;border-radius:9px;padding:5px 9px;cursor:pointer}
+html.night .track-item.dl-only .track-dl{background:#1B231D;color:#D7E2D9;border-color:#2A342D}
+.track-item.dl-only .track-dl:disabled{opacity:.6;cursor:default}

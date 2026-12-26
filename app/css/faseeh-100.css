@@ -1,0 +1,20 @@
+/* ١٠٠ — البند ٣: لوحٌ معتمٌ خلف نصِّ القصة، فلا تتراكب آخرُ الأسطر مع زخرفةِ الورقة */
+.st2-text {
+  background: #0B1A13 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .35);
+}
+html.night .st2-text { background: #0A100C !important; }
+
+/* ١٠٠ — البند ٦: البطاقةُ الثالثةُ في شبكةِ عمودين تأخذُ العرضَ كاملًا، فلا تبقى خليّةٌ فارغة */
+.home-extra-grid > :nth-child(3):last-child,
+.modes-grid > :nth-child(3):last-child { grid-column: 1 / -1; }
+
+/* ١٠٢: البطاقةُ الثالثةُ بعرضٍ كاملٍ صار محتواها في الوسطِ تمامًا لا مبعثرًا */
+.home-extra-grid > :nth-child(3):last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+}

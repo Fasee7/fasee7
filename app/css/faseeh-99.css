@@ -1,0 +1,37 @@
+/* ٩٩: تظليلُ الخيارِ الخاطئِ الذي ضغطَه المستخدمُ — ظاهرٌ على السمةِ الفاتحةِ والداكنةِ معًا.
+   لا يمسُّ الخيارَ الصحيحَ (.correct / .ok)، ولا يُطبَّقُ إلّا على الزرِّ الذي نُقرَ عليه. */
+.g-opt-btn.wrong,
+.story-opt.bad,
+.trk-opt.bad,
+.g-slot.slot-bad {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  border-width: 2px !important;
+  color: #b91c1c !important;
+  box-shadow: inset 0 0 0 1px #dc2626 !important;
+}
+html.night .g-opt-btn.wrong,
+html.night .story-opt.bad,
+html.night .trk-opt.bad,
+html.night .g-slot.slot-bad {
+  background: #4a1d1d !important;
+  border-color: #f87171 !important;
+  border-width: 2px !important;
+  color: #ffd9d9 !important;
+  box-shadow: inset 0 0 0 1px #f87171, 0 0 12px rgba(248, 113, 113, .45) !important;
+}
+
+/* ٩٩ب: تظليلُ الإجابةِ الصحيحةِ ظاهرًا في الوضعِ الداكنِ أيضًا — بنفسِ قوّةِ الأحمر.
+   (الفاتحُ يبقى على ألوانِ التطبيقِ الأصليةِ: أخضرُ واضحٌ أصلًا) */
+html.night .g-opt-btn.correct,
+html.night .story-opt.ok,
+html.night .story-opt.good,
+html.night .trk-opt.ok,
+html.night .trk-opt.good,
+html.night .g-slot.slot-ok {
+  background: #123524 !important;
+  border-color: #4ade80 !important;
+  border-width: 2px !important;
+  color: #bbf7d0 !important;
+  box-shadow: inset 0 0 0 1px #4ade80, 0 0 12px rgba(74, 222, 128, .35) !important;
+}

@@ -1,0 +1,256 @@
+/* ١٠٣ — (٦) مقاساتُ اللمسِ والخطّ والتباين */
+.bottom-nav .nav-item { min-height: 48px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
+.bottom-nav .nav-item span, .bottom-nav .nav-item small { font-size: 12px !important; line-height: 1.25 !important; }
+.chip, .seg-btn, .sect-chip, .text-chip, .story-cat, .music-tab { min-height: 44px !important; font-size: 12px !important; padding-top: 8px !important; padding-bottom: 8px !important; }
+.lab-btn { min-height: 44px !important; font-size: 12px !important; }
+#heroStartBtn, .hero-start, .db-btn, .drill-btn { min-height: 48px !important; font-size: 13px !important; padding: 12px 16px !important; }
+.v5-btn, .g-next-btn, .st2-play, .st2-nav, .trk-opt, .story-opt, .g-opt-btn { min-height: 44px !important; }
+.mic-btn, .send-btn { min-width: 48px !important; min-height: 48px !important; }
+/* شريطُ تسجيلِ الدخول: كان ذهبيًّا على كريميٍّ (تباين ٢٫٣٨:١) — نصٌّ غامقٌ على أرضيّةٍ فاتحةٍ صريحة */
+/* ١٠٩: الشريطُ الفعليُّ في التطبيقِ هو #reminder603 (المنشأُ في faseeh-account-v603) لا #loginBar */
+#reminder603 { background: #FFFDF4 !important; color: #14231B !important; border-top: 1px solid #C9A227 !important; }
+#reminder603, #reminder603 * { color: #14231B !important; font-weight: 800 !important; }
+#reminder603 a, #reminder603 button { color: #0F3B2C !important; text-decoration: underline; }
+/* ١٠٩: في الداكنِ صار الزرُّ داكنًا على داكنٍ — خلفيةٌ فاتحةٌ صريحةٌ ونصٌّ غامق */
+#reminder603 button { background: #FFFFFF !important; border: 1px solid #C9A227 !important; border-radius: 10px !important; padding: 6px 12px !important; }
+
+/* ١٠٣ب — الشريطُ السفليُّ لم يعد يغطّي المحتوى: حشوٌ سفليٌّ فعليٌّ على الحاويةِ القابلةِ للتمرير */
+/* ١٥٤: الحجزُ السفليُّ صارَ متغيّرًا محسوبًا من الشريطِ الفعليِّ (--reminder-reserve يضبطُه
+   barSpace() من getBoundingClientRect)، والاحتياطُ 78px حينَ لا شريطَ. */
+.screen, #mainScroll, main, .chat-area { padding-bottom: calc(var(--reminder-reserve, 78px) + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ١٠٣ب — أزرارُ المحادثةِ كانت بلا صنفٍ فترثُ شكلَ المتصفّح (outset أسود، زوايا صفر) */
+.ctrl-btn {
+  border: 1px solid #D8D2C4 !important; border-radius: 12px !important; background: #FFFFFF !important;
+  color: #0F3B2C !important; font: inherit !important; font-size: 12.5px !important; font-weight: 800 !important;
+  padding: 10px 12px !important; min-height: 44px !important; min-width: 48px !important; cursor: pointer;
+}
+html.night .ctrl-btn { background: #141B16 !important; color: #EFEAE0 !important; border-color: #2A342D !important; }
+
+/* ١٠٣ب — لوحةُ الكتابةِ بقيت بيضاءَ ساطعةً في الوضعِ الداكن */
+html.night .kb-key, html.night .kb-row button { background: #1B2620 !important; color: #F0EBDE !important; border-color: #2A342D !important; }
+html.night #kbInput, html.night .kb-input { background: #101712 !important; color: #EFEAE0 !important; border-color: #2A342D !important; }
+html.night .kb-panel, html.night .kb-board { background: #0E1512 !important; }
+
+/* ١٠٤ — لوحةُ الكتابةِ في الداكن: الحاويةُ والفواصلُ وشريطُ المسافة، لا وجهُ المفتاحِ وحدَه */
+html.night #keyboard.kb,
+html.night .kb,
+html.night .kb-row,
+html.night .kb-pad,
+html.night .kb-space-row {
+  background: #0E1512 !important;
+  background-image: none !important;
+  border-color: #26302A !important;
+}
+html.night .kb-row { box-shadow: none !important; }
+html.night #keyboard.kb { border: 1px solid #26302A !important; }
+
+/* ١٠٤ — نصُّ الإدخالِ في اللوحة كان يُقطع عند الحافة (محتوى 886px في 677px) */
+#kbInput, .kb-input { font-size: 16px !important; line-height: 1.7 !important; padding: 10px 12px !important; }
+#kbInput::placeholder { font-size: 14px !important; }
+
+/* ١٠٤ — شرائحُ الألعاب: تمريرٌ أفقيٌّ بدلالةٍ وحدِّ بدايةٍ واضح */
+.chips-row, .game-chips, .chips { overflow-x: auto !important; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; padding-inline-start: 10px !important; }
+.chips-row > *, .game-chips > * { scroll-snap-align: start; flex: 0 0 auto; }
+
+/* ١٠٤ — بطاقةُ القصص: لا تداخلَ بين العنوان وسطرِ البيانات ولا شريحةَ فوق النصّ */
+.st2-card .st2-body b { line-height: 1.6 !important; display: block; margin-bottom: 2px; }
+/* ١٠٩ (قرارُ المالك): شريطٌ سفليٌّ مصمتٌ يحملُ العنوانَ وسطرَ البياناتِ والمصدر — لا نصَّ لنا فوقَ الصورة */
+.st2-card {
+  display: flex !important; flex-direction: column; justify-content: flex-end;
+  padding: 0 !important; min-height: 0 !important; align-items: stretch !important;
+}
+.st2-card::before { content: ''; display: block; flex: 1 1 auto; min-height: 96px; }
+.st2-card .st2-mins {
+  position: static !important; align-self: flex-start; order: 0;
+  margin: 0 0 5px !important; background: #C9A227 !important; color: #241A02 !important;
+  display: inline-block; font-size: 10px; font-weight: 900; border-radius: 10px; padding: 3px 9px;
+}
+.st2-card .st2-body {
+  order: 1; flex: 0 0 auto; background: #12241B; color: #F5EFDF;
+  padding: 7px 10px 9px; border-radius: 0 0 16px 16px; text-align: right;
+}
+.st2-card .st2-body b { color: #F5EFDF !important; font-size: 13.5px !important; line-height: 1.35 !important; text-shadow: none !important;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 !important; }
+.st2-card .st2-body p { color: #D9D2BE !important; font-size: 10.5px !important; margin: 3px 0 0 !important; line-height: 1.45 !important;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.st2-card .st2-body small { color: #B9B29C !important; font-size: 9.5px !important; margin-top: 3px !important;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+html.night .st2-card .st2-body { background: #0C1712; }
+html.night .st2-card .st2-mins { background: #C9A227 !important; color: #241A02 !important; }
+
+/* ===== ١٠٩ ===== */
+/* ميكروفونُ المحادثة: أيقونةٌ حقيقيّةٌ وزرٌّ منسَّقٌ بدلَ مربّعِ المتصفّح (outset أسود) */
+.mic-btn {
+  border: 1px solid #D8D2C4 !important; border-radius: 12px !important; background: #FFFFFF !important;
+  color: #0F3B2C !important; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 48px !important; min-height: 48px !important; padding: 0 !important; cursor: pointer;
+}
+.mic-btn svg { width: 21px; height: 21px; }
+html.night .mic-btn { background: #141B16 !important; border-color: #2A342D !important; color: #EFEAE0 !important; }
+
+/* نصُّ الإدخال: لا يُقصُّ بلا علامة */
+#convInput, #kbInput, .kb-input { text-overflow: ellipsis; }
+#convInput::placeholder, #kbInput::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* سطرُ التحذيرِ فوقَ المحادثة: سطرٌ واحدٌ بحدودٍ واضحة */
+.fallback > summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.night .fallback > summary { border: 1px solid #2A342D !important; border-radius: 10px; padding: 6px 8px; }
+
+/* دلالةُ التمريرِ الأفقيّ: تلاشٍ عند الحافتينِ + شريطٌ رفيعٌ ظاهر */
+.g-tier-bar, .quick-prompts, .g-sciences-strip {
+  mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  scrollbar-width: thin !important; padding-inline: 14px !important;
+}
+.g-tier-bar::-webkit-scrollbar, .quick-prompts::-webkit-scrollbar, .g-sciences-strip::-webkit-scrollbar { display: block; height: 4px; }
+.g-tier-bar::-webkit-scrollbar-thumb, .quick-prompts::-webkit-scrollbar-thumb, .g-sciences-strip::-webkit-scrollbar-thumb { background: rgba(15,59,44,.35); border-radius: 4px; }
+
+/* ١٥١: زرُّ الرجوعِ لا يُخفى أبدًا (قرارُ المالك). في النوافذِ الأقصرِ من ٤٨٠px
+   يُترَكُ حدٌّ أدنى ٢٠px للمفتاحِ وتُمرَّرُ الشاشةُ عموديًّا بدلَ سحقِ المفاتيح. */
+@media (max-height: 479px){
+  #screen-keyboard.active{ overflow-y: auto !important; -webkit-overflow-scrolling: touch; }
+}
+
+/* لوحةُ الكتابةِ على الشاشاتِ القصيرة (٣٦٠×٦٤٠): الصفُّ الأخيرُ كان يُقصّ ٣٥px */
+@media (max-height: 780px) {
+  /* ١٠٩: اللوحةُ كانت تمتدُّ ١٤٤px تحتَ الشاشةِ في ٣٦٠×٦٤٠ — تُحدُّ بارتفاعِ النافذةِ نفسِها */
+  /* ١٠٩: حشوُ الشاشةِ السفليُّ (٧٨px للشريطِ) كان يدفعُ اللوحةَ تحتَ الشاشةِ في ٣٦٠×٦٤٠ */
+  #screen-keyboard.active { padding-bottom: 6px !important; }
+  #keyboard.kb { flex: 0 0 auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+  #screen-keyboard.active { overflow: hidden !important; }
+  #screen-keyboard .kb-chat { flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; }
+  /* ١٥٢: حُذِفَ السقفُ الثابتُ 28px — صارَ الارتفاعُ محسوبًا من المساحةِ في fitFaseehKbHeight،
+     وكانَ السقفُ يُبقي المفاتيحَ 28px حتّى معَ وجودِ ٩٩px فراغًا في ٣٦٠×٦٤٠. */
+  .kb-key { font-size: 15px !important; }
+  .kb-row { margin-bottom: 1px !important; gap: 2px !important; }
+  #keyboard.kb { padding: 2px !important; }
+  .kb-row { margin-bottom: 2px !important; gap: 3px !important; }
+  .kb-space-row { margin-bottom: 2px !important; }
+}
+
+/* «مستواك: …» كان يُقصّ لأن زرَّ التغييرِ يأخذُ ٢٢٣px من ٣٠٠ */
+#levelNow { flex: 1 1 auto; min-width: 0; }
+#levelCard .dev-row { flex-wrap: wrap; gap: 6px; }
+
+/* حرفُ خيارِ التحدّي اليوميّ: مقعدٌ ثابتٌ ١٨px بلا مسافةٍ تُقاس */
+.story-opt b { display: inline-block; width: 18px; text-align: center; }
+
+/* ١٠٩: في الشاشاتِ القصيرةِ (٣٦٠×٦٤٠) تُخفى معاينةُ المحادثةِ لتبقى اللوحةُ كاملةً بلا قصٍّ */
+@media (max-height: 700px) {
+  #screen-keyboard .kb-chat, #screen-keyboard .kb-chat-head { display: none !important; }
+  /* ١٠٩: بانرُ تفعيلِ لوحةِ النظامِ يأكلُ ٢٠٠px في الشاشةِ القصيرةِ فيُخفي صفَّ المسافة — يُطوى */
+  #screen-keyboard .sys-kb-banner { display: none !important; }
+  /* ١٠٩: يُترك ٧٨px للشريطِ السفليّ — بلاها تنزل اللوحةُ تحتَه فيُخفى صفُّ المسافة */
+  #screen-keyboard.active { padding-top: 4px !important; padding-bottom: 78px !important; }
+  #keyboard.kb { padding: 4px !important; }
+}
+
+/* ============================================================
+   ١١٤: عرضٌ فعليٌّ ٢٠٦px (تكبيرُ المتصفّحِ ٢٠٠٪) — كان القطعُ والتراكبُ في الترويسةِ
+   وشريطِ التنقّلِ وأزرارِ المختبر. تخطيطٌ يصمدُ بلا خروجٍ عن الحافّة، وتسمياتُ
+   التنقّلِ تُخفى بصريًّا وتبقى مقروءةً لقارئِ الشاشة.
+   ============================================================ */
+@media (max-width:320px){
+  .app-header{ flex-wrap:wrap; padding:7px 6px; gap:5px; row-gap:4px; }
+  .app-header .logo{ width:28px; height:28px; font-size:17px; border-radius:8px; }
+  .app-title{ flex:1 1 100%; order:3; min-width:0; }
+  .app-title h1{ font-size:13px; flex-wrap:wrap; row-gap:2px; }
+  .app-title p{ display:none; }
+  .ai-chip-mini{ font-size:8.5px; padding:0 4px; }
+  .app-header > div:last-child{ margin-inline-start:auto; flex-wrap:wrap; gap:3px; justify-content:flex-end; max-width:100%; }
+  .hdr-btn{ width:26px; height:26px; font-size:13px; border-radius:8px; }
+  .lab-btns{ grid-template-columns:1fr !important; }
+  .lab-btn{ white-space:normal !important; font-size:11px; padding:7px 6px; }
+  .screen-head h2{ font-size:12.5px; }
+  .bottom-nav{ padding:4px 2px; gap:2px; }
+  .bottom-nav .nav-item{ padding:4px 2px; }
+  .bottom-nav .nav-item span{ position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+  .nav-item svg{ width:20px; height:20px; }
+}
+
+/* ١١٥: القارئُ في صفحةٍ واحدةٍ — تمريرٌ داخليٌّ وفاصلٌ واضحٌ بين المقاطع */
+.st2-sheet .st2-full{ max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; padding-inline-end:4px; }
+/* ١٣١: غلافُ البطاقةِ يُقصُّ إلى ثلثِه الأعلى فلا يظهرُ عنوانُ الصورةِ المحروقُ
+   باهتًا فوقَ عنوانِنا (كان يُقرأُ «أحمرَ على أحمر» و«زيتونيًّا على أخضر»). */
+.st2-card{ background-size: auto 300% !important; background-position: center top !important; }
+/* ١٣٣: علامةٌ مائيّةٌ هادئةٌ تملأُ الفراغَ الذي تركَهُ القصُّ — بلا عودةِ الاسمِ المحروق */
+.st2-wm{ position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:40px; line-height:1; opacity:.10; pointer-events:none; filter:grayscale(.2); }
+/* ١٣١: عنوانُ القصةِ في العارضِ يُقرأُ على أيِّ غلاف: لوحٌ داكنٌ خلفَه */
+.st2-sheet .st2-head{ text-align:center; margin:2px 0 8px; background:rgba(6,18,13,.86); border-radius:12px; padding:8px 10px; box-shadow:0 2px 10px rgba(0,0,0,.35); }
+.st2-sheet .st2-head b{ font-size:16px; color:#FFFDF6; text-shadow:0 1px 3px rgba(0,0,0,.85); }
+.st2-sheet .st2-scene + .st2-scene{ margin-top:10px; }
+.st2-sheet .st2-sep{ display:flex; align-items:center; gap:8px; margin:14px 0 10px; color:#E7C86A; font-size:11px; font-weight:800; }
+.st2-sheet .st2-sep::before, .st2-sheet .st2-sep::after{ content:''; flex:1; height:1px; background:rgba(231,200,106,.45); }
+.st2-sheet .st2-actions{ margin-top:10px; }
+
+/* ============================================================
+   ١١٥: تباينُ الوضعِ الليليّ (قياسٌ لا تقدير) — عولجتِ العناصرُ التي قاسَها
+   المدقّقُ تحت ٤٫٥:١ على أرضيةٍ مصمتة: بطاقةُ التذكيرِ، وعنوانُها، ونصُّها،
+   وشرائحُ تصنيفِ القصصِ، وتسمياتُ شريطِ التنقّلِ في الوضعِ النهاريّ.
+   ============================================================ */
+html.night .trk-card{ background:#141B16 !important; }
+html.night .trk-card .trk-title{ color:#F3EEDF !important; }
+html.night .trk-card .trk-sub{ color:#C3CDB9 !important; }
+html.night .trk-card b, html.night .trk-card strong{ color:#F3EEDF !important; }
+html.night .trk-card span{ color:#D9D3C4 !important; }
+html.night .story-cat{ background:#1B2A21 !important; color:#DCE6D5 !important; border-color:#2c4335 !important; }
+html.night .story-cat.on{ background:linear-gradient(135deg,#C9A227,#8C6E14) !important; color:#141005 !important; border-color:#8C6E14 !important; }
+.bottom-nav .nav-item{ color:#54635A; }
+html.night #homeDailyGem b, html.night .persona-home-card b{ color:#F3EEDF !important; }
+
+/* ============================================================
+   ١١٦: بطاقةُ «لوحة فصيح» (الثالثةُ في «أقسام التعلّم») — القاعدةُ ١٠٠ جعلتها بعرضِ الصفِّ
+   كاملًا فبقيت محاذاةً لليمين، فبدت نصفُها الأيسرُ فراغًا. صار محتواها في الوسطِ تمامًا،
+   كما عولجت بطاقةُ .home-extra-grid في ١٠٢.
+   ============================================================ */
+.modes-grid > :nth-child(3):last-child{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:2px;
+}
+.modes-grid > :nth-child(3):last-child .mode-icon{ margin-bottom:4px; }
+
+/* ===== ١٣٥: الألعابُ عندَ أقصى حجمِ خطّ ===== */
+/* (١) الترويسةُ لا تقتصُّ ولا تخرجُ: العنوانُ يتمدّدُ والأيقوناتُ في سطرٍ واحد */
+html[data-fs="2"] .app-header{ row-gap:6px !important; }
+html[data-fs="2"] .app-title h1,
+html[data-fs="2"] .screen-head h2{ min-width:0 !important; overflow-wrap:anywhere; }
+html[data-fs="2"] .screen-head h2{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-fs="2"] .screen-head{ flex-wrap:nowrap !important; align-items:center !important; }
+html[data-fs="2"] .back-btn{ width:44px !important; height:44px !important; flex:0 0 44px !important; }
+/* (٢) كبسولاتُ العلومِ: خلفيّةٌ مصمتةٌ عندَ أقصى حجمٍ فلا يتشوّهها zoom */
+html[data-fs="2"] .g-sci-pill{ background:#123B2A !important; background-image:none !important; border:1px solid rgba(255,255,255,.22) !important; }
+html[data-fs="2"] .g-sci-pill strong{ color:#F6D77E !important; }
+/* (٣) شرائحُ الأبوابِ ٤٨px عندَ أقصى حجمٍ + إشارةُ تمريرٍ أفقيّ */
+html[data-fs="2"] .g-tier-bar > *{ min-height:48px !important; display:flex; align-items:center; }
+.g-tier-bar{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);
+             mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%); }
+/* (٤) عنوانُ القصةِ على الغلافِ نفسِه: طبقةُ تعتيمٍ سفليةٌ + نصٌّ كريميٌّ ١٩px بخطِّ النسخ */
+.st2-body{ position:relative; }
+.st2-cover-t{ position:absolute; left:0; right:0; bottom:100%; display:block; padding:7px 10px 9px;
+  font-family:'Amiri','Cairo',serif; font-size:19px; font-weight:900; line-height:1.5; color:#FFFDF6;
+  text-align:right; text-shadow:0 1px 4px rgba(0,0,0,.92); pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,18,13,.58),rgba(6,18,13,.92)); }
+html.night .st2-cover-t{ background:linear-gradient(180deg,rgba(4,12,9,.66),rgba(4,12,9,.95)); }
+/* ١٣٦: عنوانُ المتنِ البديلُ — يظهرُ فقط عندَ سقوطِ صورةِ الغلاف */
+.st2-body-t{ color:#FFFDF6; font-size:13.5px; display:block; text-shadow:0 1px 3px rgba(0,0,0,.85); margin:0 0 3px; }
+.st2-body-t[hidden]{ display:none !important; }
+
+/* ============================================================
+   ١٥١: مساحةُ النقرِ الدنيا ٤٠×٤٠ للأزرارِ والحقولِ القابلةِ للنقرِ.
+   قِيسَت قبلَ الإصلاحِ على ٣٦٠ عرضًا: شرائحُ الاقتراحِ 35.6px، أزرارُ منتقي الحروفِ 38.9×35،
+   حقولُ الإدخالِ 37–39px، أزرارُ بانرِ اللوحةِ 152×27، زرُّ التوليدِ 302×39، زرُّ الشخصيةِ 30–34px.
+   مفاتيحُ اللوحةِ مستثناةٌ بقصدٍ: ارتفاعُها متغيّرٌ محسوبٌ من المساحةِ (fitFaseehKbHeight). */
+.qp-chip{ min-height:40px; }
+.lp-btn{ min-width:40px; min-height:40px; }
+/* شبكةُ منتقي الحروفِ كانت ٧ أعمدةٍ ثابتةٍ فتفيضُ عند ٣٢٠ بعدَ رفعِ العرضِ إلى ٤٠px */
+.letter-picker{ grid-template-columns:repeat(auto-fit, minmax(40px, 1fr)); }
+.sys-kb-btns button{ min-height:40px; }
+#personaGenerateBtn{ min-height:40px; }
+.persona-btn{ min-height:40px; }
+#labInput, #personaNameInput, #personaGoalInput, #convInput, #kbInput{ min-height:40px; }
+.bubble-tts{ width:40px; height:40px; bottom:-14px; left:4px; font-size:14px; }
+
+/* ١٥١: حشوُ الأسفلِ للوحةِ كان 78px وشريطُ التنقّلِ المنشورِ 57px — 21px فراغٌ ميّتٌ تحتَ المفاتيح.
+   نضبطُه على ارتفاعِ الشريطِ المقيسِ + مساحةِ الأمان. */
+#screen-keyboard.active{ padding-bottom: calc(58px + env(safe-area-inset-bottom, 0px)) !important; }
