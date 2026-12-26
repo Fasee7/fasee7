@@ -894,6 +894,7 @@
               _ap.textContent = 'اعتماد';
               _ap.addEventListener('click', function () { applyReplacement(String(res.text), full, selStart, selEnd); });
               barOk.appendChild(_ap);
+              try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(barOk); } catch (e) {}
             }
             return;
           }
@@ -914,6 +915,7 @@
             _sm.textContent = 'فحصٌ محدودٌ لا شهادةٌ على كلِّ النّحو.';
             barOk.appendChild(_sp);
             barOk.appendChild(_sm);
+            try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(barOk); } catch (e) {}
           }
           if (typeof window.toast === 'function') window.toast('✅ لا خللَ فيما أفحَصُه: ' + (_evList || '—'));
           if (window.FaseehGames && FaseehGames.Audio) {

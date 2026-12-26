@@ -27,8 +27,24 @@
     [/(^|\s)متي(?=\s|$)/g, '$1متى'],
     [/(^|\s)حتي(?=\s|$)/g, '$1حتى']
   ];
-  function postFix(t) {
+  /* ٢٧٤: لا وسمَ لاتينيًّا يظهرُ للطالب — WHY/OK/FIXED/UNSURE/NOTE/ANSWER تُقشَّرُ أو تُعرَّبُ
+     قبلَ العرض. كانَ «WHY:» يظهرُ حرفيًّا في ناتجِ المختبرِ (٥٨ صفًّا من ٦٠ في قياسِ ٢٧٣). */
+  function arabize(t) {
     var x = String(t == null ? '' : t);
+    /* ٢٧٥: WHY في أيِّ موضعٍ ⟶ «السبب: » في سطرٍ مستقلّ */
+    x = x.replace(/[ \t]*WHY\s*[:：]\s*/gi, '\nالسبب: ');
+    /* ٢٧٥: بقيّةُ الوسومِ في أيِّ موضعٍ (أوّلِ سطرٍ أو وسطِه أو آخرِه) تُحذَفُ بلا أثر */
+    x = x.replace(/(^|[\s،؛:.!؟])(OK|FIXED|UNSURE|NOTE|ANSWER)\s*[:：]/gi, '$1');
+    x = x.replace(/(^|[\s،؛:.!؟])(OK|FIXED|UNSURE|NOTE|ANSWER)(?=[\s،؛:.!؟]|$)/gi, '$1');
+    /* تنظيفُ الفراغِ حولَ الأسطرِ والنقاطِ بعدَ الحذف */
+    x = x.replace(/[ \t]*\n[ \t]*/g, '\n');
+    x = x.replace(/[ \t]{2,}/g, ' ');
+    x = x.replace(/[ \t]+([،؛:.!؟])/g, '$1');
+    return x.replace(/^\s+/, '');
+  }
+
+  function postFix(t) {
+    var x = arabize(String(t == null ? '' : t));
     for (var i = 0; i < POST.length; i++) x = x.replace(POST[i][0], POST[i][1]);
     return x.replace(/\s{2,}/g, ' ').trim();
   }
@@ -89,11 +105,17 @@
     return '';
   }
 
+  /* ٢٦٩: شارةُ المحتوى المولَّدِ بالذكاءِ الاصطناعيِّ — تُلحَقُ بكلِّ ناتجٍ سحابيٍّ في المختبر */
+  function aiBadge(out) {
+    try { if (out && window.faseehAiLabelInto) window.faseehAiLabelInto(out); } catch (e) {}
+  }
   function renderFasih(out, text) {
     out.innerHTML = '<div class="lab-ok">' + esc(postFix(text)) + '</div>';
+    aiBadge(out);
   }
   function renderIrab(out, text) {
     var j = parseJson(text);
+    try { if (j && typeof j === 'object') j._cloud = true; } catch (e) {}
     if (j && Array.isArray(j.words) && j.words.length) {
       var rows = j.words.map(function (w) {
         var head = w.word ? '<b>' + esc(w.word) + ':</b> ' : '';
@@ -101,26 +123,31 @@
         return '<div>• ' + head + esc(body || '') + '</div>';
       }).join('');
       out.innerHTML = '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">🔎 تحليل — راجِعْه مع معلّمك.</div>' + rows;
+      aiBadge(out);
       return;
     }
     if (text && String(text).trim()) {
-      out.innerHTML = '<div class="lab-ok">' + esc(String(text).trim()) + '</div>';
+      out.innerHTML = '<div class="lab-ok">' + esc(postFix(String(text))) + '</div>';
+      aiBadge(out);
       return;
     }
     out.innerHTML = failHtml();
   }
   function renderSarf(out, text) {
     var j = parseJson(text);
+    try { if (j && typeof j === 'object') j._cloud = true; } catch (e) {}
     if (j && (j.root || j.wazan || j.illal)) {
       var h = '<div class="lab-title">الميزانُ والجذرُ</div>' +
         '<div class="lab-row"><b>الجذر:</b> <span>' + esc(j.root || '—') + '</span></div>' +
         '<div class="lab-row"><b>الوزن:</b> <span>' + esc(j.wazan || '—') + '</span></div>';
       if (j.illal) h += '<div class="lab-row"><b>الإعلال:</b> <span>' + esc(j.illal) + '</span></div>';
       out.innerHTML = h;
+      aiBadge(out);
       return;
     }
     if (text && String(text).trim()) {
-      out.innerHTML = '<div class="lab-ok">' + esc(String(text).trim()) + '</div>';
+      out.innerHTML = '<div class="lab-ok">' + esc(postFix(String(text))) + '</div>';
+      aiBadge(out);
       return;
     }
     out.innerHTML = failHtml();
@@ -177,5 +204,5 @@
     }).catch(function () { clearTimeout(t); finish(failFor({ kind: 'network' })); });
   }
 
-  window.FaseehCloudLab = { run: run, FAIL: FAIL, sysFor: sysFor, postFix: postFix };
+  window.FaseehCloudLab = { run: run, FAIL: FAIL, sysFor: sysFor, postFix: postFix, arabize: arabize };
 })();

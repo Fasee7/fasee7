@@ -748,6 +748,7 @@
         cards[i].querySelector('.lr span').textContent = w.i3rab_type || '';
         cards[i].querySelector('.lr i').textContent = [w.case_marker, w.reason].filter(Boolean).join(' — ');
       });
+      try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(out); } catch (e) {}
       return;
     }
     if (mode === 'sarf' && j && (j.root || j.wazan)) {
@@ -758,11 +759,13 @@
         out.querySelector('#labIllalRow').style.display = '';
         out.querySelector('.lr-illal').textContent = j.illal;
       }
+      try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(out); } catch (e) {}
       return;
     }
     if (mode === 'fasih' && j && j.corrected) {
       out.innerHTML = '<div class="lab-title">صياغةٌ من مزوّدٍ خارجيّ</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:11.5px;line-height:1.7;">صياغةٌ آليّةٌ من المزوّدِ الذي أرسلتَ إليه — راجِعْها قبلَ الاعتمادِ عليها.</div>';
       out.querySelector('.lab-fasih').textContent = j.corrected;
+      try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(out); } catch (e) {}
       return;
     }
     failLine();
