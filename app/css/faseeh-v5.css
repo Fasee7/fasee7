@@ -37,6 +37,16 @@
 :root.night .phone { background: var(--bg); }
 :root.night .screen { background: var(--bg); }
 
+/* ٢٧٢: تباينُ الوضعِ الداكن — زرّا الألعابِ («⬇️ تحميل» و«أعدِ المحاولةَ») ولينكُ المزوّدِ في المختبر.
+   الخلفيّةُ الخضراءُ الفاتحةُ (--green-900 = #6fae8c) تحملُ نصًّا داكنًا (--bg) = 6.99:1،
+   ولينكُ المختبرِ أخضرُ فاتحٌ (#6fae8c) على #141B16 = 6.77:1. النهاريُّ لا يتغيّر. */
+:root.night #packBarBtn, :root.night #bankRetryBtn { color: var(--bg) !important; }
+:root.night #labKeyNote a { color: #6fae8c !important; }
+/* ٢٧٣: نصُّ سطرِ المختبرِ نفسُه رماديٌّ فاتحٌ في الداكن (#a7b1a2 على #141B16 = 7.89:1)،
+   وعدّادُ أشرطةِ نقاطِ الضعفِ (كان --green-800 = 4.28:1) صار --correct = 9.4:1. النهاريُّ لا يتغيّر. */
+:root.night #labKeyNote { color: var(--muted) !important; }
+:root.night .bar-count[style*="green-800"] { color: var(--correct) !important; }
+
 /* ===== أزرار الترويسة الجديدة ===== */
 .hdr-btn.active-glow { background: var(--gold); color: #1c2b1f; }
 
