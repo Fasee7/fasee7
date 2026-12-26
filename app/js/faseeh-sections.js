@@ -7,7 +7,7 @@
      لأنَّ لعبةً لم تُعلِنْ علمَهُ (تُلغي قاعدةَ §٤ القديمةِ في الظهورِ).
    - meta هنا سجلُّ عَلَمٍ للعرضِ حصرًا (مفتاحٌ ← اسمٌ وأيقونةٌ)، لا قائمةُ
      ظهورٍ؛ قسمٌ اسمُهُ غيرُ معروفٍ هنا يظهرُ تلقائيًّا باسمِ بياناتِهِ.
-   - الدياجيرُ قسمٌ ظاهرٌ بكارتٍ مستقلٍّ (قاعدةُ ٤٠٣ مدخلَ لهجةٍ) متى وردتْ
+   - دقائقُ الإعراب (diyajir) قسمٌ ظاهرٌ بكارتٍ مستقلٍّ (قاعدةُ ٤٠٣ مدخلَ لهجةٍ) متى وردتْ
      صفوفُهُ في البنكِ — معَ النحوِ والصرفِ والبلاغةِ والإملاءِ والعروضِ
      والإعرابِ والفروقِ والأصولِ والنظمِ والأدبِ.
    الإدخالُ الآليُّ: البنكُ المدمجُ إنْ حاضرٍ، وإلا معَ وصولِ الحميلِ الثقيلِ
@@ -15,58 +15,176 @@
    ===================================================================== */
 (function () {
   'use strict';
+
   var DIAC = /[\u064B-\u065F\u0670\u0640]/g;
   function bare(s, stripParens) {
-    var t = String(s == null ? '' : s).replace(DIAC, '')
-      .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+    var t = String(s == null ? '' : s).replace(DIAC, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
     if (stripParens) t = t.replace(/[(（][^)）]*[)）]/g, '');
     return t.replace(/\s+/g, '');
   }
-
-  var ALIAS = { diajir: 'diyajir' }; /* مرادفاتُ المفاتيحِ بينَ الإصداراتِ */
-  var META = [
-    { key: 'usul',      title: 'الأصول',               icon: '📜' },
-    { key: 'nahw',      title: 'النحو',                icon: '⚖️' },
-    { key: 'sarf',      title: 'الصرف',                icon: '⚒️' },
-    { key: 'balagha',   title: 'البلاغة',              icon: '💎' },
-    { key: 'irab',      title: 'الإعراب',              icon: '🧭' },
-    { key: 'quranirab', title: 'إعرابُ آياتِ القرآن',   icon: '📖' },
-    { key: 'quran',     title: 'القرآن',               icon: '📖' },
-    { key: 'masdar',    title: 'المصدرُ والصيغُ',      icon: '🌱' },
-    { key: 'qirab',     title: 'الأقرابُ',             icon: '🧿' },
-    { key: 'derive',    title: 'الاشتقاقُ',            icon: '⚙️' },
-    { key: 'khata',     title: 'الخطأُ اللغويُّ',      icon: '🚩' },
-    { key: 'tadqiq',    title: 'التدقيقُ اللغويُّ',    icon: '🔬' },
-    { key: 'sniper',    title: 'كشفُ اللحنِ',          icon: '🎯' },
-    { key: 'blitz',     title: 'متنوعُ (برقُ الفصاحةِ)', icon: '⚡' },
-    { key: 'adhad',     title: 'الأعدادُ والعدادُ',    icon: '🔢' },
-    { key: 'dakhil',    title: 'الأفعالُ الداخلةُ',    icon: '🚪' },
-    { key: 'dabt',      title: 'الضبطُ والإعرابُ',     icon: '🎧' },
-    { key: 'gharib',    title: 'الغريب',               icon: '🪔' },
-    { key: 'imla',      title: 'الإملاء',              icon: '✍️' },
-    { key: 'adab',      title: 'الأدب',                icon: '🏛️' },
-    { key: 'shir',      title: 'الشعر',                icon: '🎋' },
-    { key: 'nathr',     title: 'النثر',                icon: '📃' },
-    { key: 'amthal',    title: 'الأمثال',              icon: '🌾' },
-    { key: 'alfaz',     title: 'الألفاظ',              icon: '🗝️' },
-    { key: 'furuq',     title: 'الفروق',               icon: '🔍' },
-    { key: 'rasm',      title: 'الرسم',                icon: '🖋️' },
-    { key: 'arud',      title: 'العروض',               icon: '🥁' },
-    { key: 'nazm',      title: 'النظم',                icon: '🧶' },
-    { key: 'masadir',   title: 'المصادر',              icon: '📚' },
-    { key: 'tahwil',    title: 'التحويلُ من العامية',   icon: '🔄' },
-    { key: 'diyajir',   title: 'الدياجير',             icon: '🔤' },
-    { key: 'afsah',     title: 'الأفصحُ',              icon: '⚖️' },
-    { key: 'qul',       title: 'قل ولا تقل',           icon: '🗣️' },
-    { key: 'tashwih',   title: 'التصويب',              icon: '✅' },
-    { key: 'kutub',     title: 'الكتبُ والمؤلفات',      icon: '📕' },
-    { key: 'alghaz',    title: 'الألغاز',              icon: '🧩' },
-    { key: 'mix',       title: 'متنوع',                icon: '🎯' }
-  ];
-
-  var counts = {};      /* مفتاحُ القسمِ ← عددُ الصفوفِ المُدخلةِ */
+  var ALIAS = {
+    diajir: 'diyajir'
+  }; /* مرادفاتُ المفاتيحِ بينَ الإصداراتِ */
+  var META = [{
+    key: 'usul',
+    title: 'الأصول',
+    icon: '📜'
+  }, {
+    key: 'nahw',
+    title: 'النحو',
+    icon: '⚖️'
+  }, {
+    key: 'sarf',
+    title: 'الصرف',
+    icon: '⚒️'
+  }, {
+    key: 'balagha',
+    title: 'البلاغة',
+    icon: '💎'
+  }, {
+    key: 'irab',
+    title: 'الإعراب',
+    icon: '🧭'
+  }, {
+    key: 'quran',
+    title: 'القرآن',
+    icon: '📖'
+  }, {
+    key: 'masdar',
+    title: 'المصدرُ والصيغُ',
+    icon: '🌱'
+  }, {
+    key: 'qirab',
+    title: 'إعرابُ الآيات',
+    icon: '🧿'
+  }, {
+    key: 'derive',
+    title: 'الاشتقاقُ',
+    icon: '⚙️'
+  }, {
+    key: 'khata',
+    title: 'الخطأُ اللغويُّ',
+    icon: '🚩'
+  }, {
+    key: 'tadqiq',
+    title: 'التدقيقُ اللغويُّ',
+    icon: '🔬'
+  }, {
+    key: 'sniper',
+    title: 'كشفُ اللحنِ',
+    icon: '🎯'
+  }, {
+    key: 'kid_wt',
+    title: 'نوعُ الكلمة',
+    icon: '🔠'
+  }, {
+    key: 'kid_sl',
+    title: 'اللامُ الشمسيّةُ والقمرية',
+    icon: '🌞'
+  }, {
+    key: 'kid_gr',
+    title: 'قواعدُ الجملة',
+    icon: '🧱'
+  }, {
+    key: 'kid_im',
+    title: 'الإملاءُ الأساسيّ',
+    icon: '✏️'
+  }, {
+    key: 'kid_rd',
+    title: 'القراءةُ والفهم',
+    icon: '📚'
+  }, {
+    key: 'blitz',
+    title: 'بَرْقُ الفَصاحة',
+    icon: '⚡'
+  }, {
+    key: 'adhad',
+    title: 'الأعدادُ والمعدودُ',
+    icon: '🔢'
+  }, {
+    key: 'dakhil',
+    title: 'الأفعالُ الداخلةُ',
+    icon: '🚪'
+  }, {
+    key: 'dabt',
+    title: 'الضبطُ والإعرابُ',
+    icon: '🎧'
+  }, {
+    key: 'gharib',
+    title: 'الغريب',
+    icon: '🪔'
+  }, {
+    key: 'imla',
+    title: 'الإملاء',
+    icon: '✍️'
+  }, {
+    key: 'adab',
+    title: 'الأدب',
+    icon: '🏛️'
+  }, {
+    key: 'shir',
+    title: 'الشعر',
+    icon: '🎋'
+  }, {
+    key: 'nathr',
+    title: 'النثر',
+    icon: '📃'
+  }, {
+    key: 'amthal',
+    title: 'الأمثال',
+    icon: '🌾'
+  }, {
+    key: 'alfaz',
+    title: 'الألفاظ',
+    icon: '🗝️'
+  }, {
+    key: 'furuq',
+    title: 'الفروق',
+    icon: '🔍'
+  }, {
+    key: 'rasm',
+    title: 'الرسم',
+    icon: '🖋️'
+  }, {
+    key: 'arud',
+    title: 'العروض',
+    icon: '🥁'
+  }, {
+    key: 'nazm',
+    title: 'النظم',
+    icon: '🧶'
+  }, {
+    key: 'tahwil',
+    title: 'التحويلُ من العامية',
+    icon: '🔄'
+  }, {
+    key: 'diyajir',
+    title: 'دقائقُ الإعراب',
+    icon: '🔤'
+  }, {
+    key: 'afsah',
+    title: 'الأفصحُ',
+    icon: '⚖️'
+  }, {
+    key: 'qul',
+    title: 'قل ولا تقل',
+    icon: '🗣️'
+  }, {
+    key: 'kutub',
+    title: 'الكتبُ والمؤلفات',
+    icon: '📕'
+  }, {
+    key: 'alghaz',
+    title: 'الألغاز',
+    icon: '🧩'
+  }, {
+    key: 'mix',
+    title: 'المتنوّع',
+    icon: '🎯'
+  }];
+  var _counts = {}; /* مفتاحُ القسمِ ← عددُ الصفوفِ المُدخلةِ */
   var extraTitles = {}; /* أسماءُ الأقسامِ المستحدثةِ الأصليةُ (ما قبلَ التطبيعِ) */
-  var listeners = [];   /* الواجهةُ تُعيدُ الرسمَ عندَ وصولِ البنكِ */
+  var listeners = []; /* الواجهةُ تُعيدُ الرسمَ عندَ وصولِ البنكِ */
 
   function catKey(cat) {
     var c = String(cat).trim();
@@ -83,7 +201,6 @@
     if (!extraTitles[k]) extraTitles[k] = c;
     return k;
   }
-
   function keyFor(row) {
     if (!row) return null;
     var cat = row.category != null ? String(row.category).trim() : '';
@@ -93,20 +210,28 @@
     if (sci) return catKey(sci) || sci; /* المرادفاتُ معروفةٌ هنا أيضًا */
     return null;
   }
-
   function notify() {
-    listeners.slice().forEach(function (f) { try { f(); } catch (e) {} });
+    listeners.slice().forEach(function (f) {
+      try {
+        f();
+      } catch (e) {}
+    });
   }
 
   /* تأجيلٌ آمنٌ (خارجَ دورةِ الإدخالِ) — يعملُ بلا setTimeout في البيئاتِ المحدودةِ */
   function later(f) {
-    if (typeof setTimeout === 'function') { try { setTimeout(f, 0); return; } catch (e) {} }
+    if (typeof setTimeout === 'function') {
+      try {
+        setTimeout(f, 0);
+        return;
+      } catch (e) {}
+    }
     f();
   }
 
   /* الاستبدالُ الكاملُ (٦٫٠٠): يُمحى العدُّ الحاليُّ (البنكُ الطارئُ) قبلَ إدخالِ البنكِ الكاملِ المُنزَّلِ */
   function reset() {
-    counts = {};
+    _counts = {};
     extraTitles = {};
     notify();
   }
@@ -115,40 +240,74 @@
   function ingest(data) {
     if (!data) return 0;
     var rows = [];
-    if (Array.isArray(data)) rows = data;
-    else Object.keys(data).forEach(function (k) { if (Array.isArray(data[k])) rows = rows.concat(data[k]); });
+    if (Array.isArray(data)) rows = data;else Object.keys(data).forEach(function (k) {
+      if (Array.isArray(data[k])) rows = rows.concat(data[k]);
+    });
     var added = 0;
     rows.forEach(function (r) {
       var k = keyFor(r);
       /* صفٌّ بلا قسمٍ — البوابةُ ترفضُهُ في البناءِ؛ هنا نتجاهلُهُ */
-      counts[k] = (counts[k] || 0) + 1;
+      _counts[k] = (_counts[k] || 0) + 1;
       added++;
     });
     if (added) later(notify);
     return added;
   }
-
   function displayOf(key) {
     for (var i = 0; i < META.length; i++) if (META[i].key === key) return META[i];
-    if (extraTitles[key]) return { key: key, title: extraTitles[key], icon: '📖' };
-    return { key: key, title: String(key).replace(/^c_/, ''), icon: '📖' };
+    if (extraTitles[key]) return {
+      key: key,
+      title: extraTitles[key],
+      icon: '📖'
+    };
+    return {
+      key: key,
+      title: String(key).replace(/^c_/, ''),
+      icon: '📖'
+    };
   }
 
-  /* كروتُ الأقسامِ من البنكِ: count > 0 فقط، مرتبةً نزولًا بالمجموعِ */
+  /* كروتُ الأقسامِ من البنكِ: قسمٌ له عشرةُ صفوفٍ أو أكثر فقط (قرارُ المالكِ ١٨ ديسمبر)،
+     مرتبةً نزولًا بالمجموعِ. شرطُ عرضٍ لا شرطُ بيانات: لا صفَّ يُحذفُ ولا يُعدَّل. */
+  var MIN_ROWS_VISIBLE = 10;
   function cards() {
-    return Object.keys(counts).filter(function (k) { return counts[k] > 0; })
-      .map(function (k) { var m = displayOf(k); return { key: k, title: m.title, icon: m.icon, count: counts[k] }; })
-      .sort(function (a, b) { return b.count - a.count || (a.title < b.title ? -1 : 1); });
+    /* ١٧٠: في وضعِ الطوارئِ الحدُّ الأدنى ١٢ لكلِّ بطاقةٍ (الجولةُ ١٢ سؤالًا): قسمٌ بأقلَّ من ذلك
+       كانَ يعرضُ «استعرضت كلَّ أسئلةِ هذا القسم» بعدَ سؤالٍ أو سؤالين. البطاقةُ تختفي ولا تُكسَر. */
+    var _emg = true;
+    try { var _BR = window.FaseehBankRemote; _emg = !(_BR && typeof _BR.ready === 'function' && _BR.ready()); } catch (eE) {}
+    var _min = _emg ? 12 : MIN_ROWS_VISIBLE;
+    return Object.keys(_counts).filter(function (k) {
+      return _counts[k] >= _min;
+    }).map(function (k) {
+      var m = displayOf(k);
+      return {
+        key: k,
+        title: m.title,
+        icon: m.icon,
+        count: _counts[k]
+      };
+    }).sort(function (a, b) {
+      return b.count - a.count || (a.title < b.title ? -1 : 1);
+    });
   }
-
   function totalCount() {
-    return Object.keys(counts).reduce(function (a, k) { return a + counts[k]; }, 0);
+    return Object.keys(_counts).reduce(function (a, k) {
+      return a + _counts[k];
+    }, 0);
   }
-
   function chips(GAME_META) {
-    if (totalCount() > 0) { /* من البنكِ حصرًا — الظهورُ تابعٌ للصفوفِ لا لإعلانِ الألعابِ */
-      var out = [{ v: 'all', l: 'الكل (' + totalCount() + ')' }];
-      cards().forEach(function (c) { out.push({ v: c.key, l: c.icon + ' ' + c.title + ' (' + c.count + ')' }); });
+    if (totalCount() > 0) {
+      /* من البنكِ حصرًا — الظهورُ تابعٌ للصفوفِ لا لإعلانِ الألعابِ */
+      var out = [{
+        v: 'all',
+        l: 'الكل (' + (window.arNum ? window.arNum(totalCount()) : totalCount()) + ')'
+      }];
+      cards().forEach(function (c) {
+        out.push({
+          v: c.key,
+          l: c.icon + ' ' + c.title + ' (' + (window.arNum ? window.arNum(c.count) : c.count) + ')'
+        });
+      });
       return out;
     }
     /* ما قبلَ وصولِ البنكِ مؤقتًا — وبمجيءِ الصفوفِ يُحكَمُ بالصفوفِ حصرًا */
@@ -156,31 +315,52 @@
     (GAME_META || []).forEach(function (g) {
       if (g && g.scienceKey && g.scienceKey !== 'all') active[g.scienceKey] = 1;
     });
-    var out2 = [{ v: 'all', l: 'الكل (' + GAME_META.length + ')' }];
-    META.forEach(function (m) { if (active[m.key]) out2.push({ v: m.key, l: m.icon + ' ' + m.title }); });
+    var out2 = [{
+      v: 'all',
+      l: 'الكل (' + GAME_META.length + ')'
+    }];
+    META.forEach(function (m) {
+      if (active[m.key]) out2.push({
+        v: m.key,
+        l: m.icon + ' ' + m.title
+      });
+    });
     return out2;
   }
-
   window.FaseehSections = {
     meta: META,
-    titleOf: function (key) {
+    titleOf: function titleOf(key) {
       var k = ALIAS[key] || key;
       for (var i = 0; i < META.length; i++) if (META[i].key === k) return META[i].title;
       return key || '';
     },
-    title: function (key) {
+    title: function title(key) {
       var hit = null;
-      META.forEach(function (m) { if (m.key === key) hit = m; });
+      META.forEach(function (m) {
+        if (m.key === key) hit = m;
+      });
       return hit ? hit.title : key;
     },
     chips: chips,
     cards: cards,
     ingest: ingest,
     reset: reset,
+    /* ١٦١: إعادةُ العدِّ من الصفرِ — كانَ ingest يجمَعُ على القديمِ فيتضاعفُ العدد،
+       وكانَ البنكُ الطارئُ يُدمَجُ بعدَ الإدخالِ فلا يُحسَبُ (أمثال: صفّانِ في البنكِ وصفرٌ في العدّ) */
+    recount: function recount() {
+      reset();
+      return ingest(window.FaseehImportedBank);
+    },
     keyFor: keyFor,
-    counts: function () { return counts; },
+    counts: function counts() {
+      return _counts;
+    },
     total: totalCount,
-    onChange: function (f) { if (typeof f === 'function') listeners.push(f); }
+    totalCount: totalCount,
+    /* ٦٫٠٣٫٣: اسمٌ ثانٍ — شاشةُ إحصائي كانت تقرأُ بهِ فتجدهُ غائبًا */
+    onChange: function onChange(f) {
+      if (typeof f === 'function') listeners.push(f);
+    }
   };
 
   /* الإدخالُ الآليُّ للبنكِ المدمجِ (المُحمَّلُ بعدَ أولِ رسمٍ) */
