@@ -2,7 +2,7 @@
  "appName": "فصيح — Faseeh",
  "versionCode": 267,
  "versionName": "6.5",
- "apkUrl": "https://github.com/Fasee7/fasee7/releases/download/v6.5/faseeh-6.5-final-45ef2022.apk",
+ "apkUrl": "https://raw.githubusercontent.com/Fasee7/fasee7/main/faseeh-6.5-final-45ef2022.apk",
  "minSupportedCode": 1,
  "notes": "• نسخةُ ٦٫٥: التفصيحُ والصرفُ والنحوُ سحابيّون بمفتاحِ المستخدم، والمحرّكُ المحليُّ موقوفٌ عن المسارات.\n• رسائلُ فشلٍ مختلفةٌ لكلِّ سبب: انتهاءُ الحصّة · مفتاحٌ مرفوض · انقطاعُ الشبكة · مهلة · مزوّدٌ مشغول.\n• زرُّ الرجوعِ يُغلق الحوارَ المفتوحَ ولا يُغلق التطبيق.\n• الأرقامُ في الواجهةِ عربيةٌ هندية (عدا لوحةِ المفاتيحِ الرقمية).\n• لا لفظةَ عامّيّةٍ في أيِّ نصٍّ معروض."
 }
