@@ -2,41 +2,41 @@
  "banks": [
   {
    "file": "bank-kids.json.gz",
-   "rows": 300,
+   "rows": 304,
    "sections": 5,
-   "bytes": 40558,
-   "sha256": "2c05d0a4f6f980849592c4f13b6d1ca0a56a1a4184d399785760563a7f9893d0"
+   "bytes": 41010,
+   "sha256": "b84a54a0bc18e0b1d2ff06178213a3c2be3cb85842d82a5dca49ec90f9c2c576"
   },
   {
    "file": "bank-nashia.json.gz",
    "rows": 4722,
    "sections": 32,
-   "bytes": 903392,
-   "sha256": "450616dd4efce054adb648bc16e0dbbd604c29c9f60a966f1f14e9f8395fe163"
+   "bytes": 895759,
+   "sha256": "de82091ad4603231192044d82a91cd239f4588cf2bed7654081fcee66fbe5369"
   },
   {
    "file": "bank-shabab.json.gz",
-   "rows": 25273,
+   "rows": 25109,
    "sections": 31,
-   "bytes": 5028698,
-   "sha256": "418066036b62ed61854314d0bf959799560fc1f3e7d146131ebabf5b1cbe7903"
+   "bytes": 4936733,
+   "sha256": "a5a428784cc72da06a8a1b48641dbb4878468973170523b9e6df17b89f57fc6a"
   },
   {
    "file": "bank-muhibu.json.gz",
-   "rows": 35143,
+   "rows": 34949,
    "sections": 31,
-   "bytes": 7484049,
-   "sha256": "c12cb9393ad327138cb7798b3fa5c038cd59ce722fe3c0e8c8aeefea74d34151"
+   "bytes": 7373099,
+   "sha256": "8a22211bf26b768f3e49f91c79a5182213daaffe40a443998917d4fc3375be72"
   },
   {
    "file": "bank-mutakhasis.json.gz",
-   "rows": 22342,
+   "rows": 22201,
    "sections": 31,
-   "bytes": 4852446,
-   "sha256": "cbcd2aca6ea3e5ae51b2a5503962c2802a7335577c5d33d843db8eec981caadf"
+   "bytes": 4770041,
+   "sha256": "77ca099bdfd8f6e0a001b30805ecefd51ba9af60fc28fc8be9147b83bf7817e3"
   }
  ],
- "generated": "2026-12-25T22:30:00+02:00",
- "appVersion": "6.5",
- "versionCode": 267
+ "generated": "2026-12-27T09:58:00+02:00",
+ "version": 276,
+ "versionName": "6.5"
 }
