@@ -290,8 +290,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ١٧٢: حزمةٌ على شكلِ قائمةٍ كانت تتجاوزُ ترشيحَ الأقسامِ (الشرطُ كان !Array.isArray)
          — فلو صارت حزمةُ الأطفالِ قائمةً لتسرَّبَ غيرُ أقسامِها. الآنَ يُرشَّحُ الشكلان. */
       if (meta && meta.onlySections && Array.isArray(data)) {
+        /* ٢٧٧: كان الترشيحُ يقرأ row.section وحدَه، مع أن sectionKey أعلاه يقبل sci بديلًا.
+           فحزمةٌ بصيغةِ قائمةٍ تعتمدُ sci كانت تُفرَّغُ فيظهر «تعذّر تجهيز البنك». */
         data = data.filter(function (r) {
-          return r && meta.onlySections.indexOf(String(r.section || '')) >= 0;
+          var k = r ? sectionKey(r) : null;
+          return k != null && meta.onlySections.indexOf(String(k)) >= 0;
         });
         try {
           if (window.FaseehImportedBank && _typeof(window.FaseehImportedBank) === 'object') {
