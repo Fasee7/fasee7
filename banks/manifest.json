@@ -9,34 +9,34 @@
   },
   {
    "file": "bank-nashia.json.gz",
-   "rows": 4722,
+   "rows": 4752,
    "sections": 32,
-   "bytes": 895759,
-   "sha256": "de82091ad4603231192044d82a91cd239f4588cf2bed7654081fcee66fbe5369"
+   "bytes": 892737,
+   "sha256": "80c062c0504d5f8f3bad70359e234016568b6b2f74d8bc43cf948409c5836274"
   },
   {
    "file": "bank-shabab.json.gz",
-   "rows": 25109,
+   "rows": 25133,
    "sections": 31,
-   "bytes": 4936733,
-   "sha256": "a5a428784cc72da06a8a1b48641dbb4878468973170523b9e6df17b89f57fc6a"
+   "bytes": 4907426,
+   "sha256": "49abd2da07426dc14726b55969c4eb50251a39b9569273f4cc52d631ed5c0a90"
   },
   {
    "file": "bank-muhibu.json.gz",
-   "rows": 34949,
+   "rows": 34973,
    "sections": 31,
-   "bytes": 7373099,
-   "sha256": "8a22211bf26b768f3e49f91c79a5182213daaffe40a443998917d4fc3375be72"
+   "bytes": 7335243,
+   "sha256": "a86e1a9f3600284d89a6fd2be42374cf18362823514851fb1e10766ab0859c26"
   },
   {
    "file": "bank-mutakhasis.json.gz",
-   "rows": 22201,
+   "rows": 22221,
    "sections": 31,
-   "bytes": 4770041,
-   "sha256": "77ca099bdfd8f6e0a001b30805ecefd51ba9af60fc28fc8be9147b83bf7817e3"
+   "bytes": 4747074,
+   "sha256": "b9d962dd37c4338ae869fb155d82ee553f2205018558925d929661504af31f26"
   }
  ],
- "generated": "2026-12-27T09:58:00+02:00",
+ "generated": "2026-12-28T02:05:00+02:00",
  "version": 276,
  "versionName": "6.5"
 }
