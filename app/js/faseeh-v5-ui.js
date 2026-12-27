@@ -1000,10 +1000,12 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       if (e.target === sheet) sheet.remove();
     });
     try {
-      var av = window.FaseehUpdate && FaseehUpdate.appVersion && FaseehUpdate.appVersion();
-      var vName = av && av.name ? av.name : typeof faseehVersionName === 'function' ? faseehVersionName() : '';
+      /* ٢٧٦: مصدرٌ واحدٌ لرقمِ الإصدار — faseehVersionName() وحدَها.
+         كانَ السطرُ يقرأُ FaseehUpdate.appVersion() أوّلًا، وهيَ تُعيدُ جوابَ الجسرِ كما هو؛
+         فجسرٌ قديمٌ/كاشٌ يُجيبُ 6.03.11 كانَ يغلبُ رقمَ الحزمةِ الصحيحَ ويظهرُ في «لمحةٍ عن التطبيقِ». */
+      var vName = typeof faseehVersionName === 'function' ? faseehVersionName() : '';
       var avEl = sheet.querySelector('#aboutVer');
-      if (avEl && vName) avEl.textContent = 'الإصدار ' + arDigits(vName);
+      if (avEl && vName) avEl.textContent = 'الإصدار ' + (typeof arVersion === 'function' ? arVersion(vName) : arDigits(vName));
       /* ٦٫٠٠: مستوى الأسئلة — عرضُ الحاليِّ وتغييرُهُ بتنزيلِ حزمةِ المستوى */
       try {
         var lvNow = sheet.querySelector('#levelNow');

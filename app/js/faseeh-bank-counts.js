@@ -1,39 +1,39 @@
 /* مولَّدٌ آليًّا من حزم المستويات — لا تُحرِّرْهُ بيدك. */
 window.FASEEH_BANK_COUNTS = {
-  "stamp": "2026-12-26",
-  "total": 87780,
+  "stamp": "2026-12-27",
+  "total": 87285,
   "packs": [
     {
       "file": "bank-kids.json.gz",
-      "sha256": "2c05d0a4f6f980849592c4f13b6d1ca0a56a1a4184d399785760563a7f9893d0",
-      "rows": 300
+      "sha256": "b84a54a0bc18e0b1d2ff06178213a3c2be3cb85842d82a5dca49ec90f9c2c576",
+      "rows": 304
     },
     {
       "file": "final7-nashia.json.gz",
-      "sha256": "450616dd4efce054adb648bc16e0dbbd604c29c9f60a966f1f14e9f8395fe163",
+      "sha256": "de82091ad4603231192044d82a91cd239f4588cf2bed7654081fcee66fbe5369",
       "rows": 4722
     },
     {
       "file": "final7-shabab.json.gz",
-      "sha256": "418066036b62ed61854314d0bf959799560fc1f3e7d146131ebabf5b1cbe7903",
-      "rows": 25273
+      "sha256": "a5a428784cc72da06a8a1b48641dbb4878468973170523b9e6df17b89f57fc6a",
+      "rows": 25109
     },
     {
       "file": "final7-muhibu.json.gz",
-      "sha256": "c12cb9393ad327138cb7798b3fa5c038cd59ce722fe3c0e8c8aeefea74d34151",
-      "rows": 35143
+      "sha256": "8a22211bf26b768f3e49f91c79a5182213daaffe40a443998917d4fc3375be72",
+      "rows": 34949
     },
     {
       "file": "final7-mutakhasis.json.gz",
-      "sha256": "cbcd2aca6ea3e5ae51b2a5503962c2802a7335577c5d33d843db8eec981caadf",
-      "rows": 22342
+      "sha256": "77ca099bdfd8f6e0a001b30805ecefd51ba9af60fc28fc8be9147b83bf7817e3",
+      "rows": 22201
     }
   ],
   "levels": {
     "أطفال": {
       "file": "bank-kids.json.gz",
       "bank": "kids",
-      "rows": 300,
+      "rows": 304,
       "sections": 5,
       "kb": 40
     },
@@ -42,28 +42,28 @@ window.FASEEH_BANK_COUNTS = {
       "bank": "nashia",
       "rows": 4722,
       "sections": 4722,
-      "kb": 882
+      "kb": 875
     },
     "شباب": {
       "file": "final7-shabab.json.gz",
       "bank": "shabab",
-      "rows": 25273,
-      "sections": 25273,
-      "kb": 4911
+      "rows": 25109,
+      "sections": 25109,
+      "kb": 4821
     },
     "محب": {
       "file": "final7-muhibu.json.gz",
       "bank": "muhibu",
-      "rows": 35143,
-      "sections": 35143,
-      "kb": 7309
+      "rows": 34949,
+      "sections": 34949,
+      "kb": 7200
     },
     "متخصص": {
       "file": "final7-mutakhasis.json.gz",
       "bank": "mutakhasis",
-      "rows": 22342,
-      "sections": 22342,
-      "kb": 4739
+      "rows": 22201,
+      "sections": 22201,
+      "kb": 4658
     }
   }
 };

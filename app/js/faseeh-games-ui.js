@@ -569,9 +569,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         _bad.slice(0, 3).forEach(function (x) {
           _det += '<div style="font-size:10.5px;font-weight:700;opacity:.9;margin-top:3px;direction:ltr;text-align:right;">• ' + esc(String(x.id)) + ' — ' + esc(String(x.why)) + '</div>';
         });
-        return '<div id="packGap" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:8px 11px;margin-bottom:9px;font-size:11.5px;font-weight:800;color:var(--green-900);">'
-          + '⚠️ المثبَّتُ ' + arNum(_t) + ' من ' + arNum(_want) + ' — سقطَ ' + arNum(_want - _t) + ' صفًّا'
-          + (_rej ? ' (رفضَ المحكِّمُ ' + arNum(_rej) + ')' : '') + _det + '</div>';
+        /* ٢٧٦: رسالةُ تشخيصٍ داخليةٌ — لا تُعرَضُ للطالبِ وهوَ يلعب. تُسجَّلُ في الطرفيةِ وحدَها. */
+        try { console.warn('[فصيح·الحزمة] المثبَّتُ ' + _t + ' من ' + _want + ' — سقطَ ' + (_want - _t) + ' صفًّا'); } catch (eW) {}
+        return '';
       }
       var kb = Number(L.kb || 0);
       var size = kb ? (kb >= 1024 ? arNum(Math.round(kb / 102.4) / 10) + ' م.ب' : arNum(kb) + ' ك.ب') : '';

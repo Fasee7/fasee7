@@ -305,16 +305,13 @@
          (البنكُ كان ينزل من ٣٧ مفتاحًا إلى ٥). الصواب: تُحذَف صفوفُ الطوارئِ وحدَها بالمعرِّف،
          وفي الأقسامِ التي تُغطّيها الحزمةُ فقط — والأقسامُ غيرُ المُغطّاةِ تبقى ظاهرة. */
       var __pk = (r && r.keys) || [];
-      var __emIds = {};
-      (window.FASEEH_EMERGENCY_BANK || []).forEach(function (row) { if (row && row.id != null) __emIds[String(row.id)] = 1; });
+      /* ٢٧٦: كانَ هذا الفلترُ يحذفُ من الحزمةِ المُثبَّتةِ **كلَّ صفٍّ معرِّفُهُ في البنكِ الطارئِ
+         المضمَّن** — والطارئُ نفسُهُ مولَّدٌ من الحزمِ نفسِها، فمعرِّفاتُه معرِّفاتُ صفوفِ الحزمةِ.
+         النتيجةُ المقيسة: ٥٦٨ صفًّا سليمًا تُحذَفُ من حزمةِ الشبابِ بعدَ كلِّ تثبيت (٢٥٬١٠٩ ← ٢٤٬٥٤١)،
+         ويظهرُ للمستخدمِ بانرُ «سقطَ ٥٦٨ صفًّا». وصفوفُ الحزمةِ تُغني عن الطوارئِ أصلًا: كلُّ قسمٍ
+         تُغطّيهِ الحزمةُ يُستبدَلُ بصفوفِها في المُدخِل، فلا صفَّ طارئًا يبقى داخلَها.
+         فالحذفُ بالمعرِّفِ ضررٌ صافٍ — أُلغي، والأقسامُ غيرُ المُغطّاةِ تبقى كما هيَ. */
       var __removed = [];
-      __pk.forEach(function (k) {
-        var arr = window.FaseehImportedBank && window.FaseehImportedBank[k];
-        if (!arr || !arr.length) return;
-        var kept = arr.filter(function (row) { return !__emIds[String(row && row.id)]; });
-        if (kept.length !== arr.length) { __removed.push(k); window.FaseehImportedBank[k] = kept; }
-        if (!kept.length) delete window.FaseehImportedBank[k];
-      });
       /* ٢٥٥: صفوفُ الأطفالِ لا تدخلُ بنكَ مستوى غيرِ الأطفال — تُقطَّع عند التثبيتِ لا تُخفى في العرض */
       if (level.id !== 'أطفال' && window.FaseehImportedBank) {
         Object.keys(window.FaseehImportedBank).forEach(function (k) {
