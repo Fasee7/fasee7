@@ -85,9 +85,9 @@ h2{ font-size:clamp(24px,4.5vw,34px); font-weight:900; color:var(--green); margi
 /* ===== الألعاب ===== */
 .games-sec{ background:linear-gradient(180deg, transparent, color-mix(in srgb,var(--green) 5%, transparent)); }
 .ggrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:14px; margin-top:26px; }
-.gcard{ background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:18px; transition:transform .18s, box-shadow .18s; }
+.gcard{ background:var(--paper); border:1px solid var(--line); border-inline-start:3px solid var(--gc,var(--line)); border-radius:16px; padding:18px; transition:transform .18s, box-shadow .18s; }
 .gcard:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(10,53,38,.16); }
-.gicon{ width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#e8f3ea,#dbeee0); display:grid; place-items:center; font-size:22px; margin-bottom:10px; }
+.gicon{ width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,color-mix(in srgb,var(--gc,#13825f) 9%,#eef7f1),color-mix(in srgb,var(--gc,#13825f) 20%,#dceee2)); display:grid; place-items:center; font-size:22px; margin-bottom:10px; }
 .gcard h3{ font-size:14.5px; font-weight:900; color:var(--green); line-height:1.6; margin-bottom:4px; }
 .gcard p{ font-size:12.5px; color:var(--muted); line-height:1.75; }
 .games-note{ text-align:center; margin-top:22px; font-size:13.5px; color:var(--muted); }
@@ -240,87 +240,172 @@ footer .fline{ margin:4px 0; }
   <section id="games" class="games-sec">
     <div class="wrap center">
       <h2>ألعابٌ متعددةٌ في علومِ العربيَّة</h2>
-      <p class="sub">من فرُوقِ اللُّغةِ عندِ الثَّعالبيِّ إلى ميزانِ الخليلِ في العروضِ — كلُّ لعبةٍ علمٌ، وكلُّ علمٍ عالَمٌ كامل</p>
+      <p class="sub">من فرُوقِ اللُّغةِ عندِ الثَّعالبيِّ إلى ميزانِ الخليلِ في العروضِ — ثلاثٌ وثلاثونَ لعبةً: كلُّ لعبةٍ علمٌ، وكلُّ علمٍ عالَمٌ كامل</p>
       <div class="ggrid">
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
         <div class="gicon">🏛️</div>
-        <h3>١. مَرَاتِبُ البَيَان وَفُرُوقُ اللِّسَان</h3>
-        <p>رتِّب سلالمَ المعاني التراثية وافصلْ بين أدقِّ المترادفات في السياق.</p>
+        <h3>١. مَرَاتِبُ البَيَانِ وَفُرُوقُ اللِّسَانِ</h3>
+        <p>رتِّب سلاسلَ المعاني التراثية وافصلْ بين أدقِّ المترادفات في السياق.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
         <div class="gicon">📜</div>
-        <h3>٢. خِزَانَةُ ابْنِ جِنِّي</h3>
+        <h3>٢. خِزَانَةُ أُصولِ اللغةِ</h3>
         <p>الاشتقاقُ الأكبر، النَّحت، الأضداد، المعرَّب، ونظريةُ العامل والقياس.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#1e3a8a">
         <div class="gicon">⚖️</div>
-        <h3>٣. مِحْرَابُ الإِعْرَاب وَنَحَّاتُ الحَرَكَات</h3>
+        <h3>٣. مِحْرَابُ الإِعْرَابِ وَضَبْطُ الحَرَكَاتِ</h3>
         <p>اضبطْ أواخرَ الكلمات بعجلةِ الحركات والعلامات الفرعية ثم حدِّد موقعَها الإعرابي.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c2410c">
         <div class="gicon">🎯</div>
-        <h3>٤. قَنَّاصُ اللَّحْن الخَفِيّ</h3>
-        <p>انقرْ على الكلمةِ التي يختبئُ فيها اللحنُ النحويُّ قبل نفاد الوقت ثم صوِّبْها.</p>
+        <h3>٤. قَنَّاصُ اللَّحْنِ الخَفِيّ</h3>
+        <p>اضغطْ على الكلمةِ التي يختبئُ فيها اللحنُ النحويُّ قبل نفاد الوقت ثم صوِّبْها.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#881337">
         <div class="gicon">⚒️</div>
-        <h3>٥. مِطْرَقَةُ الصَّرْفِيّ وَمِيزَانُ الذَّهَب</h3>
+        <h3>٥. مِطْرَقَةُ الصَّرْفِيِّ وَمِيزَانُ الذَّهَبِ</h3>
         <p>زِنْ أعاجيبَ الإعلال والإبدال والقلب المكاني، وصُغِ التصغيرَ والنَّسَب.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
+        <div class="gicon">🎲</div>
+        <h3>٦. المنوّع — من كلِّ بستانٍ زهرة</h3>
+        <p>أسئلةٌ من جميع أقسامِ علومِ العربيةِ في جلسةٍ واحدة، واسمُ القسمِ على كلِّ سؤالٍ، وتوزيعٌ متساوٍ لا يُغلبُ فيهِ علمٌ على علم.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#881337">
         <div class="gicon">🧬</div>
-        <h3>٦. مَصْنَعُ الاشْتِقَاق وَسَبْكُ الصِّيَغ</h3>
+        <h3>٧. مَصْنَعُ الاشْتِقَاق وَسَبْكُ الصِّيَغ</h3>
         <p>صُغِ اسمَ الآلة والزمان والمكان والمبالغة والتفضيل والمصدر الصناعي.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#1e3a8a">
         <div class="gicon">🧩</div>
-        <h3>٧. مِعْمَارُ الجُمَل وَنَظْمُ البُلَغَاء</h3>
+        <h3>٨. مِعْمَارُ الجُمَل وَنَظْمُ البُلَغَاء</h3>
         <p>رتِّبْ بلاطاتِ الكلماتِ لبناءِ أساليبِ القصر والشرط والتقديم الواجب.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
         <div class="gicon">💎</div>
-        <h3>٨. جَوَاهِرُ البَلَاغَة وَالبَيَان وَالبَدِيع</h3>
+        <h3>٩. جَوَاهِرُ البَلَاغَةِ وَالبَيَانِ وَالبَدِيعِ</h3>
         <p>استكشفْ أسرارَ التشبيه الضمني، والاستعارة، والمجاز المرسل، والتورية، والجناس.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
         <div class="gicon">🎵</div>
-        <h3>٩. مِيزَانُ الشِّعْر وَبُحُورُ الخَلِيل</h3>
+        <h3>١٠. مِيزَانُ الشِّعْرِ وَعِلْمُ البُحُورِ</h3>
         <p>قواعدُ الكتابةِ العروضيةِ الصوتية، وتمييزُ بحور الطويل والكامل والمتقارب وعيوب القافية.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
         <div class="gicon">✍️</div>
-        <h3>١٠. دِيوَانُ الرَّسْمِ وَالهَمَزَات القَاطِعَة</h3>
+        <h3>١١. دِيوَانُ الرَّسْمِ وَالهَمَزَات القَاطِعَة</h3>
         <p>أقوى الحركات في الهمزات المتوسطة والمتطرفة، وهمزة الوصل والقطع، والألف اللينة.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c2410c">
         <div class="gicon">⚡</div>
-        <h3>١١. بَرْقُ الفَصَاحَة — سِبَاقُ ٦٠ ثَانِيَة</h3>
+        <h3>١٢. بَرْقُ الفَصَاحَة — سِبَاقُ ٦٠ ثَانِيَة</h3>
         <p>٦٠ ثانية مشتعلة! احكمْ فورًا (فصيح سليم أم لحن خاطئ؟) وحطِّمْ رقمَك القياسي!</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#6b4a12">
         <div class="gicon">👑</div>
-        <h3>١٢. مَقَامُ سِيبَوَيْه — المُنَاظَرَةُ الكُبْرَى</h3>
+        <h3>١٣. مَقَامُ النُّحاةِ — المُنَاظَرَةُ الكُبْرَى</h3>
         <p>البطولةُ العظمى بثلاثةِ قلوبٍ عبر مجالس أئمة العربية تجمع كل العلوم مع الإنشاد الإعرابي!</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
         <div class="gicon">✒️</div>
-        <h3>١٣. مِيدَانُ التَّدْقِيقِ وَالتَّصْوِيب</h3>
-        <p>اختَرِ الصَّوْبَ الحرفيَّ في الجمل المشكولة وتفنَّنْ في التقويم الإعرابي.</p>
+        <h3>١٤. مِيدَانُ التَّدْقِيقِ وَالتَّصْوِيب</h3>
+        <p>اختَرِ الصوابَ الحرفيَّ في الجمل المشكولة وتفنَّنْ في التقويم الإعرابي.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
         <div class="gicon">🗣️</div>
-        <h3>١٤. قُلْ وَلَا تَقُلْ</h3>
+        <h3>١٥. قُلْ وَلَا تَقُلْ</h3>
         <p>فرِّقْ بين القول الفصيح والعبارة الساقطة في أصول الاستعمال العربي.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
         <div class="gicon">⚖️</div>
-        <h3>١٥. مِيزَانُ الأَفْصَح</h3>
+        <h3>١٦. مِيزَانُ الأَفْصَح</h3>
         <p>رَجِّحْ التعبيرَ الأفصحَ من بين الصيغ المتقاربة معنىً وبلاغةً.</p>
       </article>
-      <article class="gcard rv" data-reveal>
+      <article class="gcard rv" data-reveal style="--gc:#c2410c">
         <div class="gicon">🔍</div>
-        <h3>١٦. كَاشِفُ الخَطَأِ اللُّغَوِيِّ</h3>
+        <h3>١٧. كَاشِفُ الخَطَأِ اللُّغَوِيِّ</h3>
         <p>ميَّزْ الكلمةَ الخاطئةَ في الجملة وعلِلْ صوابَها الفصيحَ المصوغ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
+        <div class="gicon">🌿</div>
+        <h3>١٨. الشعرُ وشِعرُ العربِ</h3>
+        <p>من قائلُ البيتِ، وأيُّ عجزٍ يُتِمُّ صدرَه، وأيُّ صدرٍ يسبقُ عجزَه في القصيدةِ — شِعرُ العربِ كما رُويَ لا كما يُظنّ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
+        <div class="gicon">📖</div>
+        <h3>١٩. سُؤالُ القُرآنِ وضَبطُ التِّلاوة</h3>
+        <p>معاني ألفاظِ القرآنِ في مواضعِها، وعددُ ورودِ الصِّيَغِ، والإعرابُ القرآنيُّ — والآيةُ شاهدٌ على كلِّ مسألةٍ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
+        <div class="gicon">🌍</div>
+        <h3>٢٠. مِيزانُ الدَّخيلِ وَالأَصيلِ</h3>
+        <p>مَيِّزْ بينَ الدَّخيلِ والمُعرَّبِ والمُوَلَّدِ والأصيلِ بحسبِ انتقالِ اللفظِ وبنائِهِ في العربيةِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
+        <div class="gicon">📜</div>
+        <h3>٢١. أَسْرارُ الرَّسْمِ العُثمانيِّ</h3>
+        <p>الهمزةُ والألفُ الصغيرةُ والحذفُ والوصلُ في رسمِ المصحفِ، وعدُّ الحروفِ على المرسومِ في السطرِ لا على المنطوقِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#881337">
+        <div class="gicon">✒️</div>
+        <h3>٢٢. ضَبْطُ المَصادِرِ وَالأَوزانِ</h3>
+        <p>اضبطْ مصدرَ الفعلِ ووزنَه ومرّتَه وهيئتَه، واعتمدْ على المعجمِ حيثُ يكونُ القياسُ غيرَ كافٍ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#1e3a8a">
+        <div class="gicon">🧩</div>
+        <h3>٢٣. أَلْغازُ الدِّقَّةِ اللَّفْظيَّةِ</h3>
+        <p>الكلمةُ قد تحتملُ معنيين بحركةٍ واحدةٍ، والألفُ قد تُكتبُ قائمةً أو ممالةً بحسبِ أصلِها؛ فاختبرْ دقّتَك في اللفظِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c2410c">
+        <div class="gicon">📿</div>
+        <h3>٢٤. غَريبُ الحَديثِ وَالأَثَرِ</h3>
+        <p>ما معنى اللفظةِ الغريبةِ في الحديثِ أو الأثرِ أو الشاهدِ الشعريِّ؟ الشاهدُ يُعرضُ معها كما وردَ، والمعنى يُستخرجُ من المعجمِ لا من الحدسِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#6b4a12">
+        <div class="gicon">⚖️</div>
+        <h3>٢٥. مِيزانُ الإِعرابِ في الكِتابِ</h3>
+        <p>أيُّ إعرابٍ تحملُ الكلمةُ في الآيةِ كما وردتْ؟ كلُّ سؤالٍ يعرضُ الآيةَ شاهدًا، فتعرفُ الموضعَ قبلَ العلامةِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#1e3a8a">
+        <div class="gicon">📜</div>
+        <h3>٢٦. مَنثورُ الوَصايا وَالأَمثالِ</h3>
+        <p>وصايا العربِ وخُطَبُها وأمثالُها المنثورةُ: من قالَها لمن، وأيُّ كتابٍ رواها، وأيُّ كلمةٍ تُكمِلُ النصَّ الناقص.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
+        <div class="gicon">🖋️</div>
+        <h3>٢٧. أَلقابُ الشُّعَراءِ وَعُصورُهم</h3>
+        <p>لقبُ كلِّ شاعرٍ وعصرُه، ومن قائلُ البيتِ الذي يُعرَضُ أمامَك، من الجاهليةِ إلى العصرِ الحديثِ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
+        <div class="gicon">🌱</div>
+        <h3>٢٨. سُلَّمُ المَصادِرِ وَالصِّيَغ</h3>
+        <p>علاقةُ الفعلِ بمصدرِه: أيُّ الأوزانِ يصحُّ لهذا الفعلِ، وأيُّها شاذٌّ عن قاعدتِه.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#6b4a12">
+        <div class="gicon">🔄</div>
+        <h3>٢٩. مُحَوِّلُ الكَلامِ إِلى الفُصحى</h3>
+        <p>جملةٌ عاميةٌ تُعرضُ، وأمامَك صيغٌ فصيحةٌ؛ واحدةٌ تُؤدّي المعنى، والباقي يغيّرُه أو يفسدُه.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#13825f">
+        <div class="gicon">🗝️</div>
+        <h3>٣٠. مَعَاجِمُ الأَلفاظ</h3>
+        <p>الدلالةُ تُطلبُ من المعجمِ لا من السياقِ وحدَه؛ فاختبرْ معرفتَك بمعاني الألفاظِ كما وردتْ.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#1e3a8a">
+        <div class="gicon">🌾</div>
+        <h3>٣١. سِرَاجُ الأَمثال</h3>
+        <p>المثلُ يُعرضُ ناقصًا، وأمامَك إتماماتٌ؛ واحدةٌ هي لفظُ العربِ، والباقي يُشبِهُه ولا يقومُ مقامَه.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c2410c">
+        <div class="gicon">📕</div>
+        <h3>٣٢. خِزَانَةُ الكُتُب</h3>
+        <p>نسبةُ الكتابِ إلى مؤلّفِه، والنقلُ إلى أصلِه، لا إلى ما يشيعُ على الألسنة.</p>
+      </article>
+      <article class="gcard rv" data-reveal style="--gc:#c9a227">
+        <div class="gicon">🔁</div>
+        <h3>٣٣. مِيزَانُ الأَضْدَادِ وَالمُقَابَلَة</h3>
+        <p>ضِدُّ الكلمةِ في سياقِها لا في المعجمِ وحدَه: اختبرْ معرفتَك بالأضدادِ كما تستعملُها العربُ في كلامِها.</p>
       </article>
       </div>
       <p class="games-note">🎮 كلُّ الألعابِ مجانيَّةٌ بالكاملِ — بلا قفلٍ ولا اشتراكاتٍ ولا «لترقيةَ للنسخةِ المدفوعة»</p>
