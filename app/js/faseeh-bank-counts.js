@@ -1,7 +1,8 @@
 /* مولَّدٌ آليًّا من حزم المستويات — لا تُحرِّرْهُ بيدك. */
 window.FASEEH_BANK_COUNTS = {
   "stamp": "2026-12-28",
-  "total": 87383,
+  "total": 86338,
+  "rows_sum": 87383,
   "packs": [
     {
       "file": "bank-kids.json.gz",
