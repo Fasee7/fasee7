@@ -351,7 +351,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
       return [];
     }
   }
-  var sections = new Set(['mix', 'all', 'usul', 'nahw', 'sarf', 'balagha', 'irab', 'quranirab', 'quran', 'masdar', 'qirab', 'derive', 'khata', 'tadqiq', 'sniper', 'blitz', 'adhad', 'dakhil', 'dabt', 'gharib', 'imla', 'adab', 'shir', 'nathr', 'amthal', 'alfaz', 'furuq', 'rasm', 'arud', 'nazm', 'masadir', 'tahwil', 'diyajir', 'afsah', 'qul', 'tashwih', 'kutub', 'alghaz', 'reading']);
+  var sections = new Set(['mix', 'all', 'usul', 'nahw', 'sarf', 'balagha', 'irab', 'quranirab', 'quran', 'masdar', 'qirab', 'derive', 'khata', 'tadqiq', 'sniper', 'blitz', 'adad', 'adhad', 'dakhil', 'dabt', 'gharib', 'imla', 'adab', 'shir', 'nathr', 'amthal', 'alfaz', 'furuq', 'rasm', 'arud', 'nazm', 'masadir', 'tahwil', 'diyajir', 'afsah', 'qul', 'tashwih', 'kutub', 'alghaz', 'reading']);
   var key = function key(v) {
     return typeof v === 'string' && /^[A-Za-z0-9_-]{1,96}$/.test(v) ? v : '';
   };

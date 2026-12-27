@@ -26,7 +26,7 @@ function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" !=
     quran_turath: ['usul', 'quranirab', 'gharib', 'kutub'],
     adab_shir: ['balagha', 'adab', 'shir', 'nathr', 'amthal', 'alghaz'],
     media_lead: ['qul', 'tashwih', 'furuq', 'alfaz'],
-    science_thought: ['nahw', 'sarf', 'irab', 'derive', 'masadir'],
+    science_thought: ['nahw', 'sarf', 'irab', 'adad', 'derive', 'masadir'],
     daily_fluency: ['tahwil', 'imla', 'rasm', 'nazm', 'arud']
   };
   var SHORTS = {

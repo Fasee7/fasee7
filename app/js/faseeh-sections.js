@@ -98,9 +98,13 @@
     title: 'بَرْقُ الفَصاحة',
     icon: '⚡'
   }, {
-    key: 'adhad',
+    key: 'adad',
     title: 'الأعدادُ والمعدودُ',
     icon: '🔢'
+  }, {
+    key: 'adhad',
+    title: 'وبضدها تتبين الأشياء',
+    icon: '🔁'
   }, {
     key: 'dakhil',
     title: 'الأفعالُ الداخلةُ',
