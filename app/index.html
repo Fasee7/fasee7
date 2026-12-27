@@ -832,7 +832,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .bar-count{ width:34px; text-align:left; font-weight:900; font-size:12.5px; }
 .empty{ font-size:12.5px; color:var(--muted); line-height:1.85; background:#fff; border:1px dashed #d8cfb2; border-radius:13px; padding:12px; }
 .drill-btn{
-  width:100%; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; border:none;
+  width:100%; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#0F1113; border:none;
   padding:13px; border-radius:15px; font-family:inherit; font-size:15px; font-weight:900; cursor:pointer; margin-top:12px;
 }
 .drill-area{ background:#fff; border:1.5px solid #e6ddc6; border-radius:18px; padding:16px; margin-top:12px; text-align:center; }
@@ -1678,13 +1678,19 @@ function faseehVersionName() {
   try {
     if (window.AndroidBridge && typeof window.AndroidBridge.appVersion === 'function') {
       var v = JSON.parse(window.AndroidBridge.appVersion() || '{}');
-      if (v && v.name) return String(v.name);
+      /* ٢٧٦: الرقمُ المخبوزُ في الحزمةِ حقيقةُ بناءٍ لا تتغيّر؛ فجوابُ الجسرِ يُقبَلُ فقط إذا طابقَهُ.
+         جسرٌ قديمٌ أو كاشُ إعداداتٍ يُجيبُ 6.03.11 كانَ يقلبُ الشاشةَ بعدَ دقيقةٍ من الإقلاع. */
+      if (v && v.name && String(v.name) === String(FASEEH_APP_VER)) return String(v.name);
+      if (v && v.name) { try { console.warn('[فصيح·الإصدار] جوابُ الجسر ' + v.name + ' يخالفُ الحزمة ' + FASEEH_APP_VER + ' — يُهمَل'); } catch (e2) {} }
     }
   } catch (e) {}
   try {
     if (window.FaseehUpdate && typeof FaseehUpdate.appVersion === 'function') {
       var av = FaseehUpdate.appVersion();
-      if (av && av.name) return String(av.name);
+      /* ٢٧٦: الاحتياطيُّ القديمُ في FaseehUpdate (code=63 · 6.03.11) كانَ يغلبُ الثابتَ الصحيحَ
+         فيظهرُ «٦٫٠٣٫١١» على شاشةِ «لمحةٍ عن التطبيقِ» وعنوانِ الصفحةِ حينَ لا يجيبُ الجسرُ ولا الشبكة. */
+      var _stale = !av || !av.name || String(av.code) === '63';
+      if (!_stale) return String(av.name);
     }
   } catch (e) {}
   return FASEEH_APP_VER;
@@ -1694,9 +1700,14 @@ function arDigits(s) {
     return '٠١٢٣٤٥٦٧٨٩'[+d];
   });
 }
+/* ٢٧٦: الفاصلةُ العشريةُ العربية «٫» (U+066B) في رقمِ الإصدار — لا نقطةٌ لاتينيةٌ في واجهةٍ تُعلِّمُ العربية */
+function arVersion(s) {
+  return arDigits(s).replace(/\./g, '٫');
+}
+window.arVersion = arVersion;
 function paintAppVersion() {
   var v = faseehVersionName();
-  var label = v ? arDigits(v) : '';
+  var label = v ? arVersion(v) : '';
   document.querySelectorAll('[data-app-ver]').forEach(function (el) {
     el.textContent = label;
   });
