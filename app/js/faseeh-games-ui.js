@@ -2013,7 +2013,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (step >= 2) return;
       /* ٦٫٠٣٫٤ (١٨ ديسمبر): لا تلميحَ ثانيَ إن لم يكن للصفِّ hint2 — فلا زرَّ ولا خصمَ ولا كلامٌ عامّ */
       var _V0 = window.FaseehBankValidator || null;
-      var _ans0 = q.ct || q.correct_text || '';
+      var _ans0 = q.ct || q.correct_text || ((Array.isArray(q.options) && typeof q.answer === 'number' && q.answer >= 0 && q.answer < q.options.length) ? q.options[q.answer] : '');
       var _flagged0 = [q.hint1, q.hint, q.hint2, q.hint_2].some(function (h) {
         return h && hintHidden(q, h);
       });
@@ -2069,7 +2069,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* سلسلةُ الأولويةِ (عقدُ الصفِّ §٢): تلميحا الصفِّ أولًا، ثم أولُ جملةِ الشرحِ إن
          لم تُسلّمِ الجوابَ، ثم إضاءةُ الفئةِ — ولا يسمّي أيُّها الجوابَ أبدًا */
       var _V = window.FaseehBankValidator || null;
-      var _ans = q.ct || q.correct_text || '';
+      var _ans = q.ct || q.correct_text || ((Array.isArray(q.options) && typeof q.answer === 'number' && q.answer >= 0 && q.answer < q.options.length) ? q.options[q.answer] : '');
       /* صفٌّ موسومٌ كاشفًا: لا تلميحَ من الصفِّ ولا من الشرحِ ولا نصَّ عامًّا بديلًا */
       var _flagged = [q.hint1, q.hint, q.hint2, q.hint_2].some(function (h) {
         return h && hintHidden(q, h);

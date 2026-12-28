@@ -242,7 +242,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       card.type = 'button';
       card.className = 'st2-card' + (ls.get(doneKey(st.slug)) === '1' ? ' st2-done' : '');
       card.style.backgroundImage = 'linear-gradient(180deg,rgba(10,30,22,.20),rgba(10,30,22,.88)), url("' + st.cover + '")';
+      /* ٢٧٩: المشهدُ الأوّلُ ليس «متابعة» — كان الموضعُ يُكتبُ عندَ كلِّ فتحٍ فيظهرُ شعارُ متابعةٍ كاذبٌ عندَ المشهدِ ١ */
       var pos = ls.get(posKey(st.slug));
+      if (pos && orderOf(st).indexOf(pos) <= 0) pos = null;
       var nSc = Object.keys(st.scenes).length;
       var sub = st.teaser || arCount(nSc, 'مشهدٌ واحدٌ', 'مشهدانِ', 'مشاهد', 'مشهدًا') + ' • ' + arCount(wordsOf(st), 'كلمةٌ واحدةٌ', 'كلمتانِ', 'كلمات', 'كلمةً');
       /* ١٣٣: الغلافُ المقصوصُ يتركُ ثلثًا فارغًا — علامةٌ مائيّةٌ هادئةٌ من صنفِ القصة */
@@ -322,7 +324,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
        بدلَ التنقّلِ مشهدًا مشهدًا بزرَّيِ «التالي/السابق». */
     var st = cur.st,
       order = cur.order;
-    if (order && order.length) ls.set(posKey(st.slug), order[0]);
+    /* ٢٧٩: لا يُكتبُ الموضعُ هنا — الكتابةُ عند كلِّ فتحٍ كانت تمحو موضعَ القارئِ فترجعه دائمًا إلى المشهدِ الأوّل. */
     var sheet = document.querySelector('.st2-sheet');
     if (!sheet) return;
     var total = order.length;
@@ -343,8 +345,40 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       closeViewer();
     });
     try {
+      /* ٢٧٩: يُستعادُ الموضعُ المحفوظُ عندَ الفتح، ويُحفَظُ مع التمريرِ أوّلُ مقطعٍ ظاهرٍ — بدلَ الرجوعِ إلى الأعلى دائمًا. */
       var full = sheet.querySelector('.st2-full');
-      if (full) full.scrollTop = 0;
+      if (full) {
+        var startSid = cur.idx > 0 && order[cur.idx] ? order[cur.idx] : null;
+        var el = null;
+        var nodes0 = full.querySelectorAll('.st2-scene');
+        for (var q = 0; startSid && q < nodes0.length; q++) {
+          if (nodes0[q].getAttribute('data-scene') === String(startSid)) { el = nodes0[q]; break; }
+        }
+        if (el) full.scrollTop += el.getBoundingClientRect().top - full.getBoundingClientRect().top;
+        else full.scrollTop = 0;
+        var ticking = false;
+        var remember = function () {
+          ticking = false;
+          var top = full.getBoundingClientRect().top;
+          var nodes = full.querySelectorAll('.st2-scene');
+          var pick = nodes.length ? nodes[0] : null;
+          for (var i = 0; i < nodes.length; i++) {
+            if (nodes[i].getBoundingClientRect().top - top <= 8) pick = nodes[i];
+          }
+          var sid = pick ? pick.getAttribute('data-scene') : null;
+          if (sid) {
+            ls.set(posKey(st.slug), sid);
+            var ix = order.indexOf(sid);
+            if (ix >= 0) cur.idx = ix;
+          }
+        };
+        full.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          if (window.requestAnimationFrame) window.requestAnimationFrame(remember); else setTimeout(remember, 16);
+        }, false);
+        remember();
+      }
     } catch (e) {}
   }
   var bootStarted = false;

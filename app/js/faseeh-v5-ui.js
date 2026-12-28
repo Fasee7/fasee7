@@ -824,8 +824,10 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
           A.markSeen('daily', q.id, A.promptKey ? A.promptKey(q) : null);
           /* ١١٨: كلُّ سؤالٍ يُجابُ في تحدّي اليومِ يُزادُ في عدّادِ المقامِ فورًا لا عندَ النهاية */
           try { if (window.FaseehLocalStats && typeof FaseehLocalStats.answer === 'function') FaseehLocalStats.answer('daily', !!ok); } catch (e) {}
-          var fb = el("<div class=\"story-fb\"><div style=\"font-size:12px;font-weight:800;padding:8px 11px;border-radius:10px;background:".concat(ok ? 'var(--correct-bg)' : 'var(--red-bg)', ";margin-top:8px;line-height:1.7;\">").concat(esc(q.explain || ''), "</div>\n          <button class=\"v5-btn gold\" style=\"margin-top:9px;\">").concat(qi + 1 < qs.length ? 'التالي ←' : 'عرض النتيجة 🏁', "</button></div>"));
+          var fb = el("<div class=\"story-fb\" role=\"status\" aria-live=\"polite\" tabindex=\"-1\"><div style=\"font-size:12px;font-weight:800;padding:8px 11px;border-radius:10px;background:".concat(ok ? 'var(--correct-bg)' : 'var(--red-bg)', ";margin-top:8px;line-height:1.7;\">").concat(esc(q.explain || ''), "</div>\n          <button class=\"v5-btn gold\" style=\"margin-top:9px;\">").concat(qi + 1 < qs.length ? 'التالي ←' : 'عرض النتيجة 🏁', "</button></div>"));
           body.appendChild(fb);
+          /* ٢٧٧: تغذيةُ التحدّي اليوميّ الراجعة تُعلَن لقارئِ الشاشة وتستقبلُ التركيز */
+          try { fb.focus(); } catch (e) {}
           fb.querySelector('button').addEventListener('click', function () {
             qi++;
             draw();

@@ -528,8 +528,11 @@
         if (RC && typeof RC.apply === 'function') {
           var rc = RC.apply(src, cand);
           if (rc && rc.text) {
-            if (rc.gate !== 'ok') return '';
-            cand = rc.text;
+            /* ٢٧٧: البوّابةُ صارت جوّه apply. «rejected» = المحرّكُ أرادَ تشويهَ فصيحٍ فتراجَعَ
+               ⟹ لا يُقدَّمُ شيء. «unchanged» = لا تغييرَ ⟹ يُترك المصدرُ لمسارِ قبولِ الفصيحِ أدناه.
+               «ok»/«draft» = تحويلٌ مقبولٌ يُقدَّم (draft = تحويلٌ مع تحذيراتٍ داخليّة). */
+            if (rc.gate === 'rejected') return '';
+            if (rc.gate !== 'unchanged') cand = rc.text;
           }
         }
       } catch (e) {}
