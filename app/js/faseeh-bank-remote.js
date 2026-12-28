@@ -660,8 +660,20 @@
   function bundledWebInstall(level, g) {
     setState('decompress');
     setPct(10);
-    fetch(level.bundled).then(function (r) {
-      if (!r.ok) throw new Error('HTTP_' + r.status);
+    /* ٢٨٠: على الويبِ تُجلَبُ الحزمةُ من مسارِ الموقعِ (BASE + اسمِ الملفِّ) لا من مسارٍ نسبيٍّ
+       داخلَ مجلّدِ التطبيق. كان `fetch(level.bundled)` يطلبُ /app/banks/… فيُعيدُ ٤٠٤
+       (الحزمُ في جذرِ الموقعِ تحت banks/)، فيلعبُ الزائرُ على بنكِ الطوارئِ ٢٬٤٣٩ سؤالًا. */
+    var _urls = [];
+    try { if (level.file && BASE) _urls.push(BASE + level.file); } catch (eU) {}
+    if (level.bundled) _urls.push(level.bundled);
+    var _try = function (i) {
+      if (i >= _urls.length) return Promise.reject(new Error('HTTP_404'));
+      return fetch(_urls[i]).then(function (r) {
+        if (r.ok) return r;
+        return _try(i + 1);
+      }, function () { return _try(i + 1); });
+    };
+    _try(0).then(function (r) {
       setPct(45);
       return r.arrayBuffer();
     }).then(function (ab) {
