@@ -7,30 +7,30 @@
   {
    "id": "ناشئ",
    "file": "banks/bank-nashia.json.gz",
-   "rows": 4752,
-   "bytes": 892737,
-   "md5": "fab55ac32a275ae6219b413c8ca9f2c0"
+   "rows": 4750,
+   "bytes": 918814,
+   "md5": "5235772b83877313a3e73fc308ea651a"
   },
   {
    "id": "شباب",
    "file": "banks/bank-shabab.json.gz",
-   "rows": 25133,
-   "bytes": 4907426,
-   "md5": "f12a4b516a42653b1cb06be6b6beb2d4"
+   "rows": 25132,
+   "bytes": 5082113,
+   "md5": "863c1df6cbe8ab62a0a6fd697f4f5c10"
   },
   {
    "id": "محب",
    "file": "banks/bank-muhibu.json.gz",
-   "rows": 34973,
-   "bytes": 7335243,
-   "md5": "f147c019d854a3331e9863add64c971f"
+   "rows": 34972,
+   "bytes": 7333761,
+   "md5": "c7718ccbe02c5c25447831df2af1ed44"
   },
   {
    "id": "متخصص",
    "file": "banks/bank-mutakhasis.json.gz",
    "rows": 22221,
-   "bytes": 4747074,
-   "md5": "7895f0f91a1c3013c4e74f9bab84e4b8"
+   "bytes": 4918098,
+   "md5": "539b8562ed400dd495cb08f3fba73115"
   }
  ],
  "stories": {}
