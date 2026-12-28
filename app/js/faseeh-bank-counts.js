@@ -10,22 +10,22 @@ window.FASEEH_BANK_COUNTS = {
       "rows": 304
     },
     {
-      "file": "final7-nashia.json.gz",
+      "file": "bank-nashia.json.gz",
       "sha256": "80c062c0504d5f8f3bad70359e234016568b6b2f74d8bc43cf948409c5836274",
       "rows": 4752
     },
     {
-      "file": "final7-shabab.json.gz",
+      "file": "bank-shabab.json.gz",
       "sha256": "49abd2da07426dc14726b55969c4eb50251a39b9569273f4cc52d631ed5c0a90",
       "rows": 25133
     },
     {
-      "file": "final7-muhibu.json.gz",
-      "sha256": "a86e1a9f3600284d89a6fd2be42374cf18362823514851fb1e10766ab0859c26",
+      "file": "bank-muhibu.json.gz",
+      "sha256": "98fefad2c44e017f3c830aeab80ea034b9d4f8f1ed604b605443b9c5c139ad90",
       "rows": 34973
     },
     {
-      "file": "final7-mutakhasis.json.gz",
+      "file": "bank-mutakhasis.json.gz",
       "sha256": "b9d962dd37c4338ae869fb155d82ee553f2205018558925d929661504af31f26",
       "rows": 22221
     }
@@ -39,31 +39,31 @@ window.FASEEH_BANK_COUNTS = {
       "kb": 40
     },
     "ناشئ": {
-      "file": "final7-nashia.json.gz",
+      "file": "bank-nashia.json.gz",
       "bank": "nashia",
       "rows": 4752,
-      "sections": 32,
+      "sections": 4752,
       "kb": 872
     },
     "شباب": {
-      "file": "final7-shabab.json.gz",
+      "file": "bank-shabab.json.gz",
       "bank": "shabab",
       "rows": 25133,
-      "sections": 31,
+      "sections": 25133,
       "kb": 4792
     },
     "محب": {
-      "file": "final7-muhibu.json.gz",
+      "file": "bank-muhibu.json.gz",
       "bank": "muhibu",
       "rows": 34973,
-      "sections": 31,
+      "sections": 34973,
       "kb": 7163
     },
     "متخصص": {
-      "file": "final7-mutakhasis.json.gz",
+      "file": "bank-mutakhasis.json.gz",
       "bank": "mutakhasis",
       "rows": 22221,
-      "sections": 31,
+      "sections": 22221,
       "kb": 4636
     }
   }
