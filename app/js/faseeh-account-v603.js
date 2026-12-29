@@ -385,7 +385,7 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     try {
       var _document$querySelect;
       return String(((_document$querySelect = document.querySelector('[data-app-ver]')) === null || _document$querySelect === void 0 ? void 0 : _document$querySelect.textContent) || '').trim();
-    } catch (e) {
+    } catch (e) { try { if (window.faseehLogError) window.faseehLogError('account-v603', 'sync', e); } catch (_) {}
       return '';
     }
   }
@@ -1127,7 +1127,14 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     b.dir = 'rtl';
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'تذكير بالتسجيل');
-    b.innerHTML = '<span>' + (note ? note : 'سجّل دخولك إلى فصيح.') + '</span><button type="button">تسجيل الدخول</button><button type="button">لاحقًا</button>';
+    /* ٢٨١: لا يُدمَجُ نصٌّ في innerHTML بلا هروب — span وحدَه بـtextContent، والأزرارُ تُبنى بعُقد */
+    var _sp = document.createElement('span');
+    _sp.textContent = note ? note : 'سجّل دخولك إلى فصيح.';
+    b.innerHTML = '';
+    b.appendChild(_sp);
+    var _go = document.createElement('button'); _go.type = 'button'; _go.textContent = 'تسجيل الدخول';
+    var _no = document.createElement('button'); _no.type = 'button'; _no.textContent = 'لاحقًا';
+    b.appendChild(_go); b.appendChild(_no);
     var _b$querySelectorAll = b.querySelectorAll('button'),
       _b$querySelectorAll2 = _slicedToArray(_b$querySelectorAll, 2),
       go = _b$querySelectorAll2[0],
@@ -1634,16 +1641,29 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
         passive: true
       });
     });
-    setInterval(function () {
-      if (!savedOpt() || document.hidden || !online() || Date.now() - lastActivity > 5 * 60000 || Date.now() - lastPresence < 55000) return;
+    /* ٢٨١r: نبضةُ الحضورِ تُوقَفُ صراحةً عندَ الإخفاءِ وتُعادُ عندَ الظهور */
+    var presenceTimer = null;
+    function presenceTick() {
+      if (!savedOpt() || !online() || Date.now() - lastActivity > 5 * 60000 || Date.now() - lastPresence < 55000) return;
       lastPresence = Date.now();
       record('active');
-    }, 60000);
+    }
+    function startPresence() {
+      if (presenceTimer) return;
+      presenceTimer = setInterval(presenceTick, 60000);
+    }
+    function stopPresence() {
+      if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+    }
+    startPresence();
+    window.addEventListener('pagehide', stopPresence);
     window.addEventListener('online', function () {
       scheduleFlush(0);
     });
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) scheduleFlush(0);
+      if (document.hidden) { stopPresence(); return; }
+      startPresence();
+      scheduleFlush(0);
     });
   }
   window.FaseehAccount603 = {
@@ -1706,4 +1726,17 @@ function _asyncToGenerator(n) { return function () { var t = this, e = arguments
     record: record,
     messagesSheet: messagesSheet
   });
+})();
+/* ٢٨١: حلقةُ آخرِ ٢٠ خطأً في الوحدةِ الحرجةِ هذه — تُعرَضُ في شاشةِ التشخيصِ وتُرسَلُ مع بلاغِ الخطأ.
+   لا تُخزَّنُ على القرصِ ولا تُرسَلُ وحدَها، ولا تُغيّرُ سلوكَ أيِّ catch. */
+(function () {
+  try {
+    window.FASEEH_ERRORS = window.FASEEH_ERRORS || [];
+    if (!window.faseehLogError) window.faseehLogError = function (mod, at, e) {
+      try {
+        window.FASEEH_ERRORS.push({ t: Date.now(), mod: mod, at: at, msg: String((e && e.message) || e).slice(0, 200) });
+        if (window.FASEEH_ERRORS.length > 20) window.FASEEH_ERRORS.shift();
+      } catch (_) {}
+    };
+  } catch (e) {}
 })();
