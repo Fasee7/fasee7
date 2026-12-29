@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://fasee7.github.io https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://generativelanguage.googleapis.com https://www.googleapis.com https://faseeh-app.firebaseapp.com https://api.groq.com https://openrouter.ai https://api.openai.com https://oai.endpoints.kepler.ai.cloud.ovh.net https://api.kilo.ai; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://fasee7.github.io https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://generativelanguage.googleapis.com https://www.googleapis.com https://faseeh-app.firebaseapp.com https://api.groq.com https://openrouter.ai https://api.openai.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
 <meta charset="UTF-8">
 <!-- ٦٫٠٣٫٩: حشوُ ES5 أوّلًا حتى تعملَ الحزمةُ على WebView قديم (minSdk 16) -->
 <script src="js/faseeh-es5-regenerator.js"></script>
@@ -76,7 +76,7 @@
 }
 .g-card-badge-pill{
   background:rgba(6,37,27,.82); color:var(--gold-light); border:1px solid rgba(241,220,146,.45);
-  padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:800; backdrop-filter:blur(4px);
+  padding:2px 9px; border-radius:999px; font-size:12px; font-weight:800; backdrop-filter:blur(4px);
 }
 .g-card-art-icon{
   width:38px; height:38px; border-radius:12px; background:rgba(255,253,248,.92);
@@ -94,7 +94,7 @@
 }
 .persona-actions-row{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:9px; }
 .persona-btn{
-  border:none; border-radius:12px; padding:8px 10px; font-family:inherit; font-size:11.5px; font-weight:900;
+  border:none; border-radius:12px; padding:8px 10px; font-family:inherit; font-size:12px; font-weight:900;
   cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px;
 }
 .persona-btn.gold{ background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#fff; }
@@ -111,7 +111,7 @@
   background:linear-gradient(135deg,#0b3f2e,#145c43); color:#fff;
   border-radius:14px; padding:8px 11px; margin-bottom:8px;
   display:flex; align-items:center; gap:8px; box-sizing:border-box;
-  width:100%; max-width:100%; overflow:hidden; font-size:11.5px;
+  width:100%; max-width:100%; overflow:hidden; font-size:12px;
   flex:0 0 auto; min-height:26px;
 }
 /* النصُّ ينكمشُ ويُقصُّ بنقاطٍ بدل أن يدفعَ الزرَّ خارجَ الشاشة */
@@ -129,14 +129,14 @@
 .cloud-dot[data-state="off"]{ background:#9ca3af; box-shadow:0 0 8px rgba(156,163,175,.7); }
 .cloud-source-tag{
   display:inline-block; margin-top:6px; padding:2px 8px; border-radius:999px;
-  font-size:10px; font-weight:800; background:var(--green-50); color:var(--green-800); border:1px solid #cce8d9;
+  font-size:12px; font-weight:800; background:var(--green-50); color:var(--green-800); border:1px solid #cce8d9;
 }
 /* ٢٦٨: شارةُ المحتوى المولَّدِ بالذكاءِ الاصطناعيِّ — مطلبُ هواوي: نصٌّ يحوي «AI» و«مولَّد» */
 .ai-gen-label{ display:inline-flex; align-items:center; gap:6px; margin-top:7px; padding:4px 9px;
   border-radius:10px; background:#F1FAF5 !important; border:1.5px solid #0F684C !important; max-width:100%; }
 .ai-gen-label .ai-chip{ display:inline-block; background:#0F684C !important; color:#FFFFFF !important; font-weight:900;
-  font-size:11px; line-height:1.5; letter-spacing:.5px; padding:1px 7px; border-radius:6px; direction:ltr; unicode-bidi:isolate; }
-.ai-gen-label .ai-txt{ color:#0B2E22 !important; font-weight:800; font-size:11.5px; line-height:1.6; }
+  font-size:12px; line-height:1.5; letter-spacing:.5px; padding:1px 7px; border-radius:6px; direction:ltr; unicode-bidi:isolate; }
+.ai-gen-label .ai-txt{ color:#0B2E22 !important; font-weight:800; font-size:12px; line-height:1.6; }
 html.night .ai-gen-label{ background:#18211C !important; border-color:#E8B94A !important; }
 html.night .ai-gen-label .ai-chip{ background:#E8B94A !important; color:#1F2124 !important; }
 html.night .ai-gen-label .ai-txt{ color:#FFFFFF !important; }
@@ -161,7 +161,7 @@ html.night .ai-gen-label .ai-txt{ color:#FFFFFF !important; }
 /* ===== ٥٫٢٨ (ما قبل الاعتماد): قارئُ القصصِ المسموعةِ — يظهرُ فقط معَ stories.json ===== */
 .st2-head{ margin:4px 0 10px; }
 .st2-title{ font-weight:900; font-size:16px; color:var(--green-900); }
-.st2-sub{ font-size:11px; color:var(--muted); margin-top:2px; }
+.st2-sub{ font-size:12px; color:var(--muted); margin-top:2px; }
 .st2-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .st2-card{
   position:relative; border:0; border-radius:16px; overflow:hidden; min-height:150px; padding:12px;
@@ -172,24 +172,24 @@ html.night .ai-gen-label .ai-txt{ color:#FFFFFF !important; }
 /* ١٣١: العنوانُ يُقرأُ على أيِّ غلاف: لوحٌ داكنٌ صلبٌ خلفَ نصِّ الغلاف */
 .st2-body{ width:100%; padding:8px 10px; border-radius:13px; background:linear-gradient(180deg,rgba(6,18,13,.74),rgba(6,18,13,.90)); box-shadow:0 2px 10px rgba(0,0,0,.35); }
 html.night .st2-body{ background:linear-gradient(180deg,rgba(4,12,9,.80),rgba(4,12,9,.94)); }
-.st2-mins{ position:absolute; top:8px; left:8px; background:rgba(0,0,0,.45); color:#fff; font-size:10px; font-weight:800; border-radius:99px; padding:3px 8px; }
+.st2-mins{ position:absolute; top:8px; left:8px; background:rgba(0,0,0,.45); color:#fff; font-size:12px; font-weight:800; border-radius:99px; padding:3px 8px; }
 .st2-body b{ color:#FFFDF6; font-size:13.5px; display:block; text-shadow:0 1px 3px rgba(0,0,0,.85); font-family:Cairo,system-ui,sans-serif; line-height:1.9; }
-.st2-body p{ color:#E8E2D2; font-size:11px; margin:4px 0 0; line-height:1.7; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-.st2-body small{ color:#D9D2BE; font-size:9.5px; display:block; margin-top:4px; }
-.st2-resume{ display:inline-block; margin-top:6px; background:rgba(201,162,39,.9); color:#241A02; font-size:10px; font-weight:900; border-radius:99px; padding:3px 9px; }
-.st2-badge{ display:inline-block; margin-top:6px; background:rgba(24,157,114,.92); color:#fff; font-size:10px; font-weight:900; border-radius:99px; padding:3px 9px; }
+.st2-body p{ color:#E8E2D2; font-size:12px; margin:4px 0 0; line-height:1.7; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.st2-body small{ color:#D9D2BE; font-size:12px; display:block; margin-top:4px; }
+.st2-resume{ display:inline-block; margin-top:6px; background:rgba(201,162,39,.9); color:#241A02; font-size:12px; font-weight:900; border-radius:99px; padding:3px 9px; }
+.st2-badge{ display:inline-block; margin-top:6px; background:rgba(24,157,114,.92); color:#fff; font-size:12px; font-weight:900; border-radius:99px; padding:3px 9px; }
 .st2-empty{ text-align:center; color:var(--muted); font-size:12px; padding:26px 10px; line-height:1.9; }
 .st2-dlall{ display:block; width:100%; margin:0 0 12px; padding:11px; border:0; border-radius:13px; background:linear-gradient(135deg,#189D72,#0F684C); color:#fff; font-size:13.5px; font-weight:900; cursor:pointer; font-family:inherit; }
 .st2-dlall:disabled{ opacity:.6; }
 .st2-dlzone{ margin-top:6px; }
-.st2-dlbtn{ width:100%; padding:9px; border:0; border-radius:11px; background:rgba(24,157,114,.92); color:#fff; font-size:11.5px; font-weight:900; cursor:pointer; font-family:inherit; }
+.st2-dlbtn{ width:100%; padding:9px; border:0; border-radius:11px; background:rgba(24,157,114,.92); color:#fff; font-size:12px; font-weight:900; cursor:pointer; font-family:inherit; }
 .st2-dlbtn.err{ background:rgba(190,66,56,.92); }
-.st2-dl{ display:block; color:#F1DC92; font-size:10.5px; font-weight:900; }
+.st2-dl{ display:block; color:#F1DC92; font-size:12px; font-weight:900; }
 .st2-dlbar{ height:4px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; margin-top:4px; }
 .st2-dlbar i{ display:block; height:100%; background:linear-gradient(90deg,#E8B94A,#F1DC92); }
-.st2-saved{ display:inline-block; background:rgba(24,157,114,.92); color:#fff; font-size:10px; font-weight:900; border-radius:99px; padding:3px 9px; }
+.st2-saved{ display:inline-block; background:rgba(24,157,114,.92); color:#fff; font-size:12px; font-weight:900; border-radius:99px; padding:3px 9px; }
 .story-cats{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
-.story-cat{ padding:7px 13px; border-radius:99px; border:1px solid var(--line,#D8D2C4); background:#fff; color:var(--green-900,#0E3B2C); font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; }
+.story-cat{ padding:7px 13px; border-radius:99px; border:1px solid var(--line,#D8D2C4); background:#fff; color:var(--green-900,#0E3B2C); font-size:12px; font-weight:800; cursor:pointer; font-family:inherit; }
 .story-cat.on{ background:var(--green-900,#0E3B2C); color:#F5EFDF; border-color:transparent; }
 .st2-ov{ position:fixed; inset:0; z-index:99995; background:#04120B; display:flex; align-items:center; justify-content:center; padding:14px; }
 .st2-sheet{
@@ -201,12 +201,12 @@ html.night .st2-body{ background:linear-gradient(180deg,rgba(4,12,9,.80),rgba(4,
 .st2-x{ position:absolute; top:8px; inset-inline-start:8px; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.35); background:rgba(0,0,0,.45); color:#fff; font-size:16px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:3; padding:0; }
 .st2-progress{ height:5px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; margin-top:26px; }
 .st2-progress i{ display:block; height:100%; background:linear-gradient(90deg,#E8B94A,#F1DC92); border-radius:99px; }
-.st2-count{ font-size:10.5px; color:#E8E2D2; font-weight:800; }
+.st2-count{ font-size:12px; color:#E8E2D2; font-weight:800; }
 .st2-text{ flex:0 1 auto; min-height:0; max-height:62vh; overflow-y:auto; -webkit-overflow-scrolling:touch; font-size:18.5px; line-height:2.3; font-weight:700; color:#FBF7EC; text-shadow:0 1px 6px rgba(0,0,0,.6); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:16px 17px; }
 .st2-actions{ display:flex; gap:8px; flex-wrap:wrap; }
 .st2-play{ flex:1; min-width:120px; padding:11px 16px; border:0; border-radius:13px; background:linear-gradient(135deg,#F6D77E,#E8B94A); color:#3A2B05; font-size:14px; font-weight:900; cursor:pointer; font-family:inherit; }
 .st2-tts{ padding:9px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.28); background:rgba(201,162,39,.22); color:#F6E7B8; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; }
-.st2-tts-note{ font-size:10px; color:#C9C2AE; align-self:center; }
+.st2-tts-note{ font-size:12px; color:#C9C2AE; align-self:center; }
 .st2-actions{ margin-top:14px; padding-top:4px; }
 .st2-nav{ flex:1; min-width:100px; padding:11px 16px; border:1px solid rgba(255,255,255,.3); border-radius:13px; background:rgba(255,255,255,.14); color:#fff; font-size:13.5px; font-weight:900; cursor:pointer; font-family:inherit; }
 .st2-fin{ background:linear-gradient(135deg,#189D72,#0F684C); border-color:transparent; }
@@ -214,13 +214,13 @@ html.night .st2-body{ background:linear-gradient(180deg,rgba(4,12,9,.80),rgba(4,
 html.night .st2-text{ background:rgba(10,16,12,.62); }
 /* ===== ٥٫٢٧: بطاقةُ الدَّرَّةِ والبوصلةُ والرادارُ والمختبرُ والفشلُ الهادئُ ===== */
 .pearl-card{ background:linear-gradient(145deg,#0A2B1F,#114430); border:1px solid #1E5A42; border-radius:18px; padding:14px 16px; margin:10px 12px 4px; color:#EFEAE0; }
-.pearl-head{ font-size:11px; font-weight:900; color:#F1DC92; margin-bottom:6px; letter-spacing:.3px; }
+.pearl-head{ font-size:12px; font-weight:900; color:#F1DC92; margin-bottom:6px; letter-spacing:.3px; }
 .pearl-text{ font-size:14px; line-height:22px; font-weight:700; white-space:normal; overflow:visible; max-height:none; text-overflow:clip; }
 .pearl-src{ font-size:12.5px; line-height:19px; color:#BFCDBB; margin-top:7px; }
 .compass-card{ background:var(--paper,#fff); border:1px solid #DCD2B8; border-radius:18px; padding:12px 14px; margin:10px 12px 4px; }
 .compass-head{ display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
 .compass-title{ font-weight:900; font-size:14px; color:var(--green-900); }
-.compass-maqam{ font-size:10.5px; font-weight:800; color:var(--gold-dark); background:var(--gold-bg); border:1px solid #E4D193; border-radius:99px; padding:3px 9px; white-space:nowrap; }
+.compass-maqam{ font-size:12px; font-weight:800; color:var(--gold-dark); background:var(--gold-bg); border:1px solid #E4D193; border-radius:99px; padding:3px 9px; white-space:nowrap; }
 .compass-list{ margin-top:8px; max-height:58vh; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; display:flex; flex-direction:column; gap:7px; }
 .compass-track{ width:100%; text-align:right; background:#F7F3E9; border:1px solid #E2D8BE; border-radius:14px; padding:9px 11px; cursor:pointer; font-family:inherit; }
 .compass-track.pref{ border-color:var(--gold-dark); background:var(--gold-bg); }
@@ -229,8 +229,8 @@ html.night .st2-text{ background:rgba(10,16,12,.62); }
 .ct-pct{ font-weight:900; color:var(--gold-dark); font-size:12px; }
 .ct-bar{ height:6px; background:#E6DEC8; border-radius:99px; margin:5px 0 4px; overflow:hidden; }
 .ct-bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--green-600),var(--gold)); border-radius:99px; }
-.ct-meta{ font-size:10px; color:var(--muted); }
-.ct-next{ font-size:10.5px; font-weight:800; color:var(--green-800); margin-top:2px; }
+.ct-meta{ font-size:12px; color:var(--muted); }
+.ct-next{ font-size:12px; font-weight:800; color:var(--green-800); margin-top:2px; }
 .lab-fail{ text-align:center; font-size:13px; font-weight:800; color:var(--muted); padding:10px 6px; }
 .lab-wait{ text-align:center; font-size:12.5px; color:var(--muted); padding:8px; }
 .lab-title{ font-weight:900; font-size:13px; color:var(--green-900); margin-bottom:4px; }
@@ -240,7 +240,7 @@ html.night .st2-text{ background:rgba(10,16,12,.62); }
 .lab-word{ border:1px solid #E2D8BE; border-radius:12px; padding:8px 11px; margin-top:7px; background:#FBF8F0; }
 .lab-word .lw{ font-size:15px; color:var(--green-900); }
 .lab-word .lr span{ display:block; font-size:12px; font-weight:800; color:var(--gold-dark); margin-top:2px; }
-.lab-word .lr i{ display:block; font-size:11px; color:var(--muted); margin-top:2px; font-style:normal; line-height:1.7; }
+.lab-word .lr i{ display:block; font-size:12px; color:var(--muted); margin-top:2px; font-style:normal; line-height:1.7; }
 .lab-fasih{ font-size:15px; font-weight:800; line-height:2; color:var(--green-900); background:#F4F8F2; border:1px solid #CFE3D5; border-radius:12px; padding:10px 12px; }
 .g-rankup-alert{ background:#122019 !important; border:1px solid #26302A !important; color:#C9D3C6 !important; box-shadow:none !important; font-weight:700; font-size:12px; }
 /* ===== وضعُ الليلِ العامِّ (٥٫٢٧ — بندُ ٥): ألوانٌ مريحةٌ وخطٌّ واضح ===== */
@@ -366,10 +366,10 @@ button, input, select, textarea { font-family: inherit; }
 .app-title{ flex:1; position:relative; z-index:1; min-width:0; }
 .app-title h1, .app-title h2{ margin:0; font-size:18px; font-weight:900; line-height:1.2; display:flex; align-items:center; gap:6px; }
 .ai-chip-mini{
-  font-size:10px; font-weight:800; background:rgba(201,162,39,.25); border:1px solid rgba(241,220,146,.55);
+  font-size:12px; font-weight:800; background:rgba(201,162,39,.25); border:1px solid rgba(241,220,146,.55);
   color:var(--gold-light); padding:1px 7px; border-radius:12px; white-space:nowrap;
 }
-.app-title p{ margin:2px 0 0; font-size:11px; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.app-title p{ margin:2px 0 0; font-size:12px; opacity:.88; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 /* تدقيقُ ٦٫٠٠: عندَ ٣٩٠px كانت شارةُ «ذكاءٌ متّصِلٌ» تخرجُ من صندوقِ العنوانِ ويُقصُّ سطرُ الوصفِ،
    وتزدحمُ أزرارُ الترويسةِ الخمسةُ. تخطيطٌ مخصّصٌ للشاشاتِ الضيّقة */
 @media (max-width:400px){
@@ -377,8 +377,8 @@ button, input, select, textarea { font-family: inherit; }
   .logo{ width:34px; height:34px; font-size:21px; border-radius:10px; }
   .app-title{ min-width:0; }
   .app-title h1, .app-title h2{ font-size:15px; gap:4px; flex-wrap:wrap; row-gap:2px; }
-  .ai-chip-mini{ font-size:9px; padding:0 5px; border-radius:9px; }
-  .app-title p{ font-size:9.5px; line-height:1.3; white-space:normal; overflow:visible; text-overflow:clip; }
+  .ai-chip-mini{ font-size:12px; padding:0 5px; border-radius:9px; }
+  .app-title p{ font-size:12px; line-height:1.3; white-space:normal; overflow:visible; text-overflow:clip; }
   .app-header > div:last-child{ gap:3px !important; }
   .hdr-btn{ width:28px; height:28px; font-size:13px; border-radius:8px; }
 }
@@ -420,8 +420,8 @@ main{ flex:1; position:relative; overflow:hidden; }
   .screen-head{ align-items:flex-start; }
   .screen-head h2{ font-size:13px; white-space:normal; line-height:1.4; overflow:visible; }
   .lab-btns{ grid-template-columns:1fr 1fr; }
-  .lab-btn{ font-size:11px; padding:7px 4px; }
-  .music-tab{ font-size:11.5px; padding:5px 8px; }
+  .lab-btn{ font-size:12px; padding:7px 4px; }
+  .music-tab{ font-size:12px; padding:5px 8px; }
 }
 .back-btn{
   width:36px; height:36px; border-radius:11px; border:1px solid #e4dcc8; background:#fff;
@@ -443,7 +443,7 @@ main{ flex:1; position:relative; overflow:hidden; }
 .hero-badges{ display:flex; flex-wrap:wrap; gap:6px; position:relative; z-index:1; }
 .hero-badge{
   display:inline-flex; align-items:center; gap:4px; background:rgba(255,255,255,.15);
-  border:1px solid rgba(241,220,146,.45); padding:3px 10px; border-radius:16px; font-size:11px; font-weight:800; color:var(--gold-light);
+  border:1px solid rgba(241,220,146,.45); padding:3px 10px; border-radius:16px; font-size:12px; font-weight:800; color:var(--gold-light);
 }
 .hero h1{ position:relative; z-index:1; margin:10px 0 6px; font-size:23px; font-weight:900; line-height:1.45; }
 .hero h1 span{ color:var(--gold-light); }
@@ -473,14 +473,14 @@ html.night .hero-start{ background:linear-gradient(135deg,#F6D77E,#D9A93F); colo
   font-size:28px; flex-shrink:0;
 }
 .arena-promo-body{ flex:1; }
-.arena-promo-tag{ font-size:10.5px; font-weight:800; color:var(--gold-light); letter-spacing:.2px; }
+.arena-promo-tag{ font-size:12px; font-weight:800; color:var(--gold-light); letter-spacing:.2px; }
 .arena-promo-body h3{ margin:2px 0 3px; font-size:16px; font-weight:900; color:#fff; }
-.arena-promo-body p{ margin:0; font-size:11.5px; color:rgba(255,255,255,.88); line-height:1.65; }
+.arena-promo-body p{ margin:0; font-size:12px; color:rgba(255,255,255,.88); line-height:1.65; }
 
 .stats-strip{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:12px 0; }
 .stat-card{ background:#fff; border:1px solid #ede5d0; border-radius:15px; padding:10px 6px; text-align:center; box-shadow:0 3px 10px rgba(9,56,41,.05); }
 .stat-num{ font-size:18px; font-weight:900; color:var(--green-700); }
-.stat-label{ font-size:10.5px; color:var(--muted); margin-top:2px; font-weight:800; }
+.stat-label{ font-size:12px; color:var(--muted); margin-top:2px; font-weight:800; }
 
 .section-title{ font-size:15.5px; font-weight:900; color:var(--green-900); margin:15px 0 9px; display:flex; align-items:center; justify-content:space-between; }
 .modes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -497,7 +497,7 @@ html.night .hero-start{ background:linear-gradient(135deg,#F6D77E,#D9A93F); colo
 .mode-icon.g3{ background:#fde8e8; color:var(--red); }
 .mode-icon.g4{ background:#e6edff; color:var(--sapphire); }
 .mode-card h3{ margin:0 0 3px; font-size:14.5px; font-weight:900; color:var(--ink); }
-.mode-card p{ margin:0; font-size:11.5px; color:var(--muted); line-height:1.65; }
+.mode-card p{ margin:0; font-size:12px; color:var(--muted); line-height:1.65; }
 
 /* المختبر اللغوي الفوري بالذكاء الاصطناعي المدمج */
 .lab-card{
@@ -505,7 +505,7 @@ html.night .hero-start{ background:linear-gradient(135deg,#F6D77E,#D9A93F); colo
   margin-top:14px; box-shadow:0 6px 18px rgba(9,56,41,.06);
 }
 .lab-card h3{ margin:0 0 4px; font-size:15px; font-weight:900; color:var(--green-900); }
-.lab-card > p{ margin:0 0 9px; font-size:11.5px; color:var(--muted); line-height:1.7; }
+.lab-card > p{ margin:0 0 9px; font-size:12px; color:var(--muted); line-height:1.7; }
 .lab-input{
   width:100%; padding:10px 12px; border-radius:13px; border:1px solid #dcd2b8;
   font-family:inherit; font-size:14px; background:#fff; margin-bottom:8px;
@@ -513,7 +513,7 @@ html.night .hero-start{ background:linear-gradient(135deg,#F6D77E,#D9A93F); colo
 .lab-btns{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
 .lab-btn{
   padding:8px 6px; border-radius:11px; border:1px solid #dfd5bc; background:#fff;
-  font-family:inherit; font-size:11.5px; font-weight:800; color:var(--green-900); cursor:pointer;
+  font-family:inherit; font-size:12px; font-weight:800; color:var(--green-900); cursor:pointer;
 }
 .lab-btn.primary{ background:var(--green-700); color:#fff; border-color:var(--green-700); }
 .lab-output{
@@ -549,19 +549,19 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; font-size:24px;
 }
 .g-rank-info{ flex:1; }
-.g-rank-sub{ font-size:10px; color:var(--gold-light); font-weight:800; }
+.g-rank-sub{ font-size:12px; color:var(--gold-light); font-weight:800; }
 .g-rank-title{ font-size:15.5px; font-weight:900; }
 .g-currencies{ display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
-.g-pill{ padding:2px 9px; border-radius:12px; font-size:11.5px; font-weight:900; }
+.g-pill{ padding:2px 9px; border-radius:12px; font-size:12px; font-weight:900; }
 .g-pill.gold{ background:rgba(201,162,39,.25); color:var(--gold-light); border:1px solid rgba(241,220,146,.4); }
 .g-pill.flame{ background:rgba(239,68,68,.22); color:#fecaca; border:1px solid rgba(252,165,165,.35); }
 .g-xp-track{ height:8px; background:rgba(255,255,255,.15); border-radius:6px; overflow:hidden; margin:10px 0 5px; }
 .g-xp-fill{ height:100%; background:linear-gradient(90deg,var(--gold),var(--gold-light)); border-radius:6px; transition:width .4s; }
-.g-xp-meta{ display:flex; justify-content:space-between; font-size:10.5px; color:rgba(255,255,255,.82); font-weight:700; }
+.g-xp-meta{ display:flex; justify-content:space-between; font-size:12px; color:rgba(255,255,255,.82); font-weight:700; }
 .g-sciences-strip{ display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:6px; margin-top:10px; scrollbar-width:none; }
 .g-sciences-strip::-webkit-scrollbar{ display:none; }
 .g-sciences-strip > *{ flex:0 0 auto; min-width:78px; }
-.g-sci-pill{ background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:11px; padding:6px 5px; text-align:center; font-size:10.5px; display:flex; flex-direction:column; gap:2px; }
+.g-sci-pill{ background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); border-radius:11px; padding:6px 5px; text-align:center; font-size:12px; display:flex; flex-direction:column; gap:2px; }
 .g-sci-pill strong{ font-size:13px; color:var(--gold-light); }
 
 .g-tier-bar{ display:flex; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:5px; margin-bottom:12px; scrollbar-width:none; }
@@ -569,7 +569,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .g-tier-bar > *{ flex:0 0 auto; min-width:66px; }
 .g-tier-btn{
   padding:7px 4px; border-radius:11px; border:1px solid #dfd6bf; background:#fff;
-  font-family:inherit; font-size:11px; font-weight:800; color:var(--muted); cursor:pointer;
+  font-family:inherit; font-size:12px; font-weight:800; color:var(--muted); cursor:pointer;
 }
 .g-tier-btn.active{ background:var(--green-800); color:#fff; border-color:var(--green-800); }
 
@@ -592,7 +592,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .g-card-icon{ width:44px; height:44px; border-radius:13px; background:var(--cream); display:flex; align-items:center; justify-content:center; font-size:23px; flex-shrink:0; }
 .theme-royal .g-card-icon{ background:rgba(255,255,255,.15); }
 .g-card-titles{ flex:1; }
-.g-card-sci{ font-size:10.5px; font-weight:800; color:var(--gold-dark); display:block; }
+.g-card-sci{ font-size:12px; font-weight:800; color:var(--gold-dark); display:block; }
 .theme-royal .g-card-sci{ color:var(--gold-light); }
 .g-card-titles h3{ margin:2px 0 0; font-size:15px; font-weight:900; }
 .g-play-arrow{ font-size:14px; opacity:.55; }
@@ -602,7 +602,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 /* ساحة اللعب النشطة */
 .g-arena-wrap{ background:var(--paper); border:1.5px solid #e4dac1; border-radius:20px; padding:13px; box-shadow:var(--shadow); }
 .g-arena-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; }
-.g-exit-btn{ background:#f5efe0; border:1px solid #ddd2b7; border-radius:10px; padding:5px 10px; font-family:inherit; font-size:11.5px; font-weight:800; cursor:pointer; color:var(--ink); }
+.g-exit-btn{ background:#f5efe0; border:1px solid #ddd2b7; border-radius:10px; padding:5px 10px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; color:var(--ink); }
 .g-arena-progress{ font-size:12px; font-weight:900; color:var(--green-900); }
 .g-arena-stats{ display:flex; align-items:center; gap:5px; font-size:12px; font-weight:900; }
 .g-combo-badge{ background:#fef3c7; color:#b45309; padding:2px 7px; border-radius:10px; }
@@ -611,18 +611,18 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 
 .g-boss-strip{
   background:linear-gradient(135deg,#3b2306,#6c450d); color:#fff; border-radius:12px;
-  padding:7px 11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:11.5px;
+  padding:7px 11px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; font-size:12px;
 }
-.g-boss-strip small{ color:var(--gold-light); font-size:10.5px; }
+.g-boss-strip small{ color:var(--gold-light); font-size:12px; }
 
 .g-timer-row{ display:flex; align-items:center; gap:8px; margin-bottom:9px; }
 .g-timer-bar{ flex:1; height:7px; background:#ece4cf; border-radius:6px; overflow:hidden; }
 .g-timer-fill{ height:100%; background:linear-gradient(90deg,var(--green-600),var(--gold)); transition:width .9s linear; }
-.g-timer-val{ font-size:11px; font-weight:900; color:var(--muted); min-width:36px; text-align:left; }
+.g-timer-val{ font-size:12px; font-weight:900; color:var(--muted); min-width:36px; text-align:left; }
 
 .g-q-badges{ display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
-.g-q-sci{ font-size:11px; font-weight:800; background:var(--sapphire-bg); color:var(--sapphire); padding:3px 9px; border-radius:10px; }
-.g-q-tier{ font-size:11px; font-weight:800; color:var(--gold-dark); }
+.g-q-sci{ font-size:12px; font-weight:800; background:var(--sapphire-bg); color:var(--sapphire); padding:3px 9px; border-radius:10px; }
+.g-q-tier{ font-size:12px; font-weight:800; color:var(--gold-dark); }
 
 .g-manuscript-box, .g-mihrab-verse, .g-forge-anvil, .g-sniper-box{
   background:#fffdf7; border:1.5px solid #e6dbc0; border-radius:16px; padding:14px; margin-bottom:11px; position:relative;
@@ -639,7 +639,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .g-slot.filled{ background:#fff; border-style:solid; border-color:var(--green-600); cursor:pointer; }
 .g-slot.slot-ok{ background:var(--correct-bg); border-color:var(--correct); }
 .g-slot.slot-bad{ background:var(--red-bg); border-color:var(--red); }
-.g-slot-num{ font-size:11px; font-weight:900; color:var(--gold-dark); }
+.g-slot-num{ font-size:12px; font-weight:900; color:var(--gold-dark); }
 .g-slot-word{ font-family:'Scheherazade', 'Amiri', 'TwemojiColor', serif; font-size:22px; font-weight:700; color:var(--ink); }
 .g-ladder-pool{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:10px; }
 .g-tile-btn{
@@ -667,7 +667,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   border:1px solid #e2d8be; background:#fff; cursor:pointer; font-size:14px;
 }
 .g-step-indicator{ display:flex; gap:6px; margin-bottom:8px; }
-.g-step-dot{ flex:1; text-align:center; padding:5px; border-radius:10px; font-size:11px; font-weight:800; background:#efe8d5; color:var(--muted); }
+.g-step-dot{ flex:1; text-align:center; padding:5px; border-radius:10px; font-size:12px; font-weight:800; background:#efe8d5; color:var(--muted); }
 .g-step-dot.active{ background:var(--green-800); color:#fff; }
 .g-step-dot.done{ background:var(--correct-bg); color:var(--correct); }
 .g-sub-prompt{ margin:0 0 8px; font-size:12.5px; font-weight:800; color:var(--muted); }
@@ -712,7 +712,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .g-lifelines{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:11px; }
 .g-life-btn{
   padding:7px 4px; border-radius:11px; border:1px solid #e0d6be; background:#fff;
-  font-family:inherit; font-size:10.5px; font-weight:800; color:var(--ink); cursor:pointer;
+  font-family:inherit; font-size:12px; font-weight:800; color:var(--ink); cursor:pointer;
 }
 .g-life-btn:disabled{ opacity:.4; cursor:default; }
 .g-life-btn small{ color:var(--gold-dark); display:block; }
@@ -767,7 +767,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .bubble.correction{ background:var(--gold-bg); border:1px solid var(--gold-light); }
 .bubble.scholarly{ background:var(--sapphire-bg); border:1.5px solid #bfd3fe; }
 .fusha-meter-tag{
-  display:inline-block; font-size:10.5px; font-weight:800; background:rgba(255,255,255,.2);
+  display:inline-block; font-size:12px; font-weight:800; background:rgba(255,255,255,.2);
   padding:1px 8px; border-radius:10px; margin-top:4px;
 }
 .bubble{ position:relative; margin-bottom:12px; }
@@ -787,14 +787,14 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   #screen-conversation.active{ padding:7px 9px; }
   #screen-conversation .screen-head{ margin-bottom:5px; }
   #screen-conversation .screen-head h2{ font-size:14px; line-height:1.2; }
-  #screen-conversation .screen-head .ctrl-btn{ padding:3px 7px !important; font-size:10.5px !important; }
-  .cloud-status-bar{ padding:4px 8px; font-size:10px; margin-bottom:5px; gap:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; min-height:22px; max-height:30px; }
+  #screen-conversation .screen-head .ctrl-btn{ padding:3px 7px !important; font-size:12px !important; }
+  .cloud-status-bar{ padding:4px 8px; font-size:12px; margin-bottom:5px; gap:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 0 auto; min-height:22px; max-height:30px; }
   .cloud-status-bar > span{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .cloud-status-bar .ctrl-btn{ padding:2px 7px !important; font-size:9.5px !important; flex:0 0 auto; }
+  .cloud-status-bar .ctrl-btn{ padding:2px 7px !important; font-size:12px !important; flex:0 0 auto; }
   .quick-prompts{ padding-bottom:5px; margin-bottom:5px; }
-  .qp-chip{ padding:4px 9px; font-size:11px; line-height:1.6; }
+  .qp-chip{ padding:4px 9px; font-size:12px; line-height:1.6; }
   details.fallback{ margin-bottom:5px !important; flex:0 0 auto; }
-  details.fallback summary{ padding:4px 8px; font-size:11px; }
+  details.fallback summary{ padding:4px 8px; font-size:12px; }
   .chat-input-row{ padding-top:5px; }
   .chat-input-row input{ padding:8px 11px; font-size:12.5px; }
 }
@@ -857,18 +857,18 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .sys-kb-banner .lbl-short{ display:none; }
 .sys-kb-banner.collapsed{ display:flex; align-items:center; gap:8px; padding:6px 10px; }
 .sys-kb-banner.collapsed .sys-kb-head{ gap:6px; flex:1 1 auto; min-width:0; }
-.sys-kb-banner.collapsed h4{ font-size:11.5px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sys-kb-banner.collapsed h4{ font-size:12px; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sys-kb-banner.collapsed #sysKbBody,
 .sys-kb-banner.collapsed .sys-kb-btns .gold{ display:none; }
 .sys-kb-banner.collapsed .sys-kb-btns{ flex:0 0 auto; }
 .sys-kb-banner.collapsed .sys-kb-btns button{ flex:0 0 auto; padding:6px 10px; min-height:34px; }
 .sys-kb-banner.collapsed .lbl-full{ display:none; }
 .sys-kb-banner.collapsed .lbl-short{ display:inline; }
-.sys-kb-banner p{ margin:0 0 7px; font-size:11px; opacity:.92; line-height:1.6; }
+.sys-kb-banner p{ margin:0 0 7px; font-size:12px; opacity:.92; line-height:1.6; }
 .sys-kb-btns{ display:flex; gap:6px; }
 .sys-kb-btns button{
   flex:1; padding:6px 8px; border-radius:10px; border:1px solid rgba(255,255,255,.3);
-  background:rgba(255,255,255,.15); color:#fff; font-family:inherit; font-size:11px; font-weight:800; cursor:pointer;
+  background:rgba(255,255,255,.15); color:#fff; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;
 }
 .sys-kb-btns button.gold{ background:var(--gold); border-color:var(--gold); color:#1a1204; }
 
@@ -877,7 +877,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   flex:1 1 auto; min-height:136px; max-height:40vh; overflow-y:auto; display:flex; flex-direction:column; gap:6px; padding:8px;
   background:#e8e0cc; border-radius:14px; margin-bottom:6px; scrollbar-width:thin;
 }
-.kb-chat-head{ background:var(--green-800); color:#fff; padding:6px 12px; border-radius:10px; font-size:11.5px; font-weight:800; }
+.kb-chat-head{ background:var(--green-800); color:#fff; padding:6px 12px; border-radius:10px; font-size:12px; font-weight:800; }
 .kb-msg{ max-width:82%; padding:7px 11px; border-radius:13px; font-size:13px; line-height:1.75; }
 .kb-msg.me{ background:#dcf8c6; align-self:flex-end; border-bottom-left-radius:4px; }
 .kb-msg.friend{ background:#fff; align-self:flex-start; border-bottom-right-radius:4px; }
@@ -886,7 +886,7 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   display:flex; gap:6px; padding:6px 8px; background:#fff; border:1px solid #e6ddc6;
   border-radius:12px; min-height:40px; align-items:center; flex-wrap:wrap; overflow-x:visible; margin-bottom:6px; flex-shrink:0;
 }
-.suggest-hint{ font-size:11px; color:var(--muted); }
+.suggest-hint{ font-size:12px; color:var(--muted); }
 .suggest-chip{
   background:#fff; color:#1F2124; border:1px solid #1F2124;
   padding:5px 11px; border-radius:16px; white-space:normal; overflow-wrap:anywhere; text-align:right; line-height:1.45;
@@ -940,8 +940,8 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
 .kb-side{ display:flex; gap:4px; flex:0 0 114px; }
 .kb-side > .kb-key{ flex:0 0 auto; }
 .kb-key.kenter{ font-size:26px; }
-.kb-key.lang{ font-size:11px; }
-.kb-key.kdigits{ font-size:10.5px; letter-spacing:0; }
+.kb-key.lang{ font-size:12px; }
+.kb-key.kdigits{ font-size:12px; letter-spacing:0; }
 .kb-key.digit{ background:#fff; color:#1F2124; font-size:13.5px; height:30px; height:calc(var(--kb-key-h, 50px) * .6); font-weight:800; }
 .kb-key.lang{ background:#D2D6DA; color:#1F2124; font-weight:900; font-size:13px; flex:1.2; }
 .kb-key.ltr-row{ flex-direction:row; }
@@ -952,10 +952,10 @@ html.night #gReportFloat{ background:#1d241c !important; color:#e8f0e8 !importan
   border-top:1px solid #e5dcc7; padding:4px 2px calc(4px + env(safe-area-inset-bottom));
 }
 .bottom-nav .nav-item{ min-width:0; overflow:hidden; }
-.bottom-nav .nav-item span{ display:block; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bottom-nav .nav-item span{ display:block; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .nav-item{
   background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:1px;
-  padding:4px 1px; color:#829088; font-family:inherit; font-size:9.5px; font-weight:800;
+  padding:4px 1px; color:#829088; font-family:inherit; font-size:12px; font-weight:800;
   cursor:pointer; border-radius:11px; white-space:nowrap;
 }
 .nav-item svg{ width:18px; height:18px; }
@@ -1118,7 +1118,7 @@ html[data-fs="2"] body{ zoom:1.16; }
     .pearl-text{ font-size:14px !important; line-height:22px !important; }
     .pearl-src{ font-size:13px !important; line-height:19px !important; }
     .trk-sub, .he-d, .st2-sub, .st2-count, .st2-tts-note,
-    .persona-home-card [style*="font-size:11px"], .persona-home-card [style*="font-size:11.5px"]{
+    .persona-home-card [style*="font-size:12px"], .persona-home-card [style*="font-size:12px"]{
       font-size:13px !important; line-height:1.85 !important;
     }
     @media (min-width: 700px){
@@ -1140,9 +1140,9 @@ html[data-fs="2"] body{ zoom:1.16; }
         <!-- ٦٫٠٣٫٩: الخطُّ الزخرفيُّ ArefRuqaa جعل «دار» تُقرأ «رائز» و«الذكاء» «التكاء» — نُبدل خطَّ هذا السطرِ وحدَه -->
         <h2 style="font-family:'Amiri', 'TwemojiColor', serif;">دارُ الفَصاحةِ<br><span>والذَّكاءِ اللُّغَوِيّ</span></h2>
         <p>تعلُّمٌ وألعابٌ ومحادثةٌ فصيحة — <span data-cnt="games"></span> لعبةً في النحوِ والصرفِ والبلاغةِ والعروض.</p>
-        <p style="margin-top:4px;font-size:11px;opacity:.75;">الإصدار <span data-app-ver></span></p>
+        <p style="margin-top:4px;font-size:12px;opacity:.75;">الإصدار <span data-app-ver></span></p>
         <button class="hero-start" id="heroStartBtn" onclick="try{ if(window.FaseehV5&&FaseehV5.openDaily){FaseehV5.openDaily();} else {showScreen('games');} }catch(e){ try{showScreen('games');}catch(_e){} }">▶ ابدأ الآن — تحدّي اليوم</button>
-        <p id="heroStartNote" style="margin:7px 0 0;font-size:11.5px;opacity:.85;">ثلاثةُ أسئلةٍ في دقيقةٍ — أسرعُ طريقٍ إلى سؤالٍ جديد، وإلى حفظِ سلسلتك.</p>
+        <p id="heroStartNote" style="margin:7px 0 0;font-size:12px;opacity:.85;">ثلاثةُ أسئلةٍ في دقيقةٍ — أسرعُ طريقٍ إلى سؤالٍ جديد، وإلى حفظِ سلسلتك.</p>
       </div>
 
       <!-- بطاقة بوصلة توجهات المستخدم والتحديث السحابي المتجدد -->
@@ -1150,12 +1150,12 @@ html[data-fs="2"] body{ zoom:1.16; }
         <div class="persona-home-top">
           <div class="persona-emblem" id="homeOrientIcon">🧭</div>
           <div style="flex:1;">
-            <div style="font-size:10.5px;font-weight:800;color:var(--gold-dark);">🧭 بوصلة توجّهك اللغوي والفكري الحاليّ</div>
+            <div style="font-size:12px;font-weight:800;color:var(--gold-dark);">🧭 بوصلة توجّهك اللغوي والفكري الحاليّ</div>
             <div style="font-size:14.5px;font-weight:900;color:var(--green-900);line-height:1.75;padding-left:8px;word-break:break-word;overflow:visible;" id="homeOrientTitle">التُّرَاثُ وَالبَيَانُ القُرْآنِيّ</div>
-            <div style="font-size:11px;color:var(--muted);" id="homeOrientSub">يتطوّر تلقائيًّا مع حواراتك وقراءتك، فيُفصَّلُ المحتوى بحسبِ توجُّهك</div>
+            <div style="font-size:12px;color:var(--muted);" id="homeOrientSub">يتطوّر تلقائيًّا مع حواراتك وقراءتك، فيُفصَّلُ المحتوى بحسبِ توجُّهك</div>
           </div>
         </div>
-        <div id="homeDailyGem" style="font-size:11.5px;background:rgba(255,255,255,.78);padding:7px 10px;border-radius:11px;border-right:3px solid var(--gold);line-height:1.7;"></div>
+        <div id="homeDailyGem" style="font-size:12px;background:rgba(255,255,255,.78);padding:7px 10px;border-radius:11px;border-right:3px solid var(--gold);line-height:1.7;"></div>
         <div class="persona-actions-row">
           <button class="persona-btn dark" onclick="showScreen('persona')">🧭 تخصيص بوصلة توجّهاتي</button>
         </div>
@@ -1192,7 +1192,7 @@ html[data-fs="2"] body{ zoom:1.16; }
         .trk-card:active{ transform:scale(.985); }
         .trk-icon{ width:46px; height:46px; flex:0 0 46px; display:flex; align-items:center; justify-content:center; font-size:24px; border-radius:13px; background:linear-gradient(135deg,#dcefdc,#c8e6c9); border:1px solid rgba(19,84,63,.15); }
         .trk-title{ font-size:15.5px; font-weight:900; color:#0e4632; }
-        .trk-sub{ font-size:11px; color:#6b7f76; line-height:1.6; margin-top:2px; }
+        .trk-sub{ font-size:12px; color:#6b7f76; line-height:1.6; margin-top:2px; }
         .trk-badge{ min-width:30px; height:30px; padding:0 8px; border-radius:10px; background:#0e4632; color:#fff; font-size:12.5px; font-weight:900; display:flex; align-items:center; justify-content:center; }
         .trk-ov{ position:fixed; inset:0; z-index:9999; background:rgba(10,30,22,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
         .trk-panel{ width:min(560px,100%); max-height:86vh; overflow-y:auto; background:#fdfcf7; border-radius:22px; padding:18px; box-shadow:0 18px 60px rgba(0,0,0,.35); font-family:inherit; }
@@ -1241,7 +1241,7 @@ html[data-fs="2"] body{ zoom:1.16; }
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <div>
             <h3 style="margin:0 0 3px;font-size:14px;color:var(--green-900);">🤝 شاركْ «فصيح» مع أصدقائك!</h3>
-            <p style="margin:0;font-size:11.5px;color:var(--muted);">انسخْ دعوةَ التحميل المباشر أو شاركْها عبر واتساب وتيليجرام بضغطةٍ واحدة.</p>
+            <p style="margin:0;font-size:12px;color:var(--muted);">انسخْ دعوةَ التحميل المباشر أو شاركْها عبر واتساب وتيليجرام بضغطةٍ واحدة.</p>
           </div>
           <button class="persona-btn dark" onclick="shareAppWithFriends()" style="white-space:nowrap;padding:10px 14px;">📤 مشاركة</button>
         </div>
@@ -1256,7 +1256,7 @@ html[data-fs="2"] body{ zoom:1.16; }
           <button class="lab-btn primary" id="labSarfBtn">⚒️ الميزان والجذر</button>
           <button class="lab-btn" id="labIrabBtn">⚖️ إعراب الجملة</button>
           <button class="lab-btn" id="labFasihBtn">✨ فصِّح وارتقِ</button>
-          <div id="labKeyNote" style="display:none;margin-top:6px;font-size:11.5px;color:#5A6A60;">الميزانُ والتحويلُ المحلّيُّ يعملانِ على جهازِك؛ ولا يُرسَلُ نصُّك إلى مزوّدٍ خارجيٍّ إلّا بضغطِك وموافقتِك.</div>
+          <div id="labKeyNote" style="display:none;margin-top:6px;font-size:12px;color:#5A6A60;">الميزانُ والتحويلُ المحلّيُّ يعملانِ على جهازِك؛ ولا يُرسَلُ نصُّك إلى مزوّدٍ خارجيٍّ إلّا بضغطِك وموافقتِك.</div>
         </div>
         <div class="lab-output" id="labOutput"></div>
       </div>
@@ -1285,7 +1285,7 @@ html[data-fs="2"] body{ zoom:1.16; }
         <h3 id="personaGenTitle" style="margin:0 0 6px;font-size:14.5px;color:var(--green-900);">🔄 مركزُ التحديثِ والتوليدِ الذكيّ</h3>
         <p style="margin:0 0 9px;font-size:12px;color:var(--muted);line-height:1.7;">اضغطِ الزرَّ ليقومَ الذكاءُ الاصطناعيُّ السحابيُّ بتأليفِ <b>نصِّ قراءةٍ مشكولٍ جديد</b> + <b>مسائلِ ألعابٍ عليا جديدة</b> تدور حول توجّهك الأبرز وتعالجُ أضعفَ الحروفِ لديك!</p>
         <button class="persona-btn gold" id="personaGenerateBtn" style="width:100%;padding:12px;font-size:13px;">🚀 ولِّدْ تحديثًا ذكيًّا مخصّصًا لتوجّهاتي الآن!</button>
-        <div id="personaUpdateLog" style="margin-top:9px;font-size:11.5px;line-height:1.75;"></div>
+        <div id="personaUpdateLog" style="margin-top:9px;font-size:12px;line-height:1.75;"></div>
       </div>
     </section>
 
@@ -1305,7 +1305,7 @@ html[data-fs="2"] body{ zoom:1.16; }
         <button class="back-btn" onclick="showScreen('home')" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#fsvg1"/></svg></button>
         <h2>المعلّمُ الذكيُّ المحاور</h2>
         <button class="ctrl-btn" id="hiwarCfgBtn" title="إعداداتُ الشاشة" aria-label="إعداداتُ شاشةِ المحادثة" style="padding:4px 9px;font-size:15px;line-height:1;">⚙️</button>
-        <button class="ctrl-btn" id="newQuestionBtn" style="padding:5px 10px;font-size:11.5px;">🔀 سؤال حواري</button>
+        <button class="ctrl-btn" id="newQuestionBtn" style="padding:5px 10px;font-size:12px;">🔀 سؤال حواري</button>
       </div>
 
       <div class="quick-prompts">
@@ -1319,19 +1319,19 @@ html[data-fs="2"] body{ zoom:1.16; }
       <!-- شريط حالة الذكاء الاصطناعي المتّصِل والمدمَج -->
       <div class="cloud-status-bar">
         <span><span class="cloud-dot" id="cloudDot"></span><b id="cloudModeLabel">لا اتصال — المحرّكُ المدمج</b></span>
-        <button class="ctrl-btn" id="cloudModeToggle" style="padding:4px 10px;font-size:11px;">تبديل الوضع</button>
+        <button class="ctrl-btn" id="cloudModeToggle" style="padding:4px 10px;font-size:12px;">تبديل الوضع</button>
       </div>
 
       <details class="fallback" style="margin-bottom:8px;">
         <summary>☁️ منصّة الذكاء الاصطناعي (اختياري)</summary>
-        <p style="font-size:11.5px;color:var(--muted);line-height:1.8;margin:8px 0;">المحادثةُ السحابيةُ تعملُ بمفتاحِك أنت — بلا مفتاحٍ لا يُرسَلُ شيءٌ ويعملُ المحرّكُ المدمجُ تلقائيًّا.</p>
+        <p style="font-size:12px;color:var(--muted);line-height:1.8;margin:8px 0;">المحادثةُ السحابيةُ تعملُ بمفتاحِك أنت — بلا مفتاحٍ لا يُرسَلُ شيءٌ ويعملُ المحرّكُ المدمجُ تلقائيًّا.</p>
         <select id="cloudProviderSelect" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;font-family:inherit;">
           <option value="gemini">Google جيميناي (يتطلّب مفتاحًا)</option>
           <option value="groq">غروك — لاما ٣٫٣ (يحتاج مفتاحًا مجانيًّا)</option>
           <option value="openrouter">OpenRouter (يتطلّب مفتاحًا)</option>
           <option value="openai">OpenAI GPT (يتطلّب مفتاحًا)</option>
         </select>
-        <input type="password" id="cloudApiKey" aria-label="مفتاح الواجهة" placeholder="مفتاح الواجهة — للمنصّات التي تتطلّب مفتاحًا فقط" autocomplete="off" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;direction:ltr;"><div style="font-size:10.5px;color:var(--muted);margin:-2px 0 6px;">🔒 في التطبيق يُخزَّن المفتاح مُشفَّرًا في مخزن الجهاز الآمن (AndroidKeyStore)، وفي المتصفح لا يُحفظ إطلاقًا بين الجلسات. جدِّدْ مفتاحَك من مزوِّدِ الخدمة كل ٦٠–٩٠ يومًا.</div>
+        <input type="password" id="cloudApiKey" aria-label="مفتاح الواجهة" placeholder="مفتاح الواجهة — للمنصّات التي تتطلّب مفتاحًا فقط" autocomplete="off" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;direction:ltr;"><div style="font-size:12px;color:var(--muted);margin:-2px 0 6px;">🔒 في التطبيق يُخزَّن المفتاح مُشفَّرًا في مخزن الجهاز الآمن (AndroidKeyStore)، وفي المتصفح لا يُحفظ إطلاقًا بين الجلسات. جدِّدْ مفتاحَك من مزوِّدِ الخدمة كل ٦٠–٩٠ يومًا.</div>
         <input type="text" id="cloudModel" aria-label="اسم النموذج" placeholder="اسم النموذج (اختياري)" autocomplete="off" style="width:100%;padding:9px;border-radius:10px;border:1px solid #dfd6bf;margin-bottom:6px;direction:ltr;">
         <button class="primary-btn" id="cloudSaveBtn" style="margin-top:0;">💾 حفظ إعدادات المنصّة</button>
       </details>
@@ -1509,6 +1509,14 @@ window.FaseehCounts = function () {
   }
   function questions() {
     try {
+      /* ٢٨١: صفوفُ الأطفالِ تُدخَلُ من بنكِ الطوارئِ في كلِّ مستوى، فكانَ العددُ المعروضُ
+         «سؤالًا في بنكِ مستواك» يجمعُ ٤٨٠١ + ٧٠٤ = ٥٥٠٥ وهو ليس بنكَكَ وحدَك. تُستثنى. */
+      if (window.FaseehSections && typeof FaseehSections.counts === 'function') {
+        var c = FaseehSections.counts(), isKids = false, n = 0;
+        try { isKids = String(window.FaseehBankRemote && FaseehBankRemote.currentLevel ? FaseehBankRemote.currentLevel() : '') === 'أطفال'; } catch (eK) {}
+        Object.keys(c).forEach(function (k) { if (!isKids && /^kid_/.test(String(k))) return; n += (c[k] || 0); });
+        if (n) return n;
+      }
       if (window.FaseehSections && typeof FaseehSections.total === 'function') {
         var t = FaseehSections.total();
         if (t) return t;
@@ -1554,8 +1562,48 @@ window.FaseehCounts = function () {
     };
   }
   var hooked = false;
+  /* ٢٨١r: عدّادُ الهيرو كلَّ ٢٫٥ ثانيةٍ أوّلَ ٤٥ ثانية — إيقافٌ صريحٌ في الخلفيةِ وإعادةٌ عندَ الظهور */
+  var _cntTicks = 0, _cntTimer = null, _cntVisHooked = false;
+  function _cntStop() { if (_cntTimer) { clearInterval(_cntTimer); _cntTimer = null; } }
+  function _cntStart() {
+    if (_cntTimer || _cntTicks >= 18) return;
+    _cntTimer = setInterval(function () {
+      _cntTicks++;
+      try { fill(); } catch (e) {}
+      if (_cntTicks >= 18) _cntStop();
+    }, 2500);
+  }
+  function _cntVis() {
+    if (document.hidden || document.visibilityState === 'hidden') _cntStop(); else _cntStart();
+  }
+  /* ٢٨١: تحميلُ بلومِ المعجمِ بعدَ أوّلِ رسمٍ (لا يعوقُ الإقلاع) */
+  (function lazyBloom(){
+    function go(){
+      try{
+        if (window.FASEEH_VOCAB_BLOOM || document.querySelector('script[data-bloom]')) return;
+        var s=document.createElement('script'); s.src='js/faseeh-vocab-bloom.js'; s.async=true; s.setAttribute('data-bloom','1');
+        document.body.appendChild(s);
+      }catch(e){}
+    }
+    function later(){ try{ if(window.requestIdleCallback) requestIdleCallback(go,{timeout:2500}); else setTimeout(go,1200); }catch(e){ setTimeout(go,1200); } }
+    if(document.readyState==='complete') later(); else window.addEventListener('load', later);
+  })();
   function hook() {
     fill();
+    /* ٢٨١: الهيرو يُرسمُ قبلَ وصولِ البنكِ فيقرأُ رقمًا قديمًا — يُعادُ الحسابُ بعدَ الإقلاع
+       وبعدَ اكتمالِ التنزيلِ حتى يطابقَ رقمُ الألعابِ ما في اللوبي من أولِ رسم. */
+    /* ٢٨١: عددُ الألعابِ لا يستقرُّ إلا بعدَ جهوزِ الحزمةِ (playableMeta تُرشِّحُ بحسبِ
+       المجمّعةِ وجهوزيّةِ المستوى). نُعيدُ الحسابَ كلَّ ٢٫٥ ثانيةً أوّلَ ٤٥ ثانيةً ثمّ نتوقّف. */
+    _cntStart();
+    if (!_cntVisHooked) {
+      document.addEventListener('visibilitychange', _cntVis);
+      window.addEventListener('pagehide', _cntStop);
+      _cntVisHooked = true;
+    }
+    /* ٢٨١: رقمُ الألعابِ يُعادُ حسابُه بعدَ كلِّ رسمٍ للوبي (مصدرٌ واحد: البطاقاتُ المعروضة) */
+    try {
+      window.addEventListener('faseeh:games-rendered', function () { try { fill(); } catch (e) {} });
+    } catch (e) {}
     try {
       if (!hooked && window.FaseehSections && typeof FaseehSections.onChange === 'function') {
         var prev = FaseehSections.onChange;
@@ -1636,10 +1684,12 @@ window.addEventListener('load', function () {
 <script src="js/faseeh-update.js"></script>
 <script src="js/faseeh-review.js"></script>
 <script src="js/faseeh-growth.js"></script>
-  <script src="js/faseeh-kids-bank.js"></script>
+  <!-- ٢٨١: أُزيلت نسخةُ الأطفالِ في الذاكرة (٧٢٦ ك.ب) — banks/bank-kids.json.gz يكفي (قِيسَ: ٧٠٤ صفًّا بلا شبكة) -->
   <script src="js/faseeh-v5-ui.js"></script>
 <script src="js/faseeh-leaderboard.js"></script>
-<script src="js/faseeh-vocab-bloom.js"></script>
+<!-- ٢٨١: بلومُ المعجمِ (٢٫٦ م.ب) لا يحتاجُه أوّلُ رسمٍ أبدًا — كان يُحمَّلُ حاجزًا فيؤخّرُ الإقلاع.
+     يُحمَّلُ بعدَ load وفي وقتِ فراغٍ، ويُستعمَلُ عندَ أوّلِ حاجةٍ في faseeh-recast-123 (_bloomBits). -->
+<script>/* مؤجَّل */</script>
 <script src="js/faseeh-recast-123.js"></script>
 <script src="js/faseeh-cloud-lab.js"></script>
 
@@ -1681,7 +1731,7 @@ function faseehVersionName() {
       /* ٢٧٦: الرقمُ المخبوزُ في الحزمةِ حقيقةُ بناءٍ لا تتغيّر؛ فجوابُ الجسرِ يُقبَلُ فقط إذا طابقَهُ.
          جسرٌ قديمٌ أو كاشُ إعداداتٍ يُجيبُ 6.03.11 كانَ يقلبُ الشاشةَ بعدَ دقيقةٍ من الإقلاع. */
       if (v && v.name && String(v.name) === String(FASEEH_APP_VER)) return String(v.name);
-      if (v && v.name) { try { console.warn('[فصيح·الإصدار] جوابُ الجسر ' + v.name + ' يخالفُ الحزمة ' + FASEEH_APP_VER + ' — يُهمَل'); } catch (e2) {} }
+      if (v && v.name) { try { console.warn('[فصيح·الإصدار] جوابُ التطبيق ' + v.name + ' يخالفُ الحزمة ' + FASEEH_APP_VER + ' — يُهمَل'); } catch (e2) {} }
     }
   } catch (e) {}
   try {
@@ -2338,12 +2388,12 @@ window.__faseehAskCloud = function (text) {
 function localReplyTag(text) {
   var wrap = document.createElement('div');
   wrap.className = 'local-general-tag';
-  wrap.style.cssText = 'margin-top:6px;font-size:11.5px;font-weight:800;color:#8a5a00;background:#fff7e6;border:1px solid #f0c36d;border-radius:10px;padding:6px 9px;';
+  wrap.style.cssText = 'margin-top:6px;font-size:12px;font-weight:800;color:#8a5a00;background:#fff7e6;border:1px solid #f0c36d;border-radius:10px;padding:6px 9px;';
   wrap.textContent = '⚠️ ردّ عام لم يُراجَع ';
   var b = document.createElement('button');
   b.type = 'button';
   b.textContent = '📤 اطلب تحليلًا موثوقًا';
-  b.style.cssText = 'margin-inline-start:6px;border:none;border-radius:8px;padding:4px 9px;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:11.5px;cursor:pointer;';
+  b.style.cssText = 'margin-inline-start:6px;border:none;border-radius:8px;padding:4px 9px;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer;';
   b.onclick = function () { window.__faseehAskCloud(text); };
   wrap.appendChild(b);
   return wrap;
@@ -3444,18 +3494,18 @@ function openKbSettings() {
   };
   var themeCard = function themeCard(tid, t) {
     var sel = P.nightTheme === tid;
-    return "<button data-theme=\"".concat(tid, "\" style=\"flex:1;min-width:100px;background:").concat(t.bg, ";border:2px solid ").concat(sel ? '#E8B94A' : 'rgba(255,255,255,.15)', ";border-radius:12px;padding:9px 6px;\">\n      <span style=\"display:inline-flex;gap:3px;\">\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.key, ";color:").concat(t.ink, ";font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u0636</span>\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.key, ";color:").concat(t.ink, ";font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u0635</span>\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.accBg, ";color:").concat(t.accInk, ";font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u232B</span>\n      </span>\n      <div style=\"color:").concat(t.ink, ";font-size:11px;font-weight:900;margin-top:5px;\">").concat(t.name).concat(sel ? ' ✓' : '', "</div>\n    </button>");
+    return "<button data-theme=\"".concat(tid, "\" style=\"flex:1;min-width:100px;background:").concat(t.bg, ";border:2px solid ").concat(sel ? '#E8B94A' : 'rgba(255,255,255,.15)', ";border-radius:12px;padding:9px 6px;\">\n      <span style=\"display:inline-flex;gap:3px;\">\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.key, ";color:").concat(t.ink, ";font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u0636</span>\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.key, ";color:").concat(t.ink, ";font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u0635</span>\n        <span style=\"width:17px;height:24px;border-radius:4px;background:").concat(t.accBg, ";color:").concat(t.accInk, ";font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;\">\u232B</span>\n      </span>\n      <div style=\"color:").concat(t.ink, ";font-size:12px;font-weight:900;margin-top:5px;\">").concat(t.name).concat(sel ? ' ✓' : '', "</div>\n    </button>");
   };
   var tog = function tog(key, label, desc) {
-    return "<button data-tog=\"".concat(key, "\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">").concat(label, "</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\">").concat(desc, "</span></span>\n      <span style=\"font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:").concat(P[key] ? '#E7F3EA' : '#F3DEDE', ";color:").concat(P[key] ? '#1B5E36' : '#8B2E2E', ";\">").concat(P[key] ? '✓ مُفعَّل' : '✗ مُعطَّل', "</span>\n    </button>");
+    return "<button data-tog=\"".concat(key, "\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">").concat(label, "</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\">").concat(desc, "</span></span>\n      <span style=\"font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:").concat(P[key] ? '#E7F3EA' : '#F3DEDE', ";color:").concat(P[key] ? '#1B5E36' : '#8B2E2E', ";\">").concat(P[key] ? '✓ مُفعَّل' : '✗ مُعطَّل', "</span>\n    </button>");
   };
   var aiOn = !!(window.FaseehFasihAI && window.FaseehFasihAI.isEnabled());
   var aiTog = function aiTog() {
-    return "<button data-ai=\"1\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">\uD83E\uDD16 \u0627\u0644\u062A\u0641\u0635\u064A\u062D \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\">\u064A\u0631\u0633\u0644 \u0646\u0635\u064E\u0651 \u062E\u0627\u0646\u0629 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0625\u0644\u0649 \u062C\u064A\u0645\u064A\u0646\u0627\u064A\u064E \u0628\u0645\u0641\u062A\u0627\u062D\u0650\u0643 \u0623\u0646\u062A \u0648\u064A\u0639\u064A\u062F\u0647 \u0641\u0635\u064A\u062D\u064B\u0627 \u0641\u064A \u0627\u0644\u062E\u0627\u0646\u0629 \u0646\u0641\u0633\u0647\u0627 \u2014 \u0648\u0644\u0627 \u064A\u0631\u0633\u0644 \u0634\u064A\u0626\u064B\u0627 \u0628\u063A\u064A\u0631 \u0636\u063A\u0637 \xAB\u0641\u0635\u0650\u0651\u062D\xBB</span></span>\n      <span style=\"font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:".concat(aiOn ? '#E7F3EA' : '#F3DEDE', ";color:").concat(aiOn ? '#1B5E36' : '#8B2E2E', ";\">").concat(aiOn ? '✓ مُفعَّل' : '✗ مُعطَّل', "</span>\n    </button>");
+    return "<button data-ai=\"1\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">\uD83E\uDD16 \u0627\u0644\u062A\u0641\u0635\u064A\u062D \u0627\u0644\u0645\u0628\u0627\u0634\u0631 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064A</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\">\u064A\u0631\u0633\u0644 \u0646\u0635\u064E\u0651 \u062E\u0627\u0646\u0629 \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0625\u0644\u0649 \u062C\u064A\u0645\u064A\u0646\u0627\u064A\u064E \u0628\u0645\u0641\u062A\u0627\u062D\u0650\u0643 \u0623\u0646\u062A \u0648\u064A\u0639\u064A\u062F\u0647 \u0641\u0635\u064A\u062D\u064B\u0627 \u0641\u064A \u0627\u0644\u062E\u0627\u0646\u0629 \u0646\u0641\u0633\u0647\u0627 \u2014 \u0648\u0644\u0627 \u064A\u0631\u0633\u0644 \u0634\u064A\u0626\u064B\u0627 \u0628\u063A\u064A\u0631 \u0636\u063A\u0637 \xAB\u0641\u0635\u0650\u0651\u062D\xBB</span></span>\n      <span style=\"font-size:12px;font-weight:900;padding:5px 10px;border-radius:99px;background:".concat(aiOn ? '#E7F3EA' : '#F3DEDE', ";color:").concat(aiOn ? '#1B5E36' : '#8B2E2E', ";\">").concat(aiOn ? '✓ مُفعَّل' : '✗ مُعطَّل', "</span>\n    </button>");
   };
   ov.innerHTML = "<div class=\"v5-sheet\">\n    <button class=\"v5-close\">\u2715</button>\n    <h2>\u2699\uFE0F \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0644\u0648\u062D\u0629 \u0627\u0644\u0643\u062A\u0627\u0628\u0629</h2>\n    <p class=\"sub\">\u062E\u0635\u0650\u0651\u0635 \u0627\u0644\u0644\u0648\u062D\u0629 \u0643\u0645\u0627 \u062A\u062D\u0628 \u2014 \u062A\u064F\u062D\u0641\u0638 \u0625\u0639\u062F\u0627\u062F\u0627\u062A\u0643 \u062A\u0644\u0642\u0627\u0626\u064A\u064B\u0651\u0627 \u0648\u062A\u064F\u0637\u0628\u064E\u0651\u0642 \u0641\u0648\u0631\u064B\u0627.</p>\n    <div style=\"font-weight:900;margin-top:10px;\">\uD83C\uDFA8 \u0648\u0636\u0639 \u0627\u0644\u0644\u0648\u062D\u0629</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">".concat(seg('auto', '🌙 تلقائي مع التطبيق')).concat(seg('light', '☀️ فاتح دائمًا')).concat(seg('dark', '🌑 داكن دائمًا'), "</div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83C\uDF19 \u0623\u0646\u0645\u0627\u0637\u064F \u0627\u0644\u0648\u0636\u0639\u0650 \u0627\u0644\u062F\u0627\u0643\u0646</div>\n    <div style=\"display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;\">").concat(Object.keys(KB_NIGHT_THEMES).map(function (t) {
     return themeCard(t, KB_NIGHT_THEMES[t]);
-  }).join(''), "</div>\n    <div style=\"font-size:10.5px;color:var(--muted,#5A6A60);margin-top:5px;\">\u0627\u0644\u0648\u0636\u0639\u064F \u0627\u0644\u0641\u0627\u062A\u062D\u064F \u064A\u0638\u0644\u064F\u0651 \u0623\u0628\u064A\u0636\u064E \u0648\u0623\u0633\u0648\u062F\u064E \u062A\u0642\u0644\u064A\u062F\u064A\u064B\u0651\u0627 \u2014 \u0648\u0627\u0644\u0623\u0646\u0645\u0627\u0637\u064F \u062A\u0639\u0645\u0644\u064F \u0641\u064A \u0627\u0644\u0648\u0636\u0639\u0650 \u0627\u0644\u062F\u0627\u0643\u0646.</div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD27 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0648\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D</div>\n    ").concat(tog('sound', '🔊 صوت اللمس', 'نقرة صوتية مع كل ضغطة مفتاح'), "\n    ").concat(tog('vibe', '📳 اهتزاز اللمس', 'اهتزاز خفيف عند الكتابة'), "\n    ").concat(tog('digits', '🔢 صف الأرقام', 'إظهار صف الأرقام أعلى الحروف'), "\n    <button data-dstyle=\"toggle\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">\uD83D\uDD24 \u0646\u0645\u0637 \u0627\u0644\u0623\u0631\u0642\u0627\u0645</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\">\u0661\u0662\u0663 \u0639\u0631\u0628\u064A\u0629 \u0623\u0648 123 \u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629 \u2014 \u0648\u062A\u064F\u0639\u0631\u064E\u0636 \u0641\u064A \u0635\u0641 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u0631\u0645\u0648\u0632 \xAB\u061F\u0663\u0662\u0661\xBB</span></span>\n      <span style=\"font-size:13px;font-weight:900;padding:5px 10px;border-radius:99px;background:var(--card,#F2F5F3);border:1px solid var(--line,#D8DCDF);\">").concat(P.digitStyle === 'ar' ? '١٢٣ عربية' : '123 إنجليزية', "</span>\n    </button>\n    <!-- \u0666\u066B\u0660\u0663\u066B\u0669: \u0645\u0642\u064A\u0627\u0633\u064F \u0627\u0644\u0646\u0635\u0650\u0651 \u0627\u0644\u062F\u0627\u062E\u0644\u064A\u0651 \u2014 \u062A\u0643\u0628\u064A\u0631\u064F \u062E\u0637\u0650\u0651 \u0627\u0644\u0646\u0638\u0627\u0645\u0650 \u0644\u0627 \u064A\u0635\u0644\u064F \u0625\u0644\u0649 \u0645\u0642\u0627\u0633\u0627\u062A\u0650 px \u0627\u0644\u062B\u0627\u0628\u062A\u0629 -->\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD0E \u062D\u062C\u0645\u064F \u0627\u0644\u062E\u0637\u0651</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">\n      ").concat([['0', 'عادي'], ['1', 'كبير'], ['2', 'أكبر']].map(function (x) {
+  }).join(''), "</div>\n    <div style=\"font-size:12px;color:var(--muted,#5A6A60);margin-top:5px;\">\u0627\u0644\u0648\u0636\u0639\u064F \u0627\u0644\u0641\u0627\u062A\u062D\u064F \u064A\u0638\u0644\u064F\u0651 \u0623\u0628\u064A\u0636\u064E \u0648\u0623\u0633\u0648\u062F\u064E \u062A\u0642\u0644\u064A\u062F\u064A\u064B\u0651\u0627 \u2014 \u0648\u0627\u0644\u0623\u0646\u0645\u0627\u0637\u064F \u062A\u0639\u0645\u0644\u064F \u0641\u064A \u0627\u0644\u0648\u0636\u0639\u0650 \u0627\u0644\u062F\u0627\u0643\u0646.</div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD27 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0648\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D</div>\n    ").concat(tog('sound', '🔊 صوت اللمس', 'نقرة صوتية مع كل ضغطة مفتاح'), "\n    ").concat(tog('vibe', '📳 اهتزاز اللمس', 'اهتزاز خفيف عند الكتابة'), "\n    ").concat(tog('digits', '🔢 صف الأرقام', 'إظهار صف الأرقام أعلى الحروف'), "\n    <button data-dstyle=\"toggle\" style=\"display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;color:inherit;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\">\uD83D\uDD24 \u0646\u0645\u0637 \u0627\u0644\u0623\u0631\u0642\u0627\u0645</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\">\u0661\u0662\u0663 \u0639\u0631\u0628\u064A\u0629 \u0623\u0648 123 \u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629 \u2014 \u0648\u062A\u064F\u0639\u0631\u064E\u0636 \u0641\u064A \u0635\u0641 \u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u0631\u0645\u0648\u0632 \xAB\u061F\u0663\u0662\u0661\xBB</span></span>\n      <span style=\"font-size:13px;font-weight:900;padding:5px 10px;border-radius:99px;background:var(--card,#F2F5F3);border:1px solid var(--line,#D8DCDF);\">").concat(P.digitStyle === 'ar' ? '١٢٣ عربية' : '123 إنجليزية', "</span>\n    </button>\n    <!-- \u0666\u066B\u0660\u0663\u066B\u0669: \u0645\u0642\u064A\u0627\u0633\u064F \u0627\u0644\u0646\u0635\u0650\u0651 \u0627\u0644\u062F\u0627\u062E\u0644\u064A\u0651 \u2014 \u062A\u0643\u0628\u064A\u0631\u064F \u062E\u0637\u0650\u0651 \u0627\u0644\u0646\u0638\u0627\u0645\u0650 \u0644\u0627 \u064A\u0635\u0644\u064F \u0625\u0644\u0649 \u0645\u0642\u0627\u0633\u0627\u062A\u0650 px \u0627\u0644\u062B\u0627\u0628\u062A\u0629 -->\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD0E \u062D\u062C\u0645\u064F \u0627\u0644\u062E\u0637\u0651</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">\n      ").concat([['0', 'عادي'], ['1', 'كبير'], ['2', 'أكبر']].map(function (x) {
     var cur = function () {
       try {
         return localStorage.getItem('faseeh_fs') || '0';
@@ -3465,8 +3515,8 @@ function openKbSettings() {
     }();
     return '<button data-fs="' + x[0] + '" style="flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ' + (cur === x[0] ? '#1F2124' : 'transparent') + ';background:' + (cur === x[0] ? '#E8B94A' : 'var(--card,#FFFFFF)') + ';color:#1F2124;">' + x[1] + '</button>';
   }).join(''), "\n    </div>\n    <div style=\"font-weight:900;margin-top:14px;\">\u2195\uFE0F \u0627\u0631\u062A\u0641\u0627\u0639\u064F \u0627\u0644\u0644\u0648\u062D\u0629</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">\n      ").concat(Object.keys(KB_HEIGHTS).map(function (k) {
-    return "<button data-kbh=\"".concat(k, "\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.kbHeight === k ? '#1F2124' : 'transparent', ";background:").concat(P.kbHeight === k ? '#E8B94A' : 'var(--card,#FFFFFF)', ";color:#1F2124;\">").concat(KB_HEIGHTS[k].icon, "<br>").concat(KB_HEIGHTS[k].name, "<br><small style=\"font-size:10px;font-weight:700;opacity:.75;\">").concat(arDigits(String(KB_HEIGHTS[k].h)), "px</small></button>");
-  }).join(''), "\n    </div>\n    <div style=\"font-size:10.5px;color:var(--muted,#5A6A60);margin-top:5px;\">\u064A\u064F\u0637\u0628\u064E\u0651\u0642\u064F \u0639\u0644\u0649 \u0644\u0648\u062D\u0629\u0650 \u0627\u0644\u062A\u0637\u0628\u064A\u0642\u0650 \u0648\u0644\u0648\u062D\u0629\u0650 \u0627\u0644\u0646\u0638\u0627\u0645\u0650 \u0645\u0639\u064B\u0627\u060C \u0648\u064A\u064F\u062D\u0641\u0638\u064F \u0627\u062E\u062A\u064A\u0627\u0631\u064F\u0643.</div>\n    <div style=\"font-weight:900;margin-top:14px;\">\u270B \u0648\u0636\u0639\u064F \u0627\u0644\u064A\u062F\u0650 \u0627\u0644\u0648\u0627\u062D\u062F\u0629</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">\n      <button data-oh=\"l\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.onehand === 'l' ? '#1F2124' : 'transparent', ";background:").concat(P.onehand === 'l' ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(P.onehand === 'l' ? '#1F2124' : 'inherit', ";\">\u0625\u0644\u0649 \u0627\u0644\u064A\u0633\u0627\u0631</button>\n      <button data-oh=\"r\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.onehand === 'r' ? '#1F2124' : 'transparent', ";background:").concat(P.onehand === 'r' ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(P.onehand === 'r' ? '#1F2124' : 'inherit', ";\">\u0625\u0644\u0649 \u0627\u0644\u064A\u0645\u064A\u0646</button>\n      <button data-oh=\"\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(!P.onehand ? '#1F2124' : 'transparent', ";background:").concat(!P.onehand ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(!P.onehand ? '#1F2124' : 'inherit', ";\">\u0645\u064F\u0639\u0637\u064E\u0651\u0644</button>\n    </div>\n    ").concat(tog('harakat', '✨ صف الحركات', 'إظهار صف الحركات (الفتحة والضمة…)'), "\n    ").concat(tog('rowGboard', '⌨️ الترتيبُ المعتمد (حروفُ جوجل): من الشمالِ و⌫ أقصى اليسارِ', 'أوقِفْهُ للعودةِ إلى الترتيبِ السابق (ذ ئ ؤ ر لا ى ة و ز ظ د)'), "\n    ").concat(tog('suggest', '💡 شريط اقتراحات الفصحى', 'شريط البدائل الفصيحة فوق اللوحة'), "\n    ").concat(aiTog(), "\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD04 \u062A\u062D\u062F\u064A\u062B\u064F \u0627\u0644\u0623\u0633\u0626\u0644\u0629</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"cuStateTxt\">\u062C\u0627\u0631\u064D \u0627\u0644\u0641\u062D\u0635\u2026</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\" id=\"cuSubTxt\">\u0622\u062E\u0631\u064F \u062A\u062D\u062F\u064A\u062B\u064D \u0644\u0644\u0623\u0633\u0626\u0644\u0629: \u2014</span></span>\n      <button id=\"cuBtn\" style=\"padding:8px 12px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;flex:0 0 auto;\">\u062A\u062D\u062F\u064A\u062B\u064F \u0627\u0644\u0623\u0633\u0626\u0644\u0629</button>\n    </div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDCDA \u0645\u0639\u062C\u0645\u064F \u0641\u0635\u064A\u062D \u0627\u0644\u0645\u062D\u0644\u0651\u064A</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"lexStateTxt\">\u062C\u0627\u0631\u064D \u0627\u0644\u0641\u062D\u0635\u2026</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\">\u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u0641\u064A \xAB\u0627\u0644\u0645\u064A\u0632\u0627\u0646 \u0648\u0627\u0644\u062C\u0630\u0631\xBB \u0628\u0644\u0627 \u0634\u0628\u0643\u0629. \u0648\u0628\u0644\u0627 \u062A\u0646\u0632\u064A\u0644\u064D \u064A\u0639\u0645\u0644 \u0627\u0644\u0645\u062D\u0631\u0651\u0643\u064F \u0627\u0644\u0645\u062F\u0645\u062C.</span></span>\n      <span style=\"display:flex;gap:6px;flex:0 0 auto;\">\n        <button id=\"lexDlBtn\" style=\"padding:8px 10px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;\">\u2B07\uFE0F \u062A\u0646\u0632\u064A\u0644</button>\n        <button id=\"lexClearBtn\" style=\"padding:8px 10px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;\">\uD83D\uDDD1 \u0645\u0633\u062D</button>\n      </span>\n    </div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDCCA \u0625\u062D\u0635\u0627\u0621\u0627\u062A\u064F \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"useStatsState\">\u0645\u0648\u0642\u0648\u0641\u0629</b><br><span style=\"font-size:10.5px;color:var(--muted,#5A6A60);\">\u0623\u0639\u062F\u0627\u062F\u064C \u0641\u0642\u0637: \u0641\u062A\u062D\u0627\u062A\u064C \u0648\u062B\u0648\u0627\u0646\u064D \u0648\u0623\u0633\u0626\u0644\u0629\u064C \u0648\u0635\u062D\u064A\u062D\u064C \u0648\u0623\u062E\u0637\u0627\u0621 \u2014 \u0628\u0644\u0627 \u0646\u0635\u0650\u0651 \u0633\u0624\u0627\u0644\u064D \u0648\u0644\u0627 \u0627\u0633\u0645\u064D \u0648\u0644\u0627 \u0645\u0639\u0631\u0651\u0641\u064D \u0634\u062E\u0635\u064A\u0651. \u0645\u0648\u0642\u0648\u0641\u0629\u064C \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u064B\u0651\u0627.</span></span>\n      <button id=\"useStatsToggle\" style=\"padding:8px 12px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;flex:0 0 auto;\">\u062A\u0634\u063A\u064A\u0644</button>\n    </div>\n    <div style=\"font-size:10.5px;color:var(--muted,#5A6A60);margin-top:10px;\">\u0641\u0635\u064A\u062D <span data-app-ver></span> \u2014 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u062A\u064F\u0637\u0628\u064E\u0651\u0642 \u0639\u0644\u0649 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0644\u0648\u062D\u0629 \u0627\u0644\u0646\u0638\u0627\u0645 \u0645\u0639\u064B\u0627.</div>\n  </div>");
+    return "<button data-kbh=\"".concat(k, "\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.kbHeight === k ? '#1F2124' : 'transparent', ";background:").concat(P.kbHeight === k ? '#E8B94A' : 'var(--card,#FFFFFF)', ";color:#1F2124;\">").concat(KB_HEIGHTS[k].icon, "<br>").concat(KB_HEIGHTS[k].name, "<br><small style=\"font-size:12px;font-weight:700;opacity:.75;\">").concat(arDigits(String(KB_HEIGHTS[k].h)), "px</small></button>");
+  }).join(''), "\n    </div>\n    <div style=\"font-size:12px;color:var(--muted,#5A6A60);margin-top:5px;\">\u064A\u064F\u0637\u0628\u064E\u0651\u0642\u064F \u0639\u0644\u0649 \u0644\u0648\u062D\u0629\u0650 \u0627\u0644\u062A\u0637\u0628\u064A\u0642\u0650 \u0648\u0644\u0648\u062D\u0629\u0650 \u0627\u0644\u0646\u0638\u0627\u0645\u0650 \u0645\u0639\u064B\u0627\u060C \u0648\u064A\u064F\u062D\u0641\u0638\u064F \u0627\u062E\u062A\u064A\u0627\u0631\u064F\u0643.</div>\n    <div style=\"font-weight:900;margin-top:14px;\">\u270B \u0648\u0636\u0639\u064F \u0627\u0644\u064A\u062F\u0650 \u0627\u0644\u0648\u0627\u062D\u062F\u0629</div>\n    <div style=\"display:flex;gap:6px;margin-top:6px;\">\n      <button data-oh=\"l\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.onehand === 'l' ? '#1F2124' : 'transparent', ";background:").concat(P.onehand === 'l' ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(P.onehand === 'l' ? '#1F2124' : 'inherit', ";\">\u0625\u0644\u0649 \u0627\u0644\u064A\u0633\u0627\u0631</button>\n      <button data-oh=\"r\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(P.onehand === 'r' ? '#1F2124' : 'transparent', ";background:").concat(P.onehand === 'r' ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(P.onehand === 'r' ? '#1F2124' : 'inherit', ";\">\u0625\u0644\u0649 \u0627\u0644\u064A\u0645\u064A\u0646</button>\n      <button data-oh=\"\" style=\"flex:1;padding:10px 4px;font-size:12px;font-weight:800;border-radius:12px;border:1.5px solid ").concat(!P.onehand ? '#1F2124' : 'transparent', ";background:").concat(!P.onehand ? '#E8B94A' : 'rgba(255,255,255,.08)', ";color:").concat(!P.onehand ? '#1F2124' : 'inherit', ";\">\u0645\u064F\u0639\u0637\u064E\u0651\u0644</button>\n    </div>\n    ").concat(tog('harakat', '✨ صف الحركات', 'إظهار صف الحركات (الفتحة والضمة…)'), "\n    ").concat(tog('rowGboard', '⌨️ الترتيبُ المعتمد (حروفُ جوجل): من الشمالِ و⌫ أقصى اليسارِ', 'أوقِفْهُ للعودةِ إلى الترتيبِ السابق (ذ ئ ؤ ر لا ى ة و ز ظ د)'), "\n    ").concat(tog('suggest', '💡 شريط اقتراحات الفصحى', 'شريط البدائل الفصيحة فوق اللوحة'), "\n    ").concat(aiTog(), "\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDD04 \u062A\u062D\u062F\u064A\u062B\u064F \u0627\u0644\u0623\u0633\u0626\u0644\u0629</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"cuStateTxt\">\u062C\u0627\u0631\u064D \u0627\u0644\u0641\u062D\u0635\u2026</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\" id=\"cuSubTxt\">\u0622\u062E\u0631\u064F \u062A\u062D\u062F\u064A\u062B\u064D \u0644\u0644\u0623\u0633\u0626\u0644\u0629: \u2014</span></span>\n      <button id=\"cuBtn\" style=\"padding:8px 12px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;flex:0 0 auto;\">\u062A\u062D\u062F\u064A\u062B\u064F \u0627\u0644\u0623\u0633\u0626\u0644\u0629</button>\n    </div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDCDA \u0645\u0639\u062C\u0645\u064F \u0641\u0635\u064A\u062D \u0627\u0644\u0645\u062D\u0644\u0651\u064A</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"lexStateTxt\">\u062C\u0627\u0631\u064D \u0627\u0644\u0641\u062D\u0635\u2026</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\">\u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u0641\u064A \xAB\u0627\u0644\u0645\u064A\u0632\u0627\u0646 \u0648\u0627\u0644\u062C\u0630\u0631\xBB \u0628\u0644\u0627 \u0634\u0628\u0643\u0629. \u0648\u0628\u0644\u0627 \u062A\u0646\u0632\u064A\u0644\u064D \u064A\u0639\u0645\u0644 \u0627\u0644\u0645\u062D\u0631\u0651\u0643\u064F \u0627\u0644\u0645\u062F\u0645\u062C.</span></span>\n      <span style=\"display:flex;gap:6px;flex:0 0 auto;\">\n        <button id=\"lexDlBtn\" style=\"padding:8px 10px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;\">\u2B07\uFE0F \u062A\u0646\u0632\u064A\u0644</button>\n        <button id=\"lexClearBtn\" style=\"padding:8px 10px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;\">\uD83D\uDDD1 \u0645\u0633\u062D</button>\n      </span>\n    </div>\n    <div style=\"font-weight:900;margin-top:14px;\">\uD83D\uDCCA \u0625\u062D\u0635\u0627\u0621\u0627\u062A\u064F \u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645</div>\n    <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card,#FFFFFF);border:1px solid var(--line,#D8DCDF);border-radius:12px;padding:10px 12px;margin-top:7px;\">\n      <span style=\"text-align:right;\"><b style=\"font-size:13px;\" id=\"useStatsState\">\u0645\u0648\u0642\u0648\u0641\u0629</b><br><span style=\"font-size:12px;color:var(--muted,#5A6A60);\">\u0623\u0639\u062F\u0627\u062F\u064C \u0641\u0642\u0637: \u0641\u062A\u062D\u0627\u062A\u064C \u0648\u062B\u0648\u0627\u0646\u064D \u0648\u0623\u0633\u0626\u0644\u0629\u064C \u0648\u0635\u062D\u064A\u062D\u064C \u0648\u0623\u062E\u0637\u0627\u0621 \u2014 \u0628\u0644\u0627 \u0646\u0635\u0650\u0651 \u0633\u0624\u0627\u0644\u064D \u0648\u0644\u0627 \u0627\u0633\u0645\u064D \u0648\u0644\u0627 \u0645\u0639\u0631\u0651\u0641\u064D \u0634\u062E\u0635\u064A\u0651. \u0645\u0648\u0642\u0648\u0641\u0629\u064C \u0627\u0641\u062A\u0631\u0627\u0636\u064A\u064B\u0651\u0627.</span></span>\n      <button id=\"useStatsToggle\" style=\"padding:8px 12px;font-size:12px;font-weight:800;border-radius:10px;border:1px solid var(--line,#D8DCDF);background:var(--card,#F2F5F3);color:inherit;flex:0 0 auto;\">\u062A\u0634\u063A\u064A\u0644</button>\n    </div>\n    <div style=\"font-size:12px;color:var(--muted,#5A6A60);margin-top:10px;\">\u0641\u0635\u064A\u062D <span data-app-ver></span> \u2014 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u062A\u064F\u0637\u0628\u064E\u0651\u0642 \u0639\u0644\u0649 \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0648\u0644\u0648\u062D\u0629 \u0627\u0644\u0646\u0638\u0627\u0645 \u0645\u0639\u064B\u0627.</div>\n  </div>");
   /* ٦٫٠٣٫٥: سطرُ تحديثِ الأسئلة — فحصٌ صامتٌ عندَ الفتحِ ثمّ زرارٌ في يدِ المستخدم */
   (function contentRow() {
     var st = ov.querySelector('#cuStateTxt');
@@ -3854,7 +3904,7 @@ function renderPersonaScreen() {
   $('#personaGoalInput').value = p.customGoal || '';
   var ranked = PC.getRankedOrientations();
   $('#orientationsList').innerHTML = ranked.map(function (o, i) {
-    return "\n    <button class=\"orient-card ".concat(o.isPreferred || !p.preferredId && i === 0 ? 'active' : '', "\" data-oid=\"").concat(o.id, "\">\n      <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">\n        <b style=\"font-size:13.5px;color:var(--green-900);\">").concat(o.icon, " ").concat(esc(o.title), "</b>\n        <span style=\"font-size:11px;font-weight:900;color:var(--gold-dark);\">").concat(o.isPreferred ? '⭐ مختار يدويًّا' : arNum(o.pct) + '%', "</span>\n      </div>\n      <div class=\"bar-track\" style=\"margin:6px 0;\"><div class=\"bar-fill good\" style=\"width:").concat(o.pct, "%\"></div></div>\n      <div style=\"font-size:11px;color:var(--muted);line-height:1.6;\">").concat(esc(o.desc), "</div>\n    </button>");
+    return "\n    <button class=\"orient-card ".concat(o.isPreferred || !p.preferredId && i === 0 ? 'active' : '', "\" data-oid=\"").concat(o.id, "\">\n      <div style=\"display:flex;align-items:center;justify-content:space-between;gap:8px;\">\n        <b style=\"font-size:13.5px;color:var(--green-900);\">").concat(o.icon, " ").concat(esc(o.title), "</b>\n        <span style=\"font-size:12px;font-weight:900;color:var(--gold-dark);\">").concat(o.isPreferred ? '⭐ مختار يدويًّا' : arNum(o.pct) + '%', "</span>\n      </div>\n      <div class=\"bar-track\" style=\"margin:6px 0;\"><div class=\"bar-fill good\" style=\"width:").concat(o.pct, "%\"></div></div>\n      <div style=\"font-size:12px;color:var(--muted);line-height:1.6;\">").concat(esc(o.desc), "</div>\n    </button>");
   }).join('');
   $$('#orientationsList .orient-card').forEach(function (c) {
     return c.addEventListener('click', function () {
@@ -3993,7 +4043,8 @@ document.addEventListener('DOMContentLoaded', function () {
   renderHomeStats();
   renderWeak();
   updateSuggestions();
-  runHomeLab('sarf');
+  /* ٢٨١v: لا نداءَ عندَ التهيئةِ — كانَ يُطلِقُ توستَ «اكتب كلمةً أو جملةً أولًا» بلا لمسٍ من المستخدم */
+  try { if ((($('#labInput') || {}).value || '').trim()) runHomeLab('sarf'); } catch (e) {}
   addKbMsg('أهلًا بك! اكتب رسالة بالعامية أو اضغطْ زرَّ تفعيلِ لوحةِ «فصيح» لتستعملها في واتساب وفيسبوك ✨', 'friend');
 
   // زر الصوت العلوي
@@ -4345,7 +4396,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var sh=document.createElement('div'); sh.className='v5-sheet';
     sh.style.cssText='max-width:430px;max-height:86vh;overflow:auto;';
     var head=document.createElement('div');
-    head.innerHTML='<h2 style="margin:0 0 4px;font-size:16px;">⚙️ إعداداتُ الشاشة</h2><p style="margin:0 0 4px;font-size:11.5px;opacity:.75;line-height:1.7;">أظهِرْ ما تحتاجُه واخفِ ما يُضيِّقُ على النصّ. اختيارُك يُحفَظُ لك.</p>';
+    head.innerHTML='<h2 style="margin:0 0 4px;font-size:16px;">⚙️ إعداداتُ الشاشة</h2><p style="margin:0 0 4px;font-size:12px;opacity:.75;line-height:1.7;">أظهِرْ ما تحتاجُه واخفِ ما يُضيِّقُ على النصّ. اختيارُك يُحفَظُ لك.</p>';
     sh.appendChild(head);
     sh.appendChild(toggleRow('صفُّ الاقتراحات','qp'));
     sh.appendChild(toggleRow('شريطُ حالةِ المحادثة','st'));
@@ -4439,11 +4490,27 @@ document.addEventListener('DOMContentLoaded', function () {
       var lvl=null;
       try{ lvl=window.FaseehBankRemote&&FaseehBankRemote.currentLevel?String(FaseehBankRemote.currentLevel()):null; }catch(e){}
       var c=S.counts(), rows=0;
-      Object.keys(c).forEach(function(k){ rows+=c[k]; });
+      /* ٢٨١: المصدرُ الصحيحُ للعدِّ هو عدّادُ المحمّلِ (صفوفُ الحزمةِ المُدخَلة) لا مجموعُ
+         الأقسامِ — مجموعُ الأقسامِ يشملُ صفوفَ الطوارئِ ويكونُ ناقصًا في أثناءِ الإدخال. */
+      try{ rows=Number((window.FaseehBankLoader&&FaseehBankLoader.stats)?FaseehBankLoader.stats().rows:0)||0; }catch(e){}
+      /* ٢٨١ (إصلاح): أقسامُ الأطفالِ (kid_*) تُدخَلُ من بنكِ الطوارئِ في كلِّ مستوى، فكانت
+         تُجمَعُ مع صفوفِ المستوى فيصيرُ العدُّ ٥٬٥٢٤ مقابلَ ٤٬٨٢٠ ويظهرُ اختلافٌ أحمرُ في كلِّ إقلاع.
+         تُستثنى من مجموعِ غيرِ مستوى الأطفال. */
+      var _isKids=(lvl==='أطفال');
+      /* ٢٨١: الفحصُ يقارنُ بالنقصِ لا بالتساوي — بنكُ الطوارئِ يضيفُ صفوفًا لأقسامٍ لا تحملُها
+         الحزمةُ (مقصودٌ: احتياطٌ بلا اتصال)، فالتساوي كان يُشعل الفحصَ في كلِّ إقلاع. النقصُ
+         وحدَه دليلُ عطبٍ حقيقيّ (حزمةٌ مقطوعةٌ أو مرفوضة). */
+      /* ٢٨١z: كان الفحصُ يقارنُ صفوفَ **الذاكرةِ الحيّة** (تتغيّرُ مع كلِّ إدخالٍ وبنكِ طوارئ)
+         بعددٍ **مُعلَن**، فيُشعل تحذيرًا وهميًّا ثلاثَ مرّاتٍ ويومض الرقمُ ٢٥٬٢٢١/٢٥٬١٩٥/٢٥٬١٩١
+         لنفسِ الملفّ. الصوابُ: نقارنُ **عددَ صفوفِ الحزمةِ المثبَّتةِ كما كُتب مرّةً واحدةً عند
+         التثبيت** (`faseeh_pack_rows_<level>`) بالمُعلَنِ في bank-counts. لا مصدرَ متحرّك. */
       var want=(C.levels&&lvl&&C.levels[lvl])?C.levels[lvl].rows:null;
-      if(want!=null && rows && rows!==want){
-        window.__FASEEH_COUNTS_MISMATCH={level:lvl, loaded:rows, declared:want};
-        if(window.console&&console.warn) console.warn('[faseeh counts] اختلافُ الأعداد:', window.__FASEEH_COUNTS_MISMATCH);
+      var _wantN = (typeof want === 'number') ? want : null;
+      var _installed = 0;
+      try { _installed = Number(localStorage.getItem('faseeh_pack_rows_' + lvl) || 0) || 0; } catch (eI) {}
+      if(_wantN!=null && _installed>0 && _installed<_wantN){
+        window.__FASEEH_COUNTS_MISMATCH={level:lvl, installed:_installed, declared:_wantN};
+        if(window.console&&console.warn) console.warn('[faseeh counts] نقصٌ في الحزمةِ المثبَّتة:', window.__FASEEH_COUNTS_MISMATCH);
       }
     }catch(e){}
   }
