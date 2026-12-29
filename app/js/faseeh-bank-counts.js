@@ -1,33 +1,33 @@
 /* مولَّدٌ آليًّا من حزم المستويات — لا تُحرِّرْهُ بيدك. */
 window.FASEEH_BANK_COUNTS = {
-  "stamp": "2026-12-28",
-  "total": 86734,
-  "rows_sum": 87779,
+  "stamp": "2026-12-29",
+  "total": 87009,
+  "rows_sum": 88054,
   "packs": [
     {
       "file": "bank-kids.json.gz",
-      "sha256": "87f6e5e530fe6bd86849ea05a2a2cfcd5c25b9e1155bedb730d5a45cd9c3297f",
+      "sha256": "a249733a1e0ef5c84df70092ed03197ca48e4d341d166f1855b684bcee9132bc",
       "rows": 704
     },
     {
-      "file": "bank-nashia.json.gz",
-      "sha256": "cb830a4333df61c5368045bc7a6a443e2e9103d8c5ed0cc1a8731923e12c3aca",
-      "rows": 4750
+      "file": "bank-nashia-19c3fc0b.json.gz",
+      "sha256": "19c3fc0b2eecadd534c0423e83596b47325447a334c46e471c66f2e65d0e6502",
+      "rows": 4801
     },
     {
-      "file": "bank-shabab.json.gz",
-      "sha256": "95b26c5d7074c57f3997d2b982fdb93f8227e239bf7c48afb49febe133c6ff69",
-      "rows": 25132
+      "file": "bank-shabab-ae2dd88d.json.gz",
+      "sha256": "ae2dd88d4d2fb52c194cb558b545e8691a45ea247a1298e33f24b2c21c0059fc",
+      "rows": 25191
     },
     {
-      "file": "bank-muhibu.json.gz",
-      "sha256": "1c56284effc058e0ee87c49290c6997b2c39a3b9afb089370e73a274f23507c9",
-      "rows": 34972
+      "file": "bank-muhibu-b2a43fe4.json.gz",
+      "sha256": "b2a43fe482d65415e43fb38275915596b219549aa5bc4bc2786406dbb3edf393",
+      "rows": 35058
     },
     {
-      "file": "bank-mutakhasis.json.gz",
-      "sha256": "176883e38ebf94a25f52da6f759ef0e21969c65f337143e987fe54cac0e2fcb7",
-      "rows": 22221
+      "file": "bank-mutakhasis-c3916c7d.json.gz",
+      "sha256": "c3916c7d510c60bc34941d9b516e84604fbc0be88c54e4d9537415d0cf0026ff",
+      "rows": 22300
     }
   ],
   "levels": {
@@ -36,35 +36,35 @@ window.FASEEH_BANK_COUNTS = {
       "bank": "kids",
       "rows": 704,
       "sections": 5,
-      "kb": 79
+      "kb": 77
     },
     "ناشئ": {
-      "file": "bank-nashia.json.gz",
+      "file": "bank-nashia-19c3fc0b.json.gz",
       "bank": "nashia",
-      "rows": 4750,
-      "sections": 4750,
-      "kb": 897
+      "rows": 4801,
+      "sections": 33,
+      "kb": 854
     },
     "شباب": {
-      "file": "bank-shabab.json.gz",
+      "file": "bank-shabab-ae2dd88d.json.gz",
       "bank": "shabab",
-      "rows": 25132,
-      "sections": 25132,
-      "kb": 4963
+      "rows": 25191,
+      "sections": 32,
+      "kb": 4461
     },
     "محب": {
-      "file": "bank-muhibu.json.gz",
+      "file": "bank-muhibu-b2a43fe4.json.gz",
       "bank": "muhibu",
-      "rows": 34972,
-      "sections": 34972,
-      "kb": 7162
+      "rows": 35058,
+      "sections": 32,
+      "kb": 7020
     },
     "متخصص": {
-      "file": "bank-mutakhasis.json.gz",
+      "file": "bank-mutakhasis-c3916c7d.json.gz",
       "bank": "mutakhasis",
-      "rows": 22221,
-      "sections": 22221,
-      "kb": 4803
+      "rows": 22300,
+      "sections": 32,
+      "kb": 4521
     }
   }
 };
