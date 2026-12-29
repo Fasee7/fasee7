@@ -20,8 +20,8 @@ window.FASEEH_BANK_COUNTS = {
       "rows": 25089
     },
     {
-      "file": "bank-muhibu-8a36fe6a.json.gz",
-      "sha256": "8a36fe6a4c965d756d3b3e03054794749b33effa43042f0456fe74617032dc0a",
+      "file": "bank-muhibu-9757ac62.json.gz",
+      "sha256": "9757ac62cd17049328ee7aed76916b73c5c4ce39692f7d60d90154c09fd562f8",
       "rows": 34780
     },
     {
@@ -53,7 +53,7 @@ window.FASEEH_BANK_COUNTS = {
       "kb": 4451
     },
     "محب": {
-      "file": "bank-muhibu-8a36fe6a.json.gz",
+      "file": "bank-muhibu-9757ac62.json.gz",
       "bank": "muhibu",
       "rows": 34780,
       "sections": 32,
