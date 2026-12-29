@@ -22,11 +22,11 @@
    "sha256": "95f45c545f4bc2493238912fb0cf5bd1f5a4bb1b320676df2cc181a2668dc656"
   },
   {
-   "file": "bank-muhibu-8a36fe6a.json.gz",
+   "file": "bank-muhibu-9757ac62.json.gz",
    "rows": 34780,
    "sections": 32,
    "bytes": 7150065,
-   "sha256": "8a36fe6a4c965d756d3b3e03054794749b33effa43042f0456fe74617032dc0a"
+   "sha256": "9757ac62cd17049328ee7aed76916b73c5c4ce39692f7d60d90154c09fd562f8"
   },
   {
    "file": "bank-mutakhasis-7bc28e27.json.gz",
@@ -36,7 +36,6 @@
    "sha256": "7bc28e27ad6518214e37cb4708d337f1c9ecb8a9d235debc5ab836e55692573e"
   }
  ],
- "generated": "2026-12-29T09:53:43+02:00",
- "version": 276,
- "versionName": "6.5"
+ "generated": "2026-12-29T22:21:16+02:00",
+ "version": 285
 }
