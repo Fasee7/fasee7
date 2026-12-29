@@ -20,12 +20,14 @@
   /* ١٦٤: تحديثُ الحزم — اسمُ الملفِ المثبَّتِ وعددُ صفوفِه، وبيانٌ يُقرأُ عندَ الطلبِ لا عندَ الإقلاع */
   var LS_PFILE = 'faseeh_pack_file_';
   var LS_PROWS = 'faseeh_pack_rows_';
+  var LS_PSHA = 'faseeh_pack_sha_'; /* ٢٨١x: بصمةُ الحزمةِ المثبَّتة */
   var _manifest = null, _manifestBusy = false, _manifestCbs = [];
   var _forceReplace = false, _expectEntry = null, _updateCb = null;
 
   var LEVELS = [
   /* ٦٫٠٣٫١٣ (أسماءُ المالكِ الخمسة، ١٩ ديسمبر): الاسمُ المعروضُ في الشيفرةِ وقيمةُ level في البنكِ كما هي.
-     المشحونُ قسمان: الأطفالُ (حين يكتملُ بنكُ ٩–١٢) والتأسيسُ (هو «الناشئة» المشحونةُ اليوم). */
+     المشحونُ قسمان: الأطفالُ (حين يكتملُ بنكُ ٩–١٢) والناشئةُ (المشحونةُ اليوم). واسمُ المستوى المعتمدُ
+     في كلِّ الشاشاتِ اسمُ الحزمةِ نفسِه: الأطفال · الناشئة · الشباب · محبو اللغة · المتخصصون. */
   {
     id: 'أطفال',
     bank: 'kids',
@@ -38,7 +40,7 @@
     id: 'ناشئ',
     bank: 'nashia',
     tier: 't13',
-    label: 'التأسيس',
+    label: 'الناشئة',
     sub: '١٣–١٧',
     file: 'bank-nashia.json.gz',
     bundled: 'banks/bank-nashia.json.gz'
@@ -144,6 +146,7 @@
   }
   function fail(kind) {
     errKind = kind || 'io';
+    try { if (window.faseehLogError) window.faseehLogError('bank-remote', 'fail', errKind); } catch (e) {}
     setState('error');
   }
   function levelById(id) {
@@ -155,7 +158,7 @@
     return null;
   }
   function currentLevel() {
-    /* ١٣٧: الافتراضُ «التأسيس» لا «الأطفال» — لا يهبطُ المستخدمُ على بنكٍ لم يخترْه */
+    /* ١٣٧: الافتراضُ «الناشئة» لا «الأطفال» — لا يهبطُ المستخدمُ على بنكٍ لم يخترْه */
     return lsGet(LS_LEVEL) || 'ناشئ';
   }
   function isInstalled(id) {
@@ -334,6 +337,10 @@
       var _rn = 0, _bk = window.FaseehImportedBank || {};
       Object.keys(_bk).forEach(function (k) { _rn += (_bk[k] || []).length; });
       lsSet(LS_PROWS + level.id, String(_rn));
+      /* ٢٨١x: نحفظُ بصمةَ الحزمةِ المثبَّتةِ كما حُدِّدت في bank-counts، لتكونَ المقارنةُ
+         بالبصمةِ لا بعددِ صفوفٍ قد يأتي من مدخلٍ آخر. */
+      var _ce = expectedEntry(level);
+      if (_ce && _ce.sha256) lsSet(LS_PSHA + level.id, String(_ce.sha256).toLowerCase());
     } catch (eF) {}
     _forceReplace = false;
     _expectEntry = null;
@@ -905,16 +912,45 @@
   /* ١٦٥: البيانُ المنشورُ شكلُه {"banks":[{file,rows,sections,bytes,sha256}]} بلا مستويات —
      نطابقُ باسمِ البادئةِ (bank) ونقبلُ الشكلَ القديمَ {"levels":{id:{...}}} أيضًا.
      الشكلُ المنشورُ هو العقد. */
+  /* ٢٨١: الحزمُ المنشورةُ بأسماءٍ جديدةٍ (bank-<bank>-<sha8>.json.gz) تجعلُ البيانَ يحملُ
+     مجموعتين: أسماءَ ٢٨٠ وأسماءَ هذا البناء. نُقدِّمُ ما يتوقّعُه هذا البناءُ من عدّاداتِه
+     كي لا يختارَ ملفَّ بناءٍ آخرَ فيُرفَضَ بالبصمة. بلا عدّاداتٍ (بناءٌ قديم) لا تغيير. */
+  function expectedFiles() {
+    try {
+      var C = window.FASEEH_BANK_COUNTS || {};
+      return (C.packs || []).map(function (p) { return String(p.file || ''); }).filter(Boolean);
+    } catch (e) { return []; }
+  }
+  /* ٢٨١: اسمُ حزمةِ المستوى يبدأُ بـbank-<bank> ثمّ '.' أو '-<sha8>' — لا بـ<bank>- وحدَه.
+     كان الشرطُ `indexOf(bank + '-') === 0` فلا يتحقّقُ أبدًا مع الأسماءِ المنشورة
+     (bank-shabab-…)، فترجعُ الدالةُ null ولا يظهرُ «تحديثٌ متاح» إطلاقًا. */
+  function sameBank(f, bank) {
+    if (!f || !bank) return false;
+    var b = 'bank-' + bank;
+    return f === b + '.json.gz' || f.indexOf(b + '-') === 0;
+  }
   function manifestEntry(m, id) {
     if (!m) return null;
     if (m.levels && m.levels[id]) return m.levels[id];
     if (Array.isArray(m.banks)) {
       var L = levelById(id);
       var bank = L && L.bank ? String(L.bank) : '';
+      /* ٢٨١ (إصلاح): لا يكفي أن يكون الاسمُ من أسماءِ هذا البناء — لا بدَّ أن يكون حزمةَ
+         المستوى المطلوبِ نفسِه. كان أوّلُ اسمٍ مطابقٍ في البيانِ يُرجَع، فطلبُ «الشباب»
+         يعيدُ «bank-kids.json.gz» لأنّه أوّلُ البيان، فيُستبدَل ٢٥٬١٩٦ صفًّا بـ٧٠٤. */
+      var _exp = expectedFiles();
+      if (_exp.length && bank) {
+        for (var k = 0; k < m.banks.length; k++) {
+          var ek = m.banks[k];
+          if (!ek || !ek.file) continue;
+          var ef = String(ek.file);
+          if (sameBank(ef, bank) && _exp.indexOf(ef) >= 0) return ek;
+        }
+      }
       for (var i = 0; i < m.banks.length; i++) {
         var e = m.banks[i];
         if (!e || !e.file) continue;
-        if (bank && String(e.file).indexOf(bank + '-') === 0) return e;
+        if (sameBank(String(e.file), bank)) return e;
         if (L && String(e.file) === String(installedFile(L.id))) return e;
       }
     }
@@ -929,7 +965,18 @@
       if (!e) return cb && cb(null);
       var cur = installedFile(L.id);
       /* الحزمُ المشحونةُ داخلَ الـAPK تُحدَّثُ بتحديثِ التطبيقِ نفسِه — لا شريطَ لها */
-      var avail = !L.bundled && !!cur && !!e.file && String(e.file) !== String(cur);
+      /* ٢٨١x: الحكمُ بالاسمِ **أو بالبصمة**؛ فإن كانت البصمةُ المثبَّتةُ هي بصمةَ مدخلِ
+         البيانِ فلا تحديثَ، ولو اختلفَ الاسم. كان الاسمُ وحدَه يكفي فيظهرُ شريطُ تحديثٍ
+         لملفٍّ هو نفسُه، ويُحمِّلُ المستخدمُ ٥ ميجابايت بلا داعٍ. */
+      var _psha = '';
+      try { _psha = String(lsGet(LS_PSHA + L.id) || '').toLowerCase(); } catch (eS) {}
+      var _esha = String((e && e.sha256) || '').toLowerCase();
+      var _sameSha = !!_psha && !!_esha && _psha === _esha;
+      /* ٢٨١za: لا «تحديثَ متاح» لحزمةٍ غيرِ مثبَّتةٍ أصلًا. كان الشرطُ يكتفي بوجودِ اسمِ
+         ملفٍّ محفوظٍ (يبقى من تثبيتٍ قديمٍ أو حذفٍ ناقص) بينما بطاقةُ المستوى تقولُ
+         «⬇️ غير محمَّل» — فيظهرُ شريطُ تحديثٍ فوق بطاقةٍ فارغة. الشرطانِ الآن واحد:
+         التحديثُ يستلزمُ أن يكونَ المستوى **مثبَّتًا** (faseeh_pack_done). */
+      var avail = !L.bundled && isInstalled(L.id) && !!cur && !!e.file && String(e.file) !== String(cur) && !_sameSha;
       (cb || function () {})({
         available: avail, level: L.id, file: e.file, entry: e,
         oldRows: installedRows(L.id), newRows: Number(e.rows || 0), installedFile: cur
@@ -984,7 +1031,7 @@
         row.id = 'lvUpdate';
         row.style.cssText = 'background:#FFF8E1;border:1.5px solid #C9A227;border-radius:12px;padding:9px 11px;margin:0 0 9px;color:#1B5E36;';
         row.innerHTML = '<div style="font-size:12.5px;font-weight:900;">🔄 تحديثٌ متاحٌ لحزمةِ ' + String(st.level) + '</div>'
-          + '<div style="font-size:11.5px;font-weight:700;margin-top:2px;">المثبَّتُ ' + st.oldRows.toLocaleString('ar-EG') + ' سؤالًا ← الجديدُ ' + st.newRows.toLocaleString('ar-EG') + '</div>';
+          + '<div style="font-size:12px;font-weight:700;margin-top:2px;">المثبَّتُ ' + st.oldRows.toLocaleString('ar-EG') + ' سؤالًا ← الجديدُ ' + st.newRows.toLocaleString('ar-EG') + '</div>';
         var ub = document.createElement('button');
         ub.type = 'button';
         ub.className = 'v5-btn green';
@@ -1035,7 +1082,7 @@
         var C_OK = NIGHT ? '#9FD8B4' : '#1B5E36';
         card.setAttribute('data-lv-card', L.id);
         card.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border-radius:12px;border:1px solid ' + C_LINE + ';background:' + C_BG + ';color:' + C_INK + ';margin-bottom:8px;';
-        card.innerHTML = '<div style="flex:1 1 auto;min-width:0;"><div style="font-weight:800;font-size:14px;">' + L.label + (cur ? ' <span style="font-size:11px;color:' + C_BADGE + ';">(مستواك الحالي)</span>' : '') + '</div>' + '<div style="font-size:11.5px;color:' + C_SUB + ';">' + L.sub + ' · ' + (L.rows || 0).toLocaleString('ar-EG') + ' سؤالًا · ' + sizeOf(L) + '</div>' + '<div style="font-size:11.5px;font-weight:800;color:' + (done ? C_OK : C_BADGE) + ';margin-top:2px;">' + (done ? '✅ محمَّل على جهازك' : '⬇️ غير محمَّل') + '</div></div>';
+        card.innerHTML = '<div style="flex:1 1 auto;min-width:0;"><div style="font-weight:800;font-size:14px;">' + L.label + (cur ? ' <span style="font-size:12px;color:' + C_BADGE + ';">(مستواك الحالي)</span>' : '') + '</div>' + '<div style="font-size:12px;color:' + C_SUB + ';">' + L.sub + ' · ' + (L.rows || 0).toLocaleString('ar-EG') + ' سؤالًا · ' + sizeOf(L) + '</div>' + '<div style="font-size:12px;font-weight:800;color:' + (done ? C_OK : C_BADGE) + ';margin-top:2px;">' + (done ? '✅ محمَّل على جهازك' : '⬇️ غير محمَّل') + '</div></div>';
         var btn = document.createElement('button');
         btn.className = 'v5-btn ' + (done ? 'gold' : 'green');
         btn.style.cssText = 'padding:8px 12px;min-width:78px;';
@@ -1365,4 +1412,17 @@
     ensureForTier: ensureForTier,
     openChooser: openChooser
   };
+})();
+/* ٢٨١: حلقةُ آخرِ ٢٠ خطأً في الوحدةِ الحرجةِ هذه — تُعرَضُ في شاشةِ التشخيصِ وتُرسَلُ مع بلاغِ الخطأ.
+   لا تُخزَّنُ على القرصِ ولا تُرسَلُ وحدَها، ولا تُغيّرُ سلوكَ أيِّ catch. */
+(function () {
+  try {
+    window.FASEEH_ERRORS = window.FASEEH_ERRORS || [];
+    if (!window.faseehLogError) window.faseehLogError = function (mod, at, e) {
+      try {
+        window.FASEEH_ERRORS.push({ t: Date.now(), mod: mod, at: at, msg: String((e && e.message) || e).slice(0, 200) });
+        if (window.FASEEH_ERRORS.length > 20) window.FASEEH_ERRORS.shift();
+      } catch (_) {}
+    };
+  } catch (e) {}
 })();
