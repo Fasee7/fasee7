@@ -122,7 +122,7 @@
         var body = [w.i3rab_type, w.case_marker, w.reason].filter(Boolean).join(' — ');
         return '<div>• ' + head + esc(body || '') + '</div>';
       }).join('');
-      out.innerHTML = '<div style="font-size:11.5px;color:var(--muted);margin-bottom:4px;">🔎 تحليل — راجِعْه مع معلّمك.</div>' + rows;
+      out.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:4px;">🔎 تحليل — راجِعْه مع معلّمك.</div>' + rows;
       aiBadge(out);
       return;
     }
