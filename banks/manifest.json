@@ -104,6 +104,20 @@
    "sections": 38,
    "bytes": 4648578,
    "sha256": "fdd1049fd3a194fd7d7658cef761c4697a857b916d2da25c863f71ad213c7049"
+  },
+  {
+   "file": "bank-muhibu-de160188.json.gz",
+   "rows": 35058,
+   "sections": 38,
+   "bytes": 7188610,
+   "sha256": "de16018888805ce16bf4d17e129939d24c5274961a736e494cfdd9a2959cbbd7"
+  },
+  {
+   "file": "bank-mutakhasis-7144425a.json.gz",
+   "rows": 22300,
+   "sections": 38,
+   "bytes": 4648581,
+   "sha256": "7144425a8ae6ede9a24e916aa454e11b39e76946f2bb3dee692c1aa778911fcf"
   }
  ],
  "generated": "2026-12-29T09:53:43+02:00",
