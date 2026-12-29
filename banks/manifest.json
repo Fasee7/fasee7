@@ -62,9 +62,23 @@
    "sections": 32,
    "bytes": 4648624,
    "sha256": "e3303a5866bc81eb0f9bea2a49a39fe0a8670683e2c1c4d5e681d10202d99bbd"
+  },
+  {
+   "file": "bank-muhibu-757d1902.json.gz",
+   "rows": 35058,
+   "sections": 32,
+   "bytes": 7188638,
+   "sha256": "757d1902762c6c5b27dd3750739825f5bcfbc877679ad3c5ec1a137fc63c6923"
+  },
+  {
+   "file": "bank-shabab-3eca7f8c.json.gz",
+   "rows": 25191,
+   "sections": 32,
+   "bytes": 4568760,
+   "sha256": "3eca7f8c24bd606c9965111237c78d9f444d2349702c25ce3e1cb5404d1c2ca1"
   }
  ],
- "generated": "2026-12-29T09:39:42+02:00",
+ "generated": "2026-12-29T09:53:43+02:00",
  "version": 276,
  "versionName": "6.5"
 }
