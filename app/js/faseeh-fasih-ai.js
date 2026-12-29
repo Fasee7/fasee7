@@ -39,9 +39,14 @@
   function hasAiKey() {
     if (nativeAi()) {
       try {
-        if (typeof window.AndroidBridge.hasAiKey === 'function') return !!window.AndroidBridge.hasAiKey();
+        if (typeof window.AndroidBridge.hasAiKey === 'function' && window.AndroidBridge.hasAiKey()) return true;
       } catch (e) {}
-      return true;
+      /* ٢٨١u: مفتاحٌ في الخزنةِ المشفَّرةِ (مُرحَّلٌ من نصٍّ قديم) مفتاحٌ شغّال */
+      try {
+        if (window.FaseehAIProviders && typeof window.FaseehAIProviders.keyOf === 'function' && window.FaseehAIProviders.keyOf('gemini')) return true;
+      } catch (e) {}
+      try { if (aiKey()) return true; } catch (e) {}
+      return false;
     }
     return !!aiKey();
   }
@@ -151,6 +156,8 @@
     try {
       if (window.AndroidBridge && typeof window.AndroidBridge.setAiKey === 'function') {
         window.AndroidBridge.setAiKey(k);
+        /* ٢٨١t: بعدَ الحفظِ على الجسرِ يُمسَحُ أيُّ نصٍّ قديمٍ في localStorage */
+        try { localStorage.removeItem(KEY_STORE); } catch (e) {}
         return true;
       }
     } catch (e) {}
@@ -186,7 +193,7 @@
     card.className = 'v5-sheet';
     card.style.textAlign = 'right';
     var has = hasAiKey();
-    card.innerHTML = '<h2 style="margin:0 0 6px;">🔑 مفتاحُ التفصيحِ (Gemini)</h2>' + '<p style="margin:0 0 10px;font-size:12.5px;line-height:1.9;">' + 'يعملُ زرُّ «فصِّح» بمفتاحِك أنت من <b>Google AI Studio</b>، والحصّةُ من حسابِك في Google لا منّا.' + '</p>' + '<ol style="margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;line-height:1.95;">' + '<li>افتحْ صفحةَ المفاتيحِ من الرابطِ أدناه، وسجّلِ الدخولَ بحسابِك في Google.</li>' + '<li>اضغطْ زرَّ «Create API key» (إنشاء مفتاح) في الصفحة، ثمَّ انسخِ المفتاحَ والصقْه في الخانةِ هنا.</li>' + '</ol>' + '<a href="' + KEY_URL + '" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;border-radius:12px;background:#E8B94A;color:#1F2124;font-weight:900;text-decoration:none;margin-bottom:10px;">افتحْ صفحةَ مفاتيحِ Google AI Studio</a>' + '<input id="aiKeyInput" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="الصق المفتاح هنا" ' + 'style="width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line,#D8DCDF);font-size:14px;margin-bottom:8px;">' + '<p style="margin:0 0 10px;font-size:11.5px;line-height:1.8;color:var(--muted,#5A6A60);">' + 'يُحفظُ المفتاحُ على جهازِك وحدَه، ولا يخرجُ من جهازِك إلى أيِّ خادمٍ لنا. وإن أعدتَ تثبيتَ التطبيقِ أو غيّرتَ هاتفَك فستحتاجُ إدخالَه مرّةً أخرى.' + '</p>' + '<div style="display:flex;gap:8px;">' + '<button data-ai-keysave style="flex:1;padding:11px;border-radius:12px;border:0;background:#1B5E36;color:#fff;font-weight:900;">احفظِ المفتاح</button>' + (has ? '<button data-ai-keydel style="padding:11px 14px;border-radius:12px;border:1px solid #C0392B;background:#fff;color:#C0392B;font-weight:900;">احذفْه</button>' : '') + '<button data-ai-keyclose style="padding:11px 14px;border-radius:12px;border:1px solid var(--line,#D8DCDF);background:var(--paper2,#fff);color:var(--ink,#1F2124);font-weight:900;">إغلاق</button>' + '</div>';
+    card.innerHTML = '<h2 style="margin:0 0 6px;">🔑 مفتاح الذكاء</h2>' + '<p style="margin:0 0 10px;font-size:12.5px;line-height:1.9;">' + 'يعملُ زرُّ «فصِّح» بمفتاحِك أنت من <b>Google AI Studio</b>، والحصّةُ من حسابِك في Google لا منّا.' + '</p>' + '<ol style="margin:0 0 10px;padding-inline-start:18px;font-size:12.5px;line-height:1.95;">' + '<li>افتحْ صفحةَ المفاتيحِ من الرابطِ أدناه، وسجّلِ الدخولَ بحسابِك في Google.</li>' + '<li>اضغطْ زرَّ «Create API key» (إنشاء مفتاح) في الصفحة، ثمَّ انسخِ المفتاحَ والصقْه في الخانةِ هنا.</li>' + '</ol>' + '<a href="' + KEY_URL + '" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;border-radius:12px;background:#E8B94A;color:#1F2124;font-weight:900;text-decoration:none;margin-bottom:10px;">افتحْ صفحةَ مفاتيحِ Google AI Studio</a>' + '<input id="aiKeyInput" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="الصق المفتاح هنا" ' + 'style="width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line,#D8DCDF);font-size:14px;margin-bottom:8px;">' + '<p style="margin:0 0 10px;font-size:12px;line-height:1.8;color:var(--muted,#5A6A60);">' + 'يُحفظُ المفتاحُ على جهازِك وحدَه، ولا يخرجُ من جهازِك إلى أيِّ خادمٍ لنا. وإن أعدتَ تثبيتَ التطبيقِ أو غيّرتَ هاتفَك فستحتاجُ إدخالَه مرّةً أخرى.' + '</p>' + '<div style="display:flex;gap:8px;">' + '<button data-ai-keysave style="flex:1;padding:11px;border-radius:12px;border:0;background:#1B5E36;color:#fff;font-weight:900;">احفظِ المفتاح</button>' + (has ? '<button data-ai-keydel style="padding:11px 14px;border-radius:12px;border:1px solid #C0392B;background:#fff;color:#C0392B;font-weight:900;">احذفْه</button>' : '') + '<button data-ai-keyclose style="padding:11px 14px;border-radius:12px;border:1px solid var(--line,#D8DCDF);background:var(--paper2,#fff);color:var(--ink,#1F2124);font-weight:900;">إغلاق</button>' + '</div>';
     ov.appendChild(card);
     document.body.appendChild(ov);
     function close(ok) {
@@ -200,7 +207,7 @@
         return;
       }
       if (saveKey(v)) {
-        if (typeof window.toast === 'function') window.toast('حُفِظَ المفتاحُ على جهازِك');
+        if (typeof window.toast === 'function') window.toast('حُفِظَ المفتاحُ في جهازِكَ وحدَه — ولا يُرسَلُ إلى أيِّ مزوّدٍ آخَر');
         close(true);
       } else if (typeof window.toast === 'function') window.toast('تعذّر حفظُ المفتاح');
     });
@@ -229,7 +236,7 @@
     var card = document.createElement('div');
     card.className = 'v5-sheet';
     card.style.textAlign = 'right';
-    card.innerHTML = '<h2 style="margin:0 0 6px;">🤖 التفصيح المباشر بالذكاء الاصطناعي</h2>' + '<p style="margin:0 0 10px;font-size:12.5px;line-height:1.9;">' + 'لا يقعُ الإرسالُ إلّا بضغطِك زرَّ الإرسالِ الصريحَ في المختبر («أرسِلْها إلى مزوّدٍ خارجيّ»)، أو زرَّ «فصِّح» في لوحةِ التفصيحِ خارجَ المختبر. ويُرسَلُ <b>النصُّ المكتوبُ في خانة الكتابة وحدَها</b> إلى مزوّدِ ذكاءٍ اصطناعيٍّ خارجيٍّ <b>واحدٍ</b>: المزوّدِ الذي اخترتَه باسمِه، أو — إن تركتَ «تلقائي» — مزوّدٍ مجّانيٍّ واحدٍ يُسمّى لك في المختبرِ قبلَ الإرسال. ولا يُرسَلُ إلى غيرِه ولا يُعادُ تلقائيًّا.' + '</p>' + '<ul style="margin:0 0 10px;padding-inline-start:18px;font-size:12px;line-height:1.9;">' + '<li>هذه الموافقةُ للتحليلِ السحابيِّ وحدَه؛ أمّا الميزانُ والتحويلُ المحلّيُّ فيعملانِ على جهازِك ولا يُرسِلانِ شيئًا.</li>' + '<li>لا يُرسَل شيءٌ قبل موافقتك، ولا شيءٌ بغير ضغطك «فصِّح».</li>' + '<li>بمفتاحِ جيمينايَ تكونُ الحصّةُ من حسابِك؛ وبلا مفتاحٍ يُستعمَلُ مزوّدٌ مجّانيٌّ بلا حساب.</li>' + '<li>لا يُرسَل نصُّ أيِّ حقلِ كلمةِ مرورٍ إطلاقًا.</li>' + '<li>الحصّةُ من حسابِك في Google، لا منّا، ولا نحتفظُ بمفتاحِك على أيِّ خادمٍ لنا.</li>' + '<li>لكلِّ مزوّدٍ سياسةُ خصوصيّةٍ تخصُّه: Kilo يقولُ في سياسةِ الخصوصيّةِ إنّه لا يدرّبُ على بياناتِك، ويُوضِحُ أنّ بعضَ النماذجِ المتاحةِ عبرَه قد تدرّبُ عندَ مزوّدِها؛ فاخترْ نصًّا لا تخشى عليه إن لم تُراجِعْ سياسةَ المزوّد.</li>' + '<li>يمكنك تغييرُ المفتاحِ أو حذفُه في أيِّ وقتٍ من ⚙ الإعدادات.</li>' + '</ul>' + '<div style="display:flex;gap:8px;margin-top:6px;">' + '<button data-ai-yes style="flex:1;padding:11px;border-radius:12px;border:0;background:#1B5E36;color:#fff;font-weight:900;">أوافق وأفعّل</button>' + '<button data-ai-no style="flex:1;padding:11px;border-radius:12px;border:1px solid var(--line,#D8DCDF);background:var(--paper2,#fff);color:var(--ink,#1F2124);font-weight:900;">لا، ليس الآن</button>' + '</div>';
+    card.innerHTML = '<h2 style="margin:0 0 6px;">🤖 التفصيح المباشر بالذكاء الاصطناعي</h2>' + '<p style="margin:0 0 10px;font-size:12.5px;line-height:1.9;">' + 'لا يقعُ الإرسالُ إلّا بضغطِك زرَّ الإرسالِ الصريحَ في المختبر («أرسِلْها إلى مزوّدٍ خارجيّ»)، أو زرَّ «فصِّح» في لوحةِ التفصيحِ خارجَ المختبر. ويُرسَلُ <b>النصُّ المكتوبُ في خانة الكتابة وحدَها</b> إلى مزوّدِ ذكاءٍ اصطناعيٍّ خارجيٍّ <b>واحدٍ</b>: المزوّدِ الذي اخترتَه باسمِه، ولا يُختارُ لك غيرُه. ولا يُرسَلُ إلى غيرِه ولا يُعادُ تلقائيًّا.' + '</p>' + '<ul style="margin:0 0 10px;padding-inline-start:18px;font-size:12px;line-height:1.9;">' + '<li>هذه الموافقةُ للتحليلِ السحابيِّ وحدَه؛ أمّا الميزانُ والتحويلُ المحلّيُّ فيعملانِ على جهازِك ولا يُرسِلانِ شيئًا.</li>' + '<li>لا يُرسَل شيءٌ قبل موافقتك، ولا شيءٌ بغير ضغطك «فصِّح».</li>' + '<li>بمفتاحِ جيمينايَ تكونُ الحصّةُ من حسابِك؛ ولا يعملُ التحليلُ السحابيُّ بلا مفتاح.</li>' + '<li>لا يُرسَل نصُّ أيِّ حقلِ كلمةِ مرورٍ إطلاقًا.</li>' + '<li>الحصّةُ من حسابِك في Google، لا منّا، ولا نحتفظُ بمفتاحِك على أيِّ خادمٍ لنا.</li>' + '<li>يُرسَلُ النصُّ إلى جوجل بمفتاحِك، وسياسةُ بياناتِها تحكمُ الحفظَ والتدريب؛ فاخترْ نصًّا لا تخشى عليه.</li>' + '<li>يمكنك تغييرُ المفتاحِ أو حذفُه في أيِّ وقتٍ من ⚙ الإعدادات.</li>' + '</ul>' + '<div style="display:flex;gap:8px;margin-top:6px;">' + '<button data-ai-yes style="flex:1;padding:11px;border-radius:12px;border:0;background:#1B5E36;color:#fff;font-weight:900;">أوافق وأفعّل</button>' + '<button data-ai-no style="flex:1;padding:11px;border-radius:12px;border:1px solid var(--line,#D8DCDF);background:var(--paper2,#fff);color:var(--ink,#1F2124);font-weight:900;">لا، ليس الآن</button>' + '</div>';
     ov.appendChild(card);
     document.body.appendChild(ov);
     function close(ok) {
@@ -696,12 +703,22 @@
   function panelInput() {
     return document.getElementById('kbInput');
   }
-  function isPasswordField(el) {
+  /* ٢٨١s: الحقلُ السرّيُّ ليس كلمةَ المرورِ وحدَها: بطاقاتُ الدفعِ وأرقامُها كذلك.
+     كلُّ مسارِ تفصيحٍ يمرُّ من هنا قبلَ بناءِ الطلب؛ وما لا يُعرَفُ نوعُه يُعَدُّ آمنًا لأنّ
+     المصدرَ الوحيدَ للنصِّ هو لوحةُ التطبيقِ (#kbInput) لا حقلٌ من الصفحة. */
+  function isSecretField(el) {
     if (!el) return false;
-    if (String(el.type || '').toLowerCase() === 'password') return true;
+    var t = String(el.type || '').toLowerCase();
+    if (t === 'password') return true;
     var ac = String(el.getAttribute && el.getAttribute('autocomplete') || '').toLowerCase();
     if (ac.indexOf('password') >= 0) return true;
+    if (ac.indexOf('cc-') === 0 || ac.indexOf('cc-') > 0) return true;
+    var nm = (String(el.name || '') + ' ' + String(el.id || '')).toLowerCase();
+    if (/card|cvc|cvv|ccnum|cc-number|credit/.test(nm)) return true;
     return false;
+  }
+  function isPasswordField(el) {
+    return isSecretField(el);
   }
   function setBusyUI(on) {
     /* ١٢٤: زرُّ «✦ فصِّح» أُزيلَ من اللوحة، فكانتِ التغذيةُ الراجعةُ لا تظهرُ لصاحبِ الزرِّ الذي يضغطُه فعلًا */
@@ -808,7 +825,7 @@
     var input = panelInput();
     if (!input) return;
     if (isPasswordField(input)) {
-      if (typeof window.toast === 'function') window.toast('🔒 لا تفصيحَ في حقل كلمة مرور');
+      if (typeof window.toast === 'function') window.toast('🔒 لا تفصيحَ في حقلِ كلمةِ مرورٍ أو بطاقةٍ — ولا يُرسَلُ منه شيء');
       return;
     }
     if (busy) { /* ١٠٩: كان يعودُ صامتًا قبل تنبيهِ «جارٍ الفحص» فيُظنُّ الزرُّ معطّلًا */
@@ -914,7 +931,7 @@
             _sp.textContent = '✅ لا خللَ فيما أفحَصُه: ' + (_evList || '—');
             var _sm = document.createElement('span');
             _sm.className = 'suggest-hint';
-            _sm.style.cssText = 'display:block;font-size:11px;opacity:.8;';
+            _sm.style.cssText = 'display:block;font-size:12px;opacity:.8;';
             _sm.textContent = 'فحصٌ محدودٌ لا شهادةٌ على كلِّ النّحو.';
             barOk.appendChild(_sp);
             barOk.appendChild(_sm);
@@ -972,7 +989,7 @@
               if (_bar) {
                 var _rw = document.createElement('span');
                 _rw.className = 'suggest-hint';
-                _rw.style.cssText = 'display:block;font-size:11px;opacity:.85;';
+                _rw.style.cssText = 'display:block;font-size:12px;opacity:.85;';
                 _rw.textContent = '\u0627\u0644\u0633\u0651\u0628\u0628: ' + String(res.why).slice(0, 140);
                 _bar.appendChild(_rw);
               }
