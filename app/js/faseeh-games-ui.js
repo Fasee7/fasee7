@@ -527,7 +527,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         return n;
       }
       return (window.FaseehQuestionFactory ? window.FaseehQuestionFactory.buildPool(id) || [] : []).length;
-    } catch (e) {
+    } catch (e) { try { if (window.faseehLogError) window.faseehLogError('games-ui', 'render', e); } catch (_) {}
       return 0;
     }
   }
@@ -578,7 +578,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         } catch (e) {}
         var _det = '';
         _bad.slice(0, 3).forEach(function (x) {
-          _det += '<div style="font-size:10.5px;font-weight:700;opacity:.9;margin-top:3px;direction:ltr;text-align:right;">• ' + esc(String(x.id)) + ' — ' + esc(String(x.why)) + '</div>';
+          _det += '<div style="font-size:12px;font-weight:700;opacity:.9;margin-top:3px;direction:ltr;text-align:right;">• ' + esc(String(x.id)) + ' — ' + esc(String(x.why)) + '</div>';
         });
         /* ٢٧٦: رسالةُ تشخيصٍ داخليةٌ — لا تُعرَضُ للطالبِ وهوَ يلعب. تُسجَّلُ في الطرفيةِ وحدَها. */
         try { console.warn('[فصيح·الحزمة] المثبَّتُ ' + _t + ' من ' + _want + ' — سقطَ ' + (_want - _t) + ' صفًّا'); } catch (eW) {}
@@ -591,7 +591,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var busy = R.state && R.state() !== 'needs-level' && R.state() !== 'idle' && R.state() !== 'error';
       return '<div id="packBar" style="background:var(--gold-bg);border:1.5px solid var(--gold);border-radius:14px;padding:10px 12px;margin-bottom:9px;color:var(--green-900);">'
         + '<div style="font-size:13px;font-weight:900;">⬇️ حزمةُ ' + esc(L.label || cur) + (size ? ' · ' + size : '') + (rows ? ' · ' + arNum(rows) + ' سؤالًا' : '') + '</div>'
-        + '<div style="font-size:11.5px;font-weight:700;opacity:.85;margin-top:3px;">ما تراه الآن ' + arNum(live) + ' سؤالًا مؤقّتة حتى تُنزَّل الحزمة' + (rows ? ' (' + arNum(rows) + ')' : '') + '</div>'
+        + '<div style="font-size:12px;font-weight:700;opacity:.85;margin-top:3px;">ما تراه الآن ' + arNum(live) + ' سؤالًا مؤقّتًا حتى تُنزَّل الحزمة' + (rows ? ' (' + arNum(rows) + ')' : '') + '</div>'
         + '<button id="packBarBtn" type="button" style="margin-top:8px;width:100%;background:var(--green-900);color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:900;font-size:13px;cursor:pointer;">' + (busy ? '⏳ جارٍ التنزيل… ' + (R.pct ? R.pct() + '٪' : '') : '⬇️ تحميل') + '</button>'
         + '</div>';
     } catch (e) { return ''; }
@@ -1331,7 +1331,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ١٦٦: البطاقةُ تعرضُ المتبقّيَّ لا حجمَ البنك — وكانت «(٥٨)» ثابتةً لا تدلُّ على انتهاءِ قسم */
       var rem = n;
       try { if (window.FaseehSeen && FaseehSeen.sectionRemaining) rem = FaseehSeen.sectionRemaining(k); } catch (eR) {}
-      var doneTag = (n > 0 && rem === 0) ? ' <span style="font-size:11px;font-weight:900;color:#0f5132;background:#D8F0E2;border-radius:8px;padding:1px 7px;margin-inline-start:4px;">✓ منتهٍ</span>' : '';
+      var doneTag = (n > 0 && rem === 0) ? ' <span style="font-size:12px;font-weight:900;color:#0f5132;background:#D8F0E2;border-radius:8px;padding:1px 7px;margin-inline-start:4px;">✓ منتهٍ</span>' : '';
       return '<button class="g-game-card theme-emerald" data-gid="' + k + '">' + '<div class="g-card-head"><div class="g-card-titles">' + '<span class="g-card-sci">' + m.icon + ' ' + esc(m.science) + '</span>' + '<h3>' + esc(m.title) + ' (' + ar(rem) + ')' + doneTag + '</h3>' + '</div><span class="g-play-arrow"></span></div>' + '<p class="g-card-desc">' + esc(m.desc) + '</p></button>';
     }).join('');
     root.innerHTML = '<div class="g-lobby">' + '<div class="g-lobby-head" style="margin-bottom:10px;">' + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' + '<h2 style="margin:0;font-size:17px;">🧸 ألعابُ الأطفال</h2>' + '<span class="g-pill flame" title="أفضل سلسلة أيام">🔥 ' + ar(bestStreakVal()) + '</span>' + '</div>' + '<p style="margin:4px 0 0;font-size:12px;">' + ar(total) + ' سؤالًا من بنكِ الأطفالِ — من ٩ إلى ١٢ سنة — كلُّ سؤالٍ من قسمِه</p>' + '</div>' + (banner || '') + '<div class="g-games-grid">' + cards + '</div>' + (total === 0 ? '<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:10px 12px;margin-top:9px;font-size:12px;font-weight:700;">📦 حزمتُك محذوفةٌ أو لم تُجهَّزْ بعد — أعِدْ تحميلَها لتبدأ. <button id="kidRetryBtn" style="margin-top:8px;display:block;width:100%;padding:9px;border-radius:10px;border:none;background:#0f5132;color:#fff;font-family:inherit;font-weight:800;">🔄 أعدِ المحاولة</button></div>' : '') + '</div>';
@@ -1373,7 +1373,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* حالةُ «لا بنكٍ بعدُ»: شاشةُ انتظارٍ بزرِّ إعادةِ المحاولةِ — وأثناءِ فكِّ الضغطِ أولَ تشغيلٍ نسبةٌ حيةٌ */
       var Rp0 = window.FaseehBankRemote;
       var busy = Rp0 && (Rp0.state() === 'decompress' || Rp0.state() === 'reading' || Rp0.state() === 'parsing');
-      var waitLine = busy ? '<div style="font-size:11.5px;font-weight:700;margin-top:6px;">جارٍ تجهيزُ البنكِ الكاملِ من أصولِ التطبيقِ… <span id="bankPctTxt">' + Rp0.pct() + '٪</span></div>' : '<div style="font-size:11.5px;font-weight:700;margin-top:6px;">البنكُ الكاملُ يُجهَّزُ من أصولِ التطبيقِ — أو أعدِ المحاولةَ الآنَ</div>';
+      var waitLine = busy ? '<div style="font-size:12px;font-weight:700;margin-top:6px;">جارٍ تجهيزُ البنكِ الكاملِ من أصولِ التطبيقِ… <span id="bankPctTxt">' + Rp0.pct() + '٪</span></div>' : '<div style="font-size:12px;font-weight:700;margin-top:6px;">البنكُ الكاملُ يُجهَّزُ من أصولِ التطبيقِ — أو أعدِ المحاولةَ الآنَ</div>';
       root.innerHTML = '<div class="g-bank-wait" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:14px;padding:18px 14px;text-align:center;font-weight:800;color:var(--green-900);font-size:15px;">⏳ بانتظارِ بنكِ الأسئلةِ' + waitLine + '<button id="bankRetryBtn" type="button" style="margin-top:10px;background:var(--green-900);color:#fff;border:none;border-radius:10px;padding:8px 18px;font-weight:800;font-size:13px;cursor:pointer;">أعدِ المحاولةَ</button></div>';
       var rbt0 = root.querySelector('#bankRetryBtn');
       if (rbt0) rbt0.addEventListener('click', function () {
@@ -1385,8 +1385,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     /* شريطُ حالةِ البنكِ الكاملِ: تنزيلٌ بتقدُّمٍ / تجهيزٌ / خطأٌ بإعادةِ المحاولةِ / جاهزٌ بالعدِّ الكاملِ */
     var BRs = window.FaseehBankRemote;
     /* شارةُ العملِ بالنسخةِ المصغَّرةِ حينَ لا تكونُ الأقسامُ الكاملةُ جاهزةً بعد */
-    var miniBanner = _noSections && _hasEmergency ? '<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:11.5px;font-weight:800;color:var(--green-900);">🛡️ تعملُ الآنَ بنسخةٍ مصغَّرةٍ مضمَّنة (١٤٧٧ سؤالًا) بلا اتصال — والبنكُ الكاملُ يُنزَّلُ في الخلفيّة.</div>' : '';
-    var bankBanner = !BRs ? '' : BRs.state() === 'idle' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ تجهيزُ البنكِ الكاملِ…</div>' : BRs.state() === 'decompress' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ جارٍ تجهيزُ البنكِ الكاملِ من الأصولِ… <span id="bankPctTxt">' + arNum(BRs.pct()) + '٪</span></div>' : BRs.state() === 'gunzip' || BRs.state() === 'reading' || BRs.state() === 'parsing' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ تجهيزُ البنكِ الكاملِ (فكُّ الضغطِ والقراءةُ)…</div>' : BRs.state() === 'error' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">' + (BRs.errorText ? BRs.errorText(BRs.error()) : 'تعذّر تحميل بنك الأسئلة. أعِدِ المحاولة.') + ' <button id="bankRetryBtn" type="button" style="background:var(--green-900);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-weight:800;font-size:11px;cursor:pointer;">أعدِ المحاولةَ</button></div>' : BRs.ready() ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">✓ البنكُ الكاملُ مُحمَّلٌ (' + arNum(FaseehSections.total()) + ' سؤالًا)</div>' : '';
+    var miniBanner = _noSections && _hasEmergency ? '<div style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">🛡️ تعملُ الآنَ بنسخةٍ مصغَّرةٍ مضمَّنة (١٤٧٧ سؤالًا) بلا اتصال — والبنكُ الكاملُ يُنزَّلُ في الخلفيّة.</div>' : '';
+    var bankBanner = !BRs ? '' : BRs.state() === 'idle' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ تجهيزُ البنكِ الكاملِ…</div>' : BRs.state() === 'decompress' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ جارٍ تجهيزُ البنكِ الكاملِ من الأصولِ… <span id="bankPctTxt">' + arNum(BRs.pct()) + '٪</span></div>' : BRs.state() === 'gunzip' || BRs.state() === 'reading' || BRs.state() === 'parsing' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">⏳ تجهيزُ البنكِ الكاملِ (فكُّ الضغطِ والقراءةُ)…</div>' : BRs.state() === 'error' ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">' + (BRs.errorText ? BRs.errorText(BRs.error()) : 'تعذّر تحميل بنك الأسئلة. أعِدِ المحاولة.') + ' <button id="bankRetryBtn" type="button" style="background:var(--green-900);color:#fff;border:none;border-radius:8px;padding:5px 12px;font-weight:800;font-size:12px;cursor:pointer;">أعدِ المحاولةَ</button></div>' : BRs.ready() ? '<div id="bankBanner" style="background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);">✓ البنكُ الكاملُ مُحمَّلٌ (' + arNum(FaseehSections.total()) + ' سؤالًا)</div>' : '';
     /* ١٤٣: على مستوى الأطفالِ لا ألعابَ للكبارِ ولا بنكَهم */
     if (isKidsLevel()) {
       renderKidsLobby(root, bankBanner);
@@ -1422,7 +1422,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (_poolOf(gm) <= 0) return false;
       return gState.catFilter === 'all' || gm.id === gState.catFilter || gm.scienceKey === gState.catFilter || gm.scienceKey === 'all';
     });
-    root.innerHTML = "\n      <!-- \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0642\u0627\u0645 \u0627\u0644\u0639\u0644\u0645\u064A \u0627\u0644\u0645\u0632\u0648\u0651\u062F\u0629 \u0628\u0644\u0648\u062D\u0629 \u062F\u0627\u0631 \u0627\u0644\u062D\u0643\u0645\u0629 -->\n      <div class=\"g-rank-banner\" onclick=\"try{FaseehRank.open()}catch(e){}\" style=\"cursor:pointer;background-image:linear-gradient(140deg,rgba(8,40,29,.92),rgba(16,66,48,.88)), url('img/feature-banner.jpg'); background-size:cover; background-position:center;\">\n        <div class=\"g-rank-top\">\n          <div class=\"g-rank-emblem\">".concat(rk.current.icon, "</div>\n          <div class=\"g-rank-info\">\n            <div class=\"g-rank-sub\">\u0645\u064E\u0642\u064E\u0627\u0645\u064F\u0643\u064E \u0627\u0644\u0639\u0650\u0644\u0652\u0645\u0650\u064A\u064F\u0651 \u2022 \u0662\u0664 \u0645\u0642\u0627\u0645\u064B\u0627 \u0648\u0645\u0642\u0627\u0645\u064F\u0643\u064E \u0627\u0644\u062D\u0627\u0644\u064A\u064F\u0651</div>\n            <div class=\"g-rank-title\">").concat(esc(rk.current.title), "</div>\n          </div>\n          <div class=\"g-currencies\">\n            <span class=\"g-pill gold\">\uD83E\uDE99 ").concat(arNum(gState.dirhams), "</span>\n            <span class=\"g-pill flame\">\uD83D\uDD25 ").concat(arNum(bestStreakVal()), "</span>\n          </div>\n        </div>\n        <div class=\"g-xp-track\"><div class=\"g-xp-fill\" style=\"width:").concat(arNum(rk.pct), "%\"></div></div>\n        <div class=\"g-xp-meta\">\n          <span>\u2728 ").concat(arNum(gState.xp), " \u0646\u0642\u0637\u0629 \u0628\u064A\u0627\u0646 ").concat(gState.blitzBest ? "\u2022 \u26A1 \u0631\u0642\u0645 \u0627\u0644\u0628\u0631\u0642: ".concat(arNum(gState.blitzBest)) : '', "</span>\n          <span>").concat(rk.next ? ("\u2066" + arNum(Math.max(0, gState.correct - rk.current.min)) + "\u2069 من \u2066" + arNum(rk.next.min - rk.current.min) + "\u2069 إلى " + esc(rk.next.title)) : 'بلغتَ أحسنَ القول 🏆', "</span>\n        </div>\n\n        <div class=\"g-sciences-strip\" style=\"grid-template-columns:repeat(4,1fr);\">\n          <div class=\"g-sci-pill\"><span>\uD83D\uDCDC \u0627\u0644\u0623\u0635\u0648\u0644</span><strong>").concat(arNum(uPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\u2696\uFE0F \u0627\u0644\u0646\u062D\u0648</span><strong>").concat(arNum(nPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\u2692\uFE0F \u0627\u0644\u0635\u0631\u0641</span><strong>").concat(arNum(sPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\uD83D\uDC8E \u0627\u0644\u0628\u0644\u0627\u063A\u0629</span><strong>").concat(arNum(bPct), "%</strong></div>\n        </div>\n      </div>\n\n      ").concat(customCount ? "<div style=\"background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:11.5px;font-weight:800;color:var(--green-900);\">\u2728 \u062A\u0645 \u062F\u0645\u062C <b>".concat(customCount, "</b> \u062A\u062D\u062F\u0651\u064A\u0627\u062A \u0633\u062D\u0627\u0628\u064A\u0629 \u0645\u0648\u0644\u064E\u0651\u062F\u0629 \u062E\u0635\u064A\u0635\u064B\u0627 \u0644\u062A\u0648\u062C\u0651\u0647\u0627\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628!</div>") : '', "\n\n      ").concat(miniBanner, "\n      ").concat(bankBanner, "\n      ").concat(packBarHTML(), "\n      <!-- \u062A\u0635\u0641\u064A\u0629 \u062D\u0633\u0628 \u0627\u0644\u0639\u0644\u0645 \u2014 \u062A\u062A\u0648\u0644\u064E\u0651\u062F\u064F \u0645\u0646 \u0627\u0644\u0628\u0646\u0643\u0650 \u0646\u0641\u0633\u0650\u0647\u0650 (\xA7\u0665): \u0643\u0627\u0631\u062A\u064C \u0644\u0643\u0644\u0650\u0651 \u0642\u0633\u0645\u064D \u0644\u0647\u064F \u0635\u0641\u0648\u0641\u064C\u060C \u0628\u0627\u0644\u0627\u0633\u0645\u0650 \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0650\u060C \u0648\u0644\u0627 \u064A\u064F\u062E\u0641\u0649 \u0642\u0633\u0645\u064C \u0644\u0623\u0646\u064E\u0651 \u0644\u0639\u0628\u0629\u064B \u0644\u0645 \u062A\u064F\u0639\u0644\u0650\u0646\u0652 \u0639\u0644\u0645\u064E\u0647\u064F -->\n      <div class=\"g-tier-bar\" style=\"grid-template-columns:repeat(auto-fit,minmax(88px,1fr));margin-bottom:7px;\">\n        ").concat((window.FaseehSections ? window.FaseehSections.chips(PLAYABLE) : [{
+    root.innerHTML = "\n      <!-- \u0628\u0637\u0627\u0642\u0629 \u0627\u0644\u0645\u0642\u0627\u0645 \u0627\u0644\u0639\u0644\u0645\u064A \u0627\u0644\u0645\u0632\u0648\u0651\u062F\u0629 \u0628\u0644\u0648\u062D\u0629 \u062F\u0627\u0631 \u0627\u0644\u062D\u0643\u0645\u0629 -->\n      <div class=\"g-rank-banner\" onclick=\"try{FaseehRank.open()}catch(e){}\" style=\"cursor:pointer;background-image:linear-gradient(140deg,rgba(8,40,29,.92),rgba(16,66,48,.88)), url('img/feature-banner.jpg'); background-size:cover; background-position:center;\">\n        <div class=\"g-rank-top\">\n          <div class=\"g-rank-emblem\">".concat(rk.current.icon, "</div>\n          <div class=\"g-rank-info\">\n            <div class=\"g-rank-sub\">\u0645\u064E\u0642\u064E\u0627\u0645\u064F\u0643\u064E \u0627\u0644\u0639\u0650\u0644\u0652\u0645\u0650\u064A\u064F\u0651 \u2022 \u0662\u0664 \u0645\u0642\u0627\u0645\u064B\u0627 \u0648\u0645\u0642\u0627\u0645\u064F\u0643\u064E \u0627\u0644\u062D\u0627\u0644\u064A\u064F\u0651</div>\n            <div class=\"g-rank-title\">").concat(esc(rk.current.title), "</div>\n          </div>\n          <div class=\"g-currencies\">\n            <span class=\"g-pill gold\">\uD83E\uDE99 ").concat(arNum(gState.dirhams), "</span>\n            <span class=\"g-pill flame\">\uD83D\uDD25 ").concat(arNum(bestStreakVal()), "</span>\n          </div>\n        </div>\n        <div class=\"g-xp-track\"><div class=\"g-xp-fill\" style=\"width:").concat(arNum(rk.pct), "%\"></div></div>\n        <div class=\"g-xp-meta\">\n          <span>\u2728 ").concat(arNum(gState.xp), " \u0646\u0642\u0637\u0629 \u0628\u064A\u0627\u0646 ").concat(gState.blitzBest ? "\u2022 \u26A1 \u0631\u0642\u0645 \u0627\u0644\u0628\u0631\u0642: ".concat(arNum(gState.blitzBest)) : '', "</span>\n          <span>").concat(rk.next ? ("\u2066" + arNum(Math.max(0, gState.correct - rk.current.min)) + "\u2069 من \u2066" + arNum(rk.next.min - rk.current.min) + "\u2069 إلى " + esc(rk.next.title)) : 'بلغتَ أحسنَ القول 🏆', "</span>\n        </div>\n\n        <div class=\"g-sciences-strip\" style=\"grid-template-columns:repeat(4,1fr);\">\n          <div class=\"g-sci-pill\"><span>\uD83D\uDCDC \u0627\u0644\u0623\u0635\u0648\u0644</span><strong>").concat(arNum(uPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\u2696\uFE0F \u0627\u0644\u0646\u062D\u0648</span><strong>").concat(arNum(nPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\u2692\uFE0F \u0627\u0644\u0635\u0631\u0641</span><strong>").concat(arNum(sPct), "%</strong></div>\n          <div class=\"g-sci-pill\"><span>\uD83D\uDC8E \u0627\u0644\u0628\u0644\u0627\u063A\u0629</span><strong>").concat(arNum(bPct), "%</strong></div>\n        </div>\n      </div>\n\n      ").concat(customCount ? "<div style=\"background:var(--gold-bg);border:1px solid var(--gold);border-radius:12px;padding:7px 11px;margin-bottom:9px;font-size:12px;font-weight:800;color:var(--green-900);\">\u2728 \u062A\u0645 \u062F\u0645\u062C <b>".concat(customCount, "</b> \u062A\u062D\u062F\u0651\u064A\u0627\u062A \u0633\u062D\u0627\u0628\u064A\u0629 \u0645\u0648\u0644\u064E\u0651\u062F\u0629 \u062E\u0635\u064A\u0635\u064B\u0627 \u0644\u062A\u0648\u062C\u0651\u0647\u0627\u062A\u0643 \u062F\u0627\u062E\u0644 \u0627\u0644\u0623\u0644\u0639\u0627\u0628!</div>") : '', "\n\n      ").concat(miniBanner, "\n      ").concat(bankBanner, "\n      ").concat(packBarHTML(), "\n      <!-- \u062A\u0635\u0641\u064A\u0629 \u062D\u0633\u0628 \u0627\u0644\u0639\u0644\u0645 \u2014 \u062A\u062A\u0648\u0644\u064E\u0651\u062F\u064F \u0645\u0646 \u0627\u0644\u0628\u0646\u0643\u0650 \u0646\u0641\u0633\u0650\u0647\u0650 (\xA7\u0665): \u0643\u0627\u0631\u062A\u064C \u0644\u0643\u0644\u0650\u0651 \u0642\u0633\u0645\u064D \u0644\u0647\u064F \u0635\u0641\u0648\u0641\u064C\u060C \u0628\u0627\u0644\u0627\u0633\u0645\u0650 \u0648\u0627\u0644\u0645\u062C\u0645\u0648\u0639\u0650\u060C \u0648\u0644\u0627 \u064A\u064F\u062E\u0641\u0649 \u0642\u0633\u0645\u064C \u0644\u0623\u0646\u064E\u0651 \u0644\u0639\u0628\u0629\u064B \u0644\u0645 \u062A\u064F\u0639\u0644\u0650\u0646\u0652 \u0639\u0644\u0645\u064E\u0647\u064F -->\n      <div class=\"g-tier-bar\" style=\"grid-template-columns:repeat(auto-fit,minmax(88px,1fr));margin-bottom:7px;\">\n        ").concat((window.FaseehSections ? window.FaseehSections.chips(PLAYABLE) : [{
       v: 'all',
       l: 'الكل (' + arNum(PLAYABLE.length) + ')'
     }, {
@@ -1465,6 +1465,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       });
     });
     try { _lastLobbyCards = root.querySelectorAll('.g-game-card').length; } catch (e) {}
+    /* ٢٨١: بعدَ رسمِ اللوبي يُحدَّثُ رقمُ الألعابِ في الهيرو و«عن التطبيق» من العددِ الفعليّ */
+    try { window.dispatchEvent(new CustomEvent('faseeh:games-rendered', { detail: { count: _lastLobbyCards } })); } catch (e) {}
     var pbb = root.querySelector('#packBarBtn');
     if (pbb) pbb.onclick = function () {
       try { if (window.FaseehBankRemote && FaseehBankRemote.download) { pbb.textContent = '⏳ جارٍ التنزيل…'; FaseehBankRemote.download(); } } catch (e) {}
@@ -1719,7 +1721,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var itemIsCorrect = item.isCorrect !== undefined ? !!item.isCorrect : item.answer === 'صحيح' ? true : item.answer === 'خطأ' ? false : typeof item.answer === 'number' ? item.answer === 0 : false;
       var itemNote = item.note || item.explain || '';
       var mult = Math.min(5, 1 + Math.floor(session.combo / 2));
-      root.innerHTML = "\n        <div class=\"g-arena-wrap theme-crimson\">\n          <div class=\"g-arena-top\">\n            <button class=\"g-exit-btn\" id=\"gExitBlitz\">\u2715 \u062E\u0631\u0648\u062C</button>\n            <div class=\"g-arena-progress\">\u26A1 \u0633\u0628\u0627\u0642\u064F \u0627\u0644\u0628\u0631\u0642 \u2022 \xD7".concat((window.arNum ? arNum(mult) : mult), " \u0645\u0636\u0627\u0639\u0641</div>\n            <div class=\"g-arena-stats\">\n              <span class=\"g-combo-badge hot\">\u23F1\uFE0F <b id=\"blitzSec\">").concat(arNum(session.timeLeft), "</b>\u062B</span>\n              <span class=\"g-score-badge\">\u2728 ").concat(arNum(session.score), "</span>\n            </div>\n          </div>\n          <div class=\"g-timer-row\">\n            <div class=\"g-timer-bar\"><div class=\"g-timer-fill\" id=\"blitzBar\" style=\"width:").concat(Math.round(session.timeLeft / 60 * 100), "%\"></div></div>\n          </div>\n          ").concat(lastFeedback ? "<div style=\"font-size:12px;font-weight:800;padding:7px 10px;border-radius:10px;margin-bottom:9px;background:".concat(lastFeedback.ok ? 'var(--correct-bg)' : 'var(--red-bg)', ";color:").concat(lastFeedback.ok ? 'var(--correct)' : 'var(--red)', ";\">").concat(esc(lastFeedback.msg), "</div>") : '', "\n          <div class=\"g-mihrab-verse\" style=\"padding:22px 14px;\">\n            <div style=\"font-size:11px;font-weight:800;color:var(--gold-dark);margin-bottom:6px;\">\u0627\u062D\u0643\u0645\u0652 \u0628\u0623\u0642\u0635\u0649 \u0633\u0631\u0639\u0629: \u0647\u0644 \u0627\u0644\u0639\u0628\u0627\u0631\u0629\u064F \u0623\u0648 \u0627\u0644\u0642\u0627\u0639\u062F\u0629\u064F \u0635\u0648\u0627\u0628\u064C \u0623\u0645 \u0644\u062D\u0646\u061F</div>\n            <div class=\"g-verse-calligraphy\" style=\"font-size:24px;\">").concat(esc(itemText), "</div>\n          </div>\n          <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\">\n            <button class=\"g-confirm-btn ready\" id=\"blitzTrueBtn\" style=\"padding:16px;font-size:15px;\">\u2705 \u0641\u0635\u064A\u062D\u064C \u0635\u0648\u0627\u0628</button>\n            <button class=\"g-confirm-btn\" id=\"blitzFalseBtn\" style=\"padding:16px;font-size:15px;background:linear-gradient(135deg,#dc2626,#991b1b);\">\u274C \u0644\u062D\u0646\u064C / \u062E\u0637\u0623</button>\n          </div>\n        </div>\n      ");
+      root.innerHTML = "\n        <div class=\"g-arena-wrap theme-crimson\">\n          <div class=\"g-arena-top\">\n            <button class=\"g-exit-btn\" id=\"gExitBlitz\">\u2715 \u062E\u0631\u0648\u062C</button>\n            <div class=\"g-arena-progress\">\u26A1 \u0633\u0628\u0627\u0642\u064F \u0627\u0644\u0628\u0631\u0642 \u2022 \xD7".concat((window.arNum ? arNum(mult) : mult), " \u0645\u0636\u0627\u0639\u0641</div>\n            <div class=\"g-arena-stats\">\n              <span class=\"g-combo-badge hot\">\u23F1\uFE0F <b id=\"blitzSec\">").concat(arNum(session.timeLeft), "</b>\u062B</span>\n              <span class=\"g-score-badge\">\u2728 ").concat(arNum(session.score), "</span>\n            </div>\n          </div>\n          <div class=\"g-timer-row\">\n            <div class=\"g-timer-bar\"><div class=\"g-timer-fill\" id=\"blitzBar\" style=\"width:").concat(Math.round(session.timeLeft / 60 * 100), "%\"></div></div>\n          </div>\n          ").concat(lastFeedback ? "<div style=\"font-size:12px;font-weight:800;padding:7px 10px;border-radius:10px;margin-bottom:9px;background:".concat(lastFeedback.ok ? 'var(--correct-bg)' : 'var(--red-bg)', ";color:").concat(lastFeedback.ok ? 'var(--correct)' : 'var(--red)', ";\">").concat(esc(lastFeedback.msg), "</div>") : '', "\n          <div class=\"g-mihrab-verse\" style=\"padding:22px 14px;\">\n            <div style=\"font-size:12px;font-weight:800;color:var(--gold-dark);margin-bottom:6px;\">\u0627\u062D\u0643\u0645\u0652 \u0628\u0623\u0642\u0635\u0649 \u0633\u0631\u0639\u0629: \u0647\u0644 \u0627\u0644\u0639\u0628\u0627\u0631\u0629\u064F \u0623\u0648 \u0627\u0644\u0642\u0627\u0639\u062F\u0629\u064F \u0635\u0648\u0627\u0628\u064C \u0623\u0645 \u0644\u062D\u0646\u061F</div>\n            <div class=\"g-verse-calligraphy\" style=\"font-size:24px;\">").concat(esc(itemText), "</div>\n          </div>\n          <div style=\"display:grid;grid-template-columns:1fr 1fr;gap:10px;\">\n            <button class=\"g-confirm-btn ready\" id=\"blitzTrueBtn\" style=\"padding:16px;font-size:15px;\">\u2705 \u0641\u0635\u064A\u062D\u064C \u0635\u0648\u0627\u0628</button>\n            <button class=\"g-confirm-btn\" id=\"blitzFalseBtn\" style=\"padding:16px;font-size:15px;background:linear-gradient(135deg,#dc2626,#991b1b);\">\u274C \u0644\u062D\u0646\u064C / \u062E\u0637\u0623</button>\n          </div>\n        </div>\n      ");
       document.getElementById('gExitBlitz').addEventListener('click', function () {
         /* ١٢٢: لا خروجَ صامتٌ من منتصفِ جولةٍ فيها تقدُّم */
         var played = (session.answered || 0) > 0 || (session.score || 0) > 0;
@@ -2666,12 +2668,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var btn = document.createElement('button');
     btn.id = 'gReportFloat';
     btn.dataset.qid = String(q.id);
-    btn.title = 'أبلغ عن خطأ في السؤال';
+    btn.title = 'أبلِغْ عن خطأ في السؤال';
     /* ٦٫٠٢ (مراجعةُ ١٧ ديسمبر): الزرُّ العائمُ «أبلغ عن خطأ» كان حبّةً بيضاءَ في الوضعِ الليليّ */
     /* ١٫٢٠: الألوانُ أصنافٌ لا قيمٌ محسوبةٌ هنا — فتبدّلُ مع الوضعِ بعدَ فتحِ الشاشة */
     btn.classList.add('rep-btn');
-    btn.style.cssText = 'position:fixed;inset-inline-end:10px;bottom:132px;z-index:40;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:11.5px;' + 'font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.10);cursor:pointer;';
-    btn.textContent = '⚑ أبلغ عن خطأ';
+    btn.style.cssText = 'position:fixed;inset-inline-end:10px;bottom:132px;z-index:40;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;' + 'font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.10);cursor:pointer;';
+    btn.textContent = '⚑ أبلِغْ عن خطأ';
     btn.addEventListener('click', function () {
       var cur = currentQuestion() || q;
       if (!window.FaseehReport) return;
@@ -2690,7 +2692,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (arenaTop) {
       /* ٦٫٠٣٫١٢: كانَ الزرُّ عائمًا فيغطّي أوّلَ بطاقةِ مساعدةٍ أسفلَ السؤال — صارَ في ترويسةِ الميدان */
       btn.classList.add('rep-inline');
-      btn.style.cssText = 'position:static;flex:0 0 auto;margin-inline-start:auto;padding:5px 9px;border-radius:11px;' + 'font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;';
+      btn.style.cssText = 'position:static;flex:0 0 auto;margin-inline-start:auto;padding:5px 9px;border-radius:11px;' + 'font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;';
       arenaTop.appendChild(btn);
     } else {
       document.body.appendChild(btn);
@@ -2707,7 +2709,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       btn.disabled = true;
       btn.classList.add('rep-sent');
     } else {
-      btn.textContent = '⚑ أبلغ عن خطأ';
+      btn.textContent = '⚑ أبلِغْ عن خطأ';
       btn.disabled = false;
       btn.classList.remove('rep-sent');
     }
@@ -2739,6 +2741,26 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     renderLobby: renderLobby,
     startGame: startGame,
     gameCount: function gameCount() {
+      /* ٢٨١ (إصلاح): رقمٌ واحدٌ يطابقُ ما يراه المستخدمُ في اللوبي. كانَ يُرجِعُ تعريفاتِ
+         الألعابِ (٣٥) بينما اللوبي يعرضُ ٣٠ لأنّ خمسًا مجمّعتُها صفرٌ في المستوى الحالي. */
+      try {
+        if (typeof _lastLobbyCards === 'number' && _lastLobbyCards > 0) return _lastLobbyCards;
+        /* _poolOf معرَّفةٌ داخلَ رسمِ اللوبي وحدَه — لا تُرى من هنا، وكان نداؤها يرمي
+           فيسقطُ الرقمُ إلى ٣٥. تُحسَبُ المجمّعةُ هنا بالمنطقِ نفسِه. */
+        var FQF = window.FaseehQuestionFactory;
+        var _n = playableMeta().filter(function (gm) {
+          try {
+            if (gm.scienceKey === 'all') {
+              var B = window.FaseehImportedBank || {};
+              var tot = 0;
+              Object.keys(B).forEach(function (x) { tot += (B[x] || []).length; });
+              return tot > 0;
+            }
+            return (!FQF || !FQF.countPool) ? true : FQF.countPool(gm.scienceKey) > 0;
+          } catch (e) { return true; }
+        }).length;
+        if (_n > 0) return _n;
+      } catch (e) {}
       return playableMeta().length;
     },
     visibleIds: function visibleIds() {
@@ -2771,4 +2793,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     exitToLobby: renderLobby,
     Audio: FaseehAudio
   };
+})();
+/* ٢٨١: حلقةُ آخرِ ٢٠ خطأً في الوحدةِ الحرجةِ هذه — تُعرَضُ في شاشةِ التشخيصِ وتُرسَلُ مع بلاغِ الخطأ.
+   لا تُخزَّنُ على القرصِ ولا تُرسَلُ وحدَها، ولا تُغيّرُ سلوكَ أيِّ catch. */
+(function () {
+  try {
+    window.FASEEH_ERRORS = window.FASEEH_ERRORS || [];
+    if (!window.faseehLogError) window.faseehLogError = function (mod, at, e) {
+      try {
+        window.FASEEH_ERRORS.push({ t: Date.now(), mod: mod, at: at, msg: String((e && e.message) || e).slice(0, 200) });
+        if (window.FASEEH_ERRORS.length > 20) window.FASEEH_ERRORS.shift();
+      } catch (_) {}
+    };
+  } catch (e) {}
 })();
