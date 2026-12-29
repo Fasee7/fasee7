@@ -328,7 +328,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       /* ١٦١: البنكُ الطارئُ يُدمَجُ مع الحزمةِ (مفاتيحُ ليست في الحزمةِ تبقى)،
          فالعدُّ يُعادُ من الصفرِ بعدَ السكبِ لا قبلَه */
       try { if (window.FaseehSections && FaseehSections.recount) FaseehSections.recount(); } catch (eR) {}
-      if (r && r.ok) console.log('[FaseehBankLoader] صفوفُ البنكِ المحمَّلةُ: ' + r.added + ' / التراكميُّ ' + _stats.rows + ' / الأقسامُ ' + Object.keys(_stats.sections).length);
+      if (r && r.ok && window.FASEEH_DEBUG_BANK) console.log('[FaseehBankLoader] صفوفُ البنكِ المحمَّلةُ: ' + r.added + ' / التراكميُّ ' + _stats.rows + ' / الأقسامُ ' + Object.keys(_stats.sections).length);
       return r;
     } catch (e) {
       return {
