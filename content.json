@@ -1,36 +1,43 @@
 {
  "schema": 1,
- "content_version": "2026-12-28",
- "published_at": "2026-12-28T01:31:27+02:00",
+ "content_version": "2026-12-29",
+ "published_at": "2026-12-29T13:11:20+02:00",
  "min_days_between": 5,
  "packs": [
   {
+   "id": "أطفال",
+   "file": "banks/bank-kids.json.gz",
+   "rows": 704,
+   "bytes": 78675,
+   "md5": "5ef93a345ddba44fb6f42e51594f6f98"
+  },
+  {
    "id": "ناشئ",
-   "file": "banks/bank-nashia.json.gz",
-   "rows": 4750,
-   "bytes": 918814,
-   "md5": "5235772b83877313a3e73fc308ea651a"
+   "file": "banks/bank-nashia-19c3fc0b.json.gz",
+   "rows": 4801,
+   "bytes": 874260,
+   "md5": "71b6c6d033bdc4ff0bfb4d6c215cd46e"
   },
   {
    "id": "شباب",
-   "file": "banks/bank-shabab.json.gz",
-   "rows": 25132,
-   "bytes": 5082113,
-   "md5": "863c1df6cbe8ab62a0a6fd697f4f5c10"
+   "file": "banks/bank-shabab-ae2dd88d.json.gz",
+   "rows": 25191,
+   "bytes": 4568465,
+   "md5": "374b77ec224adac12e5ccd8aab1d0117"
   },
   {
    "id": "محب",
-   "file": "banks/bank-muhibu.json.gz",
-   "rows": 34972,
-   "bytes": 7333761,
-   "md5": "c7718ccbe02c5c25447831df2af1ed44"
+   "file": "banks/bank-muhibu-b2a43fe4.json.gz",
+   "rows": 35058,
+   "bytes": 7188114,
+   "md5": "5d088c9a2e2f578a6c05a0f0555086a0"
   },
   {
    "id": "متخصص",
-   "file": "banks/bank-mutakhasis.json.gz",
-   "rows": 22221,
-   "bytes": 4918098,
-   "md5": "539b8562ed400dd495cb08f3fba73115"
+   "file": "banks/bank-mutakhasis-c3916c7d.json.gz",
+   "rows": 22300,
+   "bytes": 4629279,
+   "md5": "1fa4c7c2184f97e678db74a083f622e2"
   }
  ],
  "stories": {}
