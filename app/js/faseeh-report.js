@@ -168,6 +168,7 @@
     var rel = 'reports603/' + iid + '/items/' + rid;
     var url = base + '/reports603/' + encodeURIComponent(iid) + '/items?documentId=' + rid;
     var fields = {
+      /* القيمةُ هنا **معرّفُ السؤالِ** لا نصُّه؛ اسمُ الحقلِ بقي `question` لأنّ قارئَ الإحصاءِ يعتمدُه. */
       question: {
         stringValue: String(report.question || '').slice(0, 96)
       },
@@ -239,7 +240,7 @@
     var typeRows = TYPES.map(function (t) {
       return '<label style="display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid #EEF1EF;cursor:pointer;">' + '<input type="radio" name="rType" value="' + t.id + '" style="width:17px;height:17px;accent-color:#1B5E20;">' + '<span style="font-size:13.5px;">' + t.label + '</span></label>';
     }).join('');
-    ov.innerHTML = '<div class="v5-sheet" style="max-width:440px;">' + '<button class="v5-close">✕</button>' + '<h2 style="margin:0 0 6px;">⚑ الإبلاغُ عن خطأٍ في السؤال</h2>' + '<p class="sub" style="margin:0 0 8px;">يُرسل البلاغ معرّف السؤال ونوع الخطأ فقط، بلا اسم أو بريد.</p>' + '<div id="rTypes">' + typeRows + '</div>' + '<div style="display:flex;gap:8px;margin-top:10px;">' + '<button class="v5-btn green" id="rSend" style="flex:1;">إرسال</button>' + '<button class="v5-btn gold" id="rCancel" style="flex:1;">إلغاء</button>' + '</div>' + '<div id="rState" role="status" aria-live="polite" style="font-size:12px;color:#5A6A60;margin-top:8px;"></div>' + '</div>';
+    ov.innerHTML = '<div class="v5-sheet" style="max-width:440px;">' + '<button class="v5-close">✕</button>' + '<h2 style="margin:0 0 6px;">⚑ الإبلاغُ عن خطأٍ في السؤال</h2>' + '<p class="sub" style="margin:0 0 8px;">يُرسَلُ البلاغُ بمعرّفِ السؤالِ ونوعِ الخطأِ وملاحظتِك، ومعرّفُ حسابِك إن سجلتَ الدخول؛ بلا اسمٍ ولا بريد.</p>' + '<div id="rTypes">' + typeRows + '</div>' + '<label style="display:block;margin:10px 0 2px;font-size:12.5px;font-weight:800;">ملاحظة (اختياري)</label>' + '<textarea id="rNote" maxlength="500" rows="3" style="width:100%;box-sizing:border-box;padding:9px;border-radius:10px;border:1.5px solid var(--line,#D8DCDF);font-family:inherit;font-size:13px;resize:vertical;" placeholder="ما الخطأُ في السؤال؟ (٥٠٠ حرفٍ كحدٍّ أقصى)"></textarea>' + '<div style="display:flex;gap:8px;margin-top:10px;">' + '<button class="v5-btn green" id="rSend" style="flex:1;">إرسال</button>' + '<button class="v5-btn gold" id="rCancel" style="flex:1;">إلغاء</button>' + '</div>' + '<div id="rState" role="status" aria-live="polite" style="font-size:12px;color:#5A6A60;margin-top:8px;"></div>' + '</div>';
     document.body.appendChild(ov);
     function close() {
       try {
@@ -263,7 +264,7 @@
       var report = {
         question: ctx.id,
         type: picked.value,
-        note: '',
+        note: (function () { try { var n = ov.querySelector('#rNote'); return n ? String(n.value || '').trim().slice(0, 500) : ''; } catch (e) { return ''; } })(),
         appVersion: appVer()
       };
       var go = function go() {
@@ -339,11 +340,21 @@
   }
   /* تفريغُ الطابورِ عندَ الفتحِ وعندَ عودةِ الشبكة */
   try {
-    var _tryFlush = function () { try { flush(); } catch (e) {} };
+    /* ٢٨١: لا إرسالَ في الخلفية — يُؤجَّلُ إلى الظهور */
+    var _tryFlush = function () { try { if (document.hidden) return; flush(); } catch (e) {} };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _tryFlush);
     else setTimeout(_tryFlush, 1200);
     window.addEventListener('online', _tryFlush);
-    setInterval(_tryFlush, 120000);
+    /* ٢٨١r: إيقافٌ صريحٌ للتفريغِ الدوريّ في الخلفيةِ وإعادتُه عندَ الظهور */
+    var _flushTimer = setInterval(_tryFlush, 120000);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (_flushTimer) { clearInterval(_flushTimer); _flushTimer = null; }
+      } else if (!_flushTimer) {
+        _flushTimer = setInterval(_tryFlush, 120000);
+        _tryFlush();
+      }
+    });
   } catch (e) {}
   window.FaseehReport = {
     open: open,
