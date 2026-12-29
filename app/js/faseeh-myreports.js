@@ -131,7 +131,7 @@
     ov.className = 'v5-overlay';
     ov.dir = 'rtl';
     var body = rows.length ? rows.map(function (r, i) {
-      return '<button type="button" class="v5-btn ghost mr603-row" data-i="' + i + '" style="display:block;width:100%;text-align:right;margin:6px 0;">' + '<span style="font-size:13.5px;">' + (LABEL[r.type] || 'بلاغ') + '</span>' + '<span style="font-size:11.5px;color:#5A6A60;display:block;">' + arDate(r.at) + '</span></button>';
+      return '<button type="button" class="v5-btn ghost mr603-row" data-i="' + i + '" style="display:block;width:100%;text-align:right;margin:6px 0;">' + '<span style="font-size:13.5px;">' + (LABEL[r.type] || 'بلاغ') + '</span>' + '<span style="font-size:12px;color:#5A6A60;display:block;">' + arDate(r.at) + '</span></button>';
     }).join('') : '<p class="sub">لم تُبلِغ عن سؤالٍ بعد. حين تُبلِغ يظهر البلاغ هنا.</p>';
     ov.innerHTML = '<div class="v5-sheet" style="max-width:440px;">' + '<button class="v5-close">✕</button>' + '<h2 style="margin:0 0 6px;">⚑ بلاغاتي</h2>' + '<div id="mr603list">' + body + '</div>' + '<div id="mr603detail" role="status" aria-live="polite" style="font-size:13px;line-height:1.9;color:#2E3A32;margin-top:8px;"></div>' + '<button class="v5-btn ghost" type="button" id="mr603Close" style="margin-top:8px;">إغلاق</button>' + '</div>';
     document.body.appendChild(ov);
