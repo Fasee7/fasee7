@@ -4,8 +4,8 @@
    "file": "bank-kids.json.gz",
    "rows": 704,
    "sections": 5,
-   "bytes": 81099,
-   "sha256": "87f6e5e530fe6bd86849ea05a2a2cfcd5c25b9e1155bedb730d5a45cd9c3297f"
+   "bytes": 78696,
+   "sha256": "cd096deac55c54f29140677773df1bf6d6a60f2a6e7a4af3e8889d5081eeb0a4"
   },
   {
    "file": "bank-nashia.json.gz",
@@ -76,6 +76,34 @@
    "sections": 32,
    "bytes": 4568760,
    "sha256": "3eca7f8c24bd606c9965111237c78d9f444d2349702c25ce3e1cb5404d1c2ca1"
+  },
+  {
+   "file": "bank-nashia-f211b1d3.json.gz",
+   "rows": 4801,
+   "sections": 33,
+   "bytes": 874265,
+   "sha256": "f211b1d38effd4236c23772caeab64cd0ef0f419f1f4b2b8881f2fe9dcf6354f"
+  },
+  {
+   "file": "bank-shabab-fd00052c.json.gz",
+   "rows": 25191,
+   "sections": 33,
+   "bytes": 4568723,
+   "sha256": "fd00052c355256abf49543b5b9e9a5064f345d01f74982eda4728d56585e8019"
+  },
+  {
+   "file": "bank-muhibu-a1636eff.json.gz",
+   "rows": 35058,
+   "sections": 38,
+   "bytes": 7188613,
+   "sha256": "a1636eff533f1d7cd5d3e6c01f514b5ec249dde1822c0113ca66264cdfed9904"
+  },
+  {
+   "file": "bank-mutakhasis-fdd1049f.json.gz",
+   "rows": 22300,
+   "sections": 38,
+   "bytes": 4648578,
+   "sha256": "fdd1049fd3a194fd7d7658cef761c4697a857b916d2da25c863f71ad213c7049"
   }
  ],
  "generated": "2026-12-29T09:53:43+02:00",
