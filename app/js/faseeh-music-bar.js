@@ -107,11 +107,21 @@
     btn.setAttribute('aria-label', btn.title);
     btn.setAttribute('data-music-state', on ? 'playing' : 'idle');
   }
+  /* ٢٨١r: إيقافٌ صريحٌ عندَ الإخفاءِ (clearInterval) وإعادةٌ عندَ الظهور —
+     لا نبضةَ واحدةَ في الخلفية، لا مجرّدَ فحصٍ داخلَ النبضة */
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
   function start() {
     if (timer) return;
-    timer = setInterval(render, 600);
-    render();
+    timer = setInterval(function () { try { render(); } catch (e) {} }, 600);
+    try { render(); } catch (e) {}
   }
+  function onVisibility() {
+    if (document.hidden || document.visibilityState === 'hidden') stop(); else start();
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', stop);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
