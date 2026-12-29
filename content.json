@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "content_version": "2026-12-29",
- "published_at": "2026-12-29T17:12:15+02:00",
+ "published_at": "2026-12-29T20:37:02+02:00",
  "min_days_between": 5,
  "packs": [
   {
@@ -13,31 +13,31 @@
   },
   {
    "id": "ناشئ",
-   "file": "banks/bank-nashia-5cf715a2.json.gz",
+   "file": "banks/bank-nashia-e0e674b8.json.gz",
    "rows": 4776,
-   "bytes": 863594,
-   "md5": "5daa7b5e47e12c7ba5fa94ca8e50c144"
+   "bytes": 863822,
+   "md5": "a8b919ca116d406d2e063debe899abe5"
   },
   {
    "id": "شباب",
-   "file": "banks/bank-shabab-6faf6d0f.json.gz",
+   "file": "banks/bank-shabab-9e6d7a47.json.gz",
    "rows": 25201,
-   "bytes": 4569621,
-   "md5": "a4d0117b2a50d25b705bc6e535d3db61"
+   "bytes": 4570365,
+   "md5": "662dec48323484a64b9edc899e29bdc9"
   },
   {
    "id": "محب",
-   "file": "banks/bank-muhibu-9d9f37a9.json.gz",
+   "file": "banks/bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
-   "bytes": 7190655,
-   "md5": "7977773677307d10a00d7fbca019298d"
+   "bytes": 7191892,
+   "md5": "23fa1a3378afc2436a1effaebf9d84ef"
   },
   {
    "id": "متخصص",
-   "file": "banks/bank-mutakhasis-aa780ae3.json.gz",
+   "file": "banks/bank-mutakhasis-5a96283e.json.gz",
    "rows": 22314,
-   "bytes": 4631646,
-   "md5": "1c3fcf0f6fcfa248247aa5898c99c191"
+   "bytes": 4632185,
+   "md5": "c83f66542e6bdb4244d6f474812c46b8"
   }
  ],
  "stories": {}
