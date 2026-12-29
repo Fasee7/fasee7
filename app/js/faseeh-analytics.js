@@ -112,7 +112,7 @@
   function consentSheet(onDone) {
     var ov = document.createElement('div');
     ov.className = 'v5-overlay';
-    ov.innerHTML = '<div class="v5-sheet" style="max-width:440px;">' + '<h2 style="margin:0 0 8px;">📊 إحصاءُ الاستخدامِ ورسائلُ صاحب التطبيق</h2>' + '<p class="sub" style="margin:0 0 10px;">هذا اختياريٌّ تمامًا، والتطبيقُ يعملُ كاملًا بلا موافقتِك.</p>' + '<div style="font-size:13px;line-height:2;margin:0 0 10px;">' + '• <b>من حسابِك</b>: الاسمُ والبريدُ الإلكترونيُّ — ليعرفَ صاحب التطبيقُ من أنت عندَ الردِّ عليك.<br>' + '• <b>إحصاءُ الاستخدام</b>: وقتُ فتحِ التطبيقِ، واللعبةُ التي تفتحُها — بلا نصِّ سؤالٍ ولا محتوى.<br>' + '• <b>رسائلُ صاحب التطبيق</b>: قد تصلك رسائلُ من صاحب التطبيقِ داخلَ التطبيق.' + '</div>' + '<div style="font-size:12px;color:#5A6A60;margin:0 0 12px;">يمكنُك إيقافُ ذلك في أيِّ وقتٍ من الإعداداتِ ← «إحصاءُ الاستخدام»، فيتوقّفُ الإرسالُ ويُحذَفُ ارتباطُ جهازِك. ولا يُرسَلُ شيءٌ قبلَ موافقتِك.</div>' + '<div style="display:flex;gap:8px;">' + '<button class="v5-btn green" id="stYes" style="flex:1;">أوافق</button>' + '<button class="v5-btn gold" id="stNo" style="flex:1;">لاحقًا</button>' + '</div></div>';
+    ov.innerHTML = '<div class="v5-sheet" style="max-width:440px;">' + '<h2 style="margin:0 0 8px;">📊 إحصاءُ الاستخدامِ ورسائلُ صاحب التطبيق</h2>' + '<p class="sub" style="margin:0 0 10px;">هذا اختياريٌّ تمامًا، والتطبيقُ يعملُ كاملًا بلا موافقتِك.</p>' + '<div style="font-size:13px;line-height:2;margin:0 0 10px;">' + '• <b>إحصاءُ الاستخدام</b>: معرّفُ تثبيتٍ عشوائيٌّ، وإصدارُ التطبيقِ وإصدارُ أندرويد، وعددُ فتحاتِ التطبيقِ وثواني الاستخدام، واسمُ اللعبةِ والقسمِ والمستوى، ونتيجةُ الإجابةِ (صحيحةٌ أو خاطئة). ولا يُرسَلُ نصُّ سؤالٍ ولا ما تكتبُه.<br>' + '• ومعرّفُ حسابِكَ (uid) إن سجلتَ الدخول، ليُربَط الإحصاءُ بحسابِك وحدَه.<br>' + '• <b>رسائلُ صاحب التطبيق</b>: قد تصلك رسائلُ من صاحب التطبيقِ داخلَ التطبيق.' + '</div>' + '<div style="font-size:12px;color:#5A6A60;margin:0 0 12px;">يمكنُك إيقافُ ذلك في أيِّ وقتٍ من الإعداداتِ ← «إحصاءُ الاستخدام»، فيتوقّفُ الإرسالُ ويُحذَفُ ارتباطُ جهازِك. ولا يُرسَلُ شيءٌ قبلَ موافقتِك.</div>' + '<div style="display:flex;gap:8px;">' + '<button class="v5-btn green" id="stYes" style="flex:1;">أوافق</button>' + '<button class="v5-btn gold" id="stNo" style="flex:1;">لاحقًا</button>' + '</div></div>';
     document.body.appendChild(ov);
     function close(ok) {
       try {
@@ -524,7 +524,7 @@
             '>': '&gt;',
             '&': '&amp;'
           }[c];
-        }) + '</div>' + '<div style="font-size:11px;color:#5A6A60;margin-top:6px;">' + (m.ts || '').slice(0, 16).replace('T', ' ') + '</div></div>';
+        }) + '</div>' + '<div style="font-size:12px;color:#5A6A60;margin-top:6px;">' + (m.ts || '').slice(0, 16).replace('T', ' ') + '</div></div>';
       }).join('');
     });
   }
