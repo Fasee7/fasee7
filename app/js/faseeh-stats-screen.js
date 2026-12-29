@@ -192,7 +192,7 @@
     balagha: 'البلاغة'
   };
   function card(P, label, val, sub) {
-    return '<div style="background:' + P.card + ';border:1px solid ' + P.line + ';border-radius:14px;padding:10px 12px;">' + '<div style="font-size:11.5px;color:' + P.muted + ';">' + label + '</div>' + '<div style="font-size:20px;font-weight:900;color:' + P.title + ';margin-top:2px;">' + val + '</div>' + (sub ? '<div style="font-size:10.5px;color:' + P.muted + ';margin-top:1px;">' + sub + '</div>' : '') + '</div>';
+    return '<div style="background:' + P.card + ';border:1px solid ' + P.line + ';border-radius:14px;padding:10px 12px;">' + '<div style="font-size:12px;color:' + P.muted + ';">' + label + '</div>' + '<div style="font-size:20px;font-weight:900;color:' + P.title + ';margin-top:2px;">' + val + '</div>' + (sub ? '<div style="font-size:12px;color:' + P.muted + ';margin-top:1px;">' + sub + '</div>' : '') + '</div>';
   }
   /* num: النسبةُ رقمًا (لعرضِ الشريط)، disp: نصُّ العرض */
   function bar(P, label, num, disp, color) {
@@ -263,7 +263,7 @@
     el.id = 'faseehStatsSheet';
     el.setAttribute('dir', 'rtl');
     el.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;background:rgba(8,26,19,.72);display:flex;align-items:flex-end;';
-    var html = '' + '<div style="background:' + P.sheet + ';color:' + P.ink + ';width:100%;border-radius:20px 20px 0 0;padding:16px 15px 26px;max-height:90%;overflow:auto;font-family:Cairo,system-ui,sans-serif;border-top:1px solid ' + P.line + ';">' + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' + '<b style="font-size:16px;color:' + P.title + ';">📊 أرقامي</b>' + '<button id="faseehStatsClose" style="border:1px solid ' + P.line + ';background:' + P.close + ';color:' + P.ink + ';border-radius:10px;padding:6px 10px;font-size:15px;line-height:1;font-family:inherit;" aria-label="إغلاق">✕</button>' + '</div>' + '<div style="font-size:11px;color:' + P.muted + ';margin-bottom:10px;">اليوم: ' + todayIso() + (T && T.deviceId ? ' · معرّف الجهاز: ' + String(T.deviceId).slice(0, 8) + '…' : '') + '</div>'
+    var html = '' + '<div style="background:' + P.sheet + ';color:' + P.ink + ';width:100%;border-radius:20px 20px 0 0;padding:16px 15px 26px;max-height:90%;overflow:auto;font-family:Cairo,system-ui,sans-serif;border-top:1px solid ' + P.line + ';">' + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' + '<b style="font-size:16px;color:' + P.title + ';">📊 أرقامي</b>' + '<button id="faseehStatsClose" style="border:1px solid ' + P.line + ';background:' + P.close + ';color:' + P.ink + ';border-radius:10px;padding:6px 10px;font-size:15px;line-height:1;font-family:inherit;" aria-label="إغلاق">✕</button>' + '</div>' + '<div style="font-size:12px;color:' + P.muted + ';margin-bottom:10px;">اليوم: ' + todayIso() + (T && T.deviceId ? ' · معرّف الجهاز: ' + String(T.deviceId).slice(0, 8) + '…' : '') + '</div>'
 
     /* اليوم */ + '<div style="font-weight:900;color:' + P.title + ';margin:2px 0 6px;font-size:13px;">اليوم</div>' + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;">' + card(P, 'فتحات التطبيق', n(s.opens)) + card(P, 'الجلسات', n(s.sessions)) + card(P, 'الأسئلة', n(s.q)) + card(P, 'نسبة الصواب', pctCell(acc, s.q)) + card(P, 'الأخطاء', n(s.errors)) + card(P, 'أكثر قسم', secs.length ? window.FaseehSections ? FaseehSections.titleOf(secs[0].k) : secs[0].k : '—') + '</div>'
 
