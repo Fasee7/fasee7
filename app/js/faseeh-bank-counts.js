@@ -10,23 +10,23 @@ window.FASEEH_BANK_COUNTS = {
       "rows": 704
     },
     {
-      "file": "bank-nashia-5cf715a2.json.gz",
-      "sha256": "5cf715a2acc9c314a28276366016688ee18fd4a07a8c42b6e0375a627af0fac4",
+      "file": "bank-nashia-e0e674b8.json.gz",
+      "sha256": "e0e674b809d3669abec0dbcc7ab720729b654dc8d6e304f4b8c5e9309d3c0a97",
       "rows": 4776
     },
     {
-      "file": "bank-shabab-6faf6d0f.json.gz",
-      "sha256": "6faf6d0fb35dcd350d1ecb8d81b08d90f8887a6498287dd9e2c447674576360f",
+      "file": "bank-shabab-9e6d7a47.json.gz",
+      "sha256": "9e6d7a473478c86e7595c2b87bb4dc645940c16af654fdc95380c64c57e33eb4",
       "rows": 25201
     },
     {
-      "file": "bank-muhibu-9d9f37a9.json.gz",
-      "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6",
+      "file": "bank-muhibu-5da3dbd2.json.gz",
+      "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619",
       "rows": 35072
     },
     {
-      "file": "bank-mutakhasis-aa780ae3.json.gz",
-      "sha256": "aa780ae3ee3def058b5b62ddadfbd56488356af136bd593dfb52d9e16c8abc81",
+      "file": "bank-mutakhasis-5a96283e.json.gz",
+      "sha256": "5a96283e689124f0c432bc80c47ec31feece58e2260449c4bdf2b2850bcb2be8",
       "rows": 22314
     }
   ],
@@ -39,32 +39,32 @@ window.FASEEH_BANK_COUNTS = {
       "kb": 77
     },
     "ناشئ": {
-      "file": "bank-nashia-5cf715a2.json.gz",
+      "file": "bank-nashia-e0e674b8.json.gz",
       "bank": "nashia",
       "rows": 4776,
       "sections": 32,
-      "kb": 843
+      "kb": 844
     },
     "شباب": {
-      "file": "bank-shabab-6faf6d0f.json.gz",
+      "file": "bank-shabab-9e6d7a47.json.gz",
       "bank": "shabab",
       "rows": 25201,
       "sections": 32,
       "kb": 4463
     },
     "محب": {
-      "file": "bank-muhibu-9d9f37a9.json.gz",
+      "file": "bank-muhibu-5da3dbd2.json.gz",
       "bank": "muhibu",
       "rows": 35072,
       "sections": 32,
-      "kb": 7022
+      "kb": 7023
     },
     "متخصص": {
-      "file": "bank-mutakhasis-aa780ae3.json.gz",
+      "file": "bank-mutakhasis-5a96283e.json.gz",
       "bank": "mutakhasis",
       "rows": 22314,
       "sections": 32,
-      "kb": 4523
+      "kb": 4524
     }
   }
 };
