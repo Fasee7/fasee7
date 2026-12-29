@@ -411,29 +411,33 @@
       return false;
     });
   }
+  /* ٢٨١r: المؤقّتانِ يُوقَفانِ صراحةً عندَ الإخفاءِ ويُعادانِ عندَ الظهور */
+  var flushTimer = null;
+  function stopTimers() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (flushTimer) { clearInterval(flushTimer); flushTimer = null; }
+  }
+  function startTimers() {
+    stopTimers();
+    timer = setInterval(function () {
+      try { bump('seconds', null, TICK_MS / 1000); } catch (e) {}
+    }, TICK_MS);
+    flushTimer = setInterval(function () {
+      try { rollover().then(flush); } catch (e) {}
+    }, FLUSH_MS);
+  }
   function start() {
     if (started) return;
     started = true;
     if (acc.day !== today()) rollover();
     bump('open');
-    if (timer) clearInterval(timer);
-    timer = setInterval(function () {
-      try {
-        if (!document.hidden) bump('seconds', null, TICK_MS / 1000);
-      } catch (e) {}
-    }, TICK_MS);
-    setInterval(function () {
-      try {
-        if (!document.hidden) {
-          rollover().then(flush);
-        }
-      } catch (e) {}
-    }, FLUSH_MS);
+    startTimers();
     window.addEventListener('online', function () {
       rollover().then(flush);
     });
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) close();else rollover().then(flush);
+      if (document.hidden) { stopTimers(); close(); }
+      else { startTimers(); rollover().then(flush); }
     });
     window.addEventListener('pagehide', function () {
       close();
