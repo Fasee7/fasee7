@@ -33,7 +33,19 @@
   function kIds(level, acc) { return K_IDS + (acc || accId()) + '_' + level; }
   function ckey(level, acc) { return (acc || accId()) + '::' + level; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); return true; }
+    catch (e) {
+      /* ٢٨١: إن امتلأَ التخزينُ أو مُنِعَ لا يُفقدُ التقدّمُ صامتًا — تنبيهٌ لطيفٌ مرّةً واحدة */
+      try {
+        if (!window.__faseeh_lsWarned) {
+          window.__faseeh_lsWarned = 1;
+          if (typeof window.toast === 'function') window.toast('تقدُّمُك لا يُحفظُ على هذا الجهاز — المساحةُ أو إعداداتُ الخصوصيّةِ تمنعُ الحفظ.');
+        }
+      } catch (e2) {}
+      return false;
+    }
+  }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   function b64dec(str) {
     try {
