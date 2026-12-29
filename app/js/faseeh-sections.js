@@ -23,7 +23,21 @@
     return t.replace(/\s+/g, '');
   }
   var ALIAS = {
-    diajir: 'diyajir'
+    diajir: 'diyajir',
+    /* ٢٨١zd: قيمُ sci التي لا يعرِفُها META كانت تُنتِجُ كروتًا بعنوانٍ لاتينيٍّ
+       («lugha» · «dalala» · «mana») أو كروتًا بلا عنوانٍ للعربيّة (c_نحو …).
+       تُطبَّقُ هنا أوّلَ شيءٍ في catKey قبلَ أيِّ بحث، فبلا قسمٍ جديدٍ ولا لعبةٍ جديدة. */
+    lugha: 'alfaz',
+    dalala: 'furuq',
+    mana: 'furuq',
+    sabt: 'sarf',
+    imah: 'khata',
+    'نحو': 'nahw',
+    'صرف': 'sarf',
+    'إملاء': 'imla',
+    'لغة': 'alfaz',
+    'فروق لغوية': 'furuq',
+    'قراءات': 'quran'
   }; /* مرادفاتُ المفاتيحِ بينَ الإصداراتِ */
   var META = [{
     key: 'usul',
@@ -187,8 +201,16 @@
     icon: '🎯'
   }];
   var _counts = {}; /* مفتاحُ القسمِ ← عددُ الصفوفِ المُدخلةِ */
+  var _seenIds = {}; /* ٢٨٣: معرّفاتٌ أُدخلت — لا تُعَدُّ مرّتين */
   var extraTitles = {}; /* أسماءُ الأقسامِ المستحدثةِ الأصليةُ (ما قبلَ التطبيعِ) */
   var listeners = []; /* الواجهةُ تُعيدُ الرسمَ عندَ وصولِ البنكِ */
+
+  /* ٢٨٤: هل الجلسةُ الحاليةُ مستوى الأطفال؟ — عزلُ أقسامِ kid_* عن غيرِه */
+  function _kidsLevel() {
+    try { if (window.FaseehBankRemote && typeof FaseehBankRemote.currentLevel === 'function') return String(FaseehBankRemote.currentLevel() || '') === 'أطفال'; } catch (e) {}
+    try { return String(localStorage.getItem('faseeh_level_v1') || '') === 'أطفال'; } catch (e) { return false; }
+  }
+  function _isKidKey(k) { return String(k || '').indexOf('kid_') === 0; }
 
   function catKey(cat) {
     var c = String(cat).trim();
@@ -236,6 +258,7 @@
   /* الاستبدالُ الكاملُ (٦٫٠٠): يُمحى العدُّ الحاليُّ (البنكُ الطارئُ) قبلَ إدخالِ البنكِ الكاملِ المُنزَّلِ */
   function reset() {
     _counts = {};
+    _seenIds = {};
     extraTitles = {};
     notify();
   }
@@ -248,8 +271,19 @@
       if (Array.isArray(data[k])) rows = rows.concat(data[k]);
     });
     var added = 0;
+    /* ٢٨٣: العدُّ بالمعرّفِ الفريد لا بالصفّ — بنكُ الطوارئِ يُدخِلُ صفوفًا تحملُ معرّفاتٍ
+       موجودةً في الحزمةِ، فكانت تُعَدُّ مرّتينِ ويصيرُ «ما تراه الآن» أكبرَ من الحقيقة. */
+    if (!_seenIds) _seenIds = {};
     rows.forEach(function (r) {
       var k = keyFor(r);
+      /* ٢٨٤: صفوفُ أقسامِ الأطفالِ لا تُدخَلُ في غيرِ مستوى الأطفالِ — كانت تُدخَلُ من
+         الحزمةِ المشحونةِ فيظهرُ في شريطِ الشبابِ خمسةُ كروتٍ لأطفالٍ بأعدادِها. */
+      if (_isKidKey(k) && !_kidsLevel()) return;
+      var id = r && r.id != null ? String(r.id) : '';
+      if (id) {
+        if (_seenIds[id]) return;
+        _seenIds[id] = 1;
+      }
       /* صفٌّ بلا قسمٍ — البوابةُ ترفضُهُ في البناءِ؛ هنا نتجاهلُهُ */
       _counts[k] = (_counts[k] || 0) + 1;
       added++;
@@ -280,8 +314,11 @@
     var _emg = true;
     try { var _BR = window.FaseehBankRemote; _emg = !(_BR && typeof _BR.ready === 'function' && _BR.ready()); } catch (eE) {}
     var _min = _emg ? 12 : MIN_ROWS_VISIBLE;
+    var _kids = _kidsLevel();
     return Object.keys(_counts).filter(function (k) {
-      return _counts[k] >= _min;
+      if (_counts[k] < _min) return false;
+      if (_isKidKey(k) && !_kids) return false;
+      return true;
     }).map(function (k) {
       var m = displayOf(k);
       return {
