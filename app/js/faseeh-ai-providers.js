@@ -14,12 +14,12 @@
      keyless: يعملُ بلا مفتاح.  needsKey: يحتاجُ مفتاحَ المستخدم.
      models: تُجرَّبُ بالترتيبِ؛ 404 أو 400 يعني الانتقالَ للتالي.
      store: مفتاحُ التخزينِ المحلّيِّ لمفتاحِ المزوّد. */
-  var ORDER = ['auto', 'gemini', 'groq', 'openrouter', 'openai', 'ovh', 'kilo'];
+  var ORDER = ['auto', 'gemini', 'groq', 'openrouter', 'openai'];
   var REG = {
     auto: {
       id: 'auto',
       name: 'تلقائي (الأفضلُ المتاح)',
-      note: 'جيميناي بمفتاحِك إن وُجد، وإلّا مزوّدٌ مجّانيٌّ بلا مفتاح',
+      note: 'جيميناي بمفتاحِك — لا مزوّدَ يعملُ بلا مفتاح',
       keyless: true
     },
     gemini: {
@@ -71,6 +71,7 @@
       shape: 'openai',
       privacy: 'يُرسَلُ النصُّ إلى OpenAI بمعرِّفِك؛ وسياسةُ بياناتِها تحكمُ الحفظَ والتدريب.'
     },
+    /* ovh وkilo **مُعطَّلان**: أُخرجا من ORDER فلا يُختاران ولا يُعرَضان؛ بقي تعريفُهما لقراءةِ اختيارٍ قديمٍ محفوظٍ فقط. */
     ovh: {
       id: 'ovh',
       name: 'OVHcloud AI Endpoints (مجّانيٌّ بلا مفتاح)',
@@ -122,6 +123,13 @@
           if (k) return String(k);
         }
       } catch (e) {}
+      var g = vault()['gemini'];
+      if (g) return String(g);
+      return storeGet(p.store); /* نسخةُ الويبِ: لا Keystoreَ فيها */
+    }
+    if (canEncrypt()) {
+      var vv = vault()[id];
+      return vv ? String(vv) : '';
     }
     return storeGet(p.store);
   }
@@ -130,24 +138,108 @@
     if (!p || !p.needsKey) return false;
     var val = String(v || '').trim();
     if (val.length < 20) return false;
-    storeSet(p.store, val);
     if (id === 'gemini') {
+      var ok = false;
       try {
-        if (window.AndroidBridge && typeof window.AndroidBridge.setAiKey === 'function') window.AndroidBridge.setAiKey(val);
+        if (window.AndroidBridge && typeof window.AndroidBridge.setAiKey === 'function') {
+          window.AndroidBridge.setAiKey(val);
+          ok = true;
+        }
       } catch (e) {}
+      if (ok) {
+        storeSet(p.store, ''); /* لا نسخةَ نصيّةً إلى جانبِ المشفَّرة */
+        return true;
+      }
+      storeSet(p.store, val);
+      return true;
     }
+    if (canEncrypt()) {
+      vault()[id] = val;
+      if (vaultSave()) {
+        storeSet(p.store, '');
+        return true;
+      }
+      return false;
+    }
+    storeSet(p.store, val);
     return true;
   }
   function clearKey(id) {
     var p = P(id);
     if (!p || !p.needsKey) return;
-    storeSet(p.store, '');
     if (id === 'gemini') {
       try {
         if (window.AndroidBridge && typeof window.AndroidBridge.clearAiKey === 'function') window.AndroidBridge.clearAiKey();
       } catch (e) {}
+      try { delete vault()['gemini']; vaultSave(); } catch (e) {}
+      storeSet(p.store, '');
+      return;
     }
+    if (canEncrypt()) {
+      try { delete vault()[id]; } catch (e) {}
+      vaultSave();
+      storeSet(p.store, '');
+      return;
+    }
+    storeSet(p.store, '');
   }
+
+  /* ===================================================================
+     ٢٨١s: خزنةُ مفاتيحَ واحدةٌ مشفَّرةٌ بمفتاحِ الجهازِ (AndroidKeyStore · AES-GCM).
+     كلُّ مفاتيحِ المزوّدينَ تُخزَّنُ في نصٍّ مشفَّرٍ واحدٍ (faseeh_keys_vault)،
+     ولا يُكتَبُ أيُّ مفتاحٍ نصًّا في localStorage. ونسخةُ الويبِ (بلا جسرٍ أصليٍّ)
+     لا Keystoreَ فيها، فتُخزَّنُ فيها نصًّا كما هيَ — والإشعارُ يقولُ ذلك صريحًا.
+     =================================================================== */
+  var VAULT_STORE = 'faseeh_keys_vault';
+  function canEncrypt() {
+    try {
+      return !!(window.AndroidBridge && typeof window.AndroidBridge.keystoreEncrypt === 'function' && typeof window.AndroidBridge.keystoreDecrypt === 'function');
+    } catch (e) { return false; }
+  }
+  var _vault = null;
+  function vaultSave() {
+    if (!canEncrypt()) return false;
+    try {
+      var c = window.AndroidBridge.keystoreEncrypt(JSON.stringify(_vault || {}));
+      if (!c) return false;
+      localStorage.setItem(VAULT_STORE, String(c));
+      return true;
+    } catch (e) { return false; }
+  }
+  function vault() {
+    if (_vault) return _vault;
+    _vault = {};
+    if (!canEncrypt()) return _vault;
+    try {
+      var c = localStorage.getItem(VAULT_STORE);
+      if (c) {
+        var p = window.AndroidBridge.keystoreDecrypt(c);
+        if (p) {
+          var o = JSON.parse(p);
+          if (o && typeof o === 'object') _vault = o;
+        }
+      }
+    } catch (e) {}
+    /* ترحيلُ ما كانَ مكتوبًا نصًّا إلى الخزنةِ ثمَّ محوُ النصِّ */
+    var moved = false;
+    for (var id in REG) {
+      var pp = REG[id];
+      if (!pp || !pp.needsKey || !pp.store) continue; /* ٢٨١t: جيمناي كذلك — لا يبقى مفتاحٌ نصًّا */
+      var v = '';
+      try { v = String(localStorage.getItem(pp.store) || ''); } catch (e) {}
+      if (v) {
+        _vault[id] = v;
+        try { localStorage.removeItem(pp.store); } catch (e) {}
+        moved = true;
+      }
+    }
+    if (moved) vaultSave();
+    return _vault;
+  }
+  function storageMode() {
+    return canEncrypt() ? 'keystore' : 'web';
+  }
+
   function selected() {
     var s = storeGet(SEL_STORE);
     if (P(s)) return s;
@@ -312,13 +404,6 @@
       return [id];
     }
     if (keyOf('gemini')) return ['gemini'];
-    var order = ['ovh', 'kilo'];
-    for (var i = 0; i < order.length; i++) {
-      var q = P(order[i]);
-      if (!q) continue;
-      if (cooldown[order[i]] && Date.now() < cooldown[order[i]]) continue;
-      return [order[i]];
-    }
     return [];
   }
   /* المزوّدُ الذي سيُرسَلُ إليه فعلًا الآن — يُسمّى للمستخدمِ قبلَ الإرسال */
@@ -362,7 +447,7 @@
   function chip(txt, color) {
     var s = el('span');
     s.textContent = txt;
-    s.style.cssText = 'font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:99px;background:' + color + ';color:#fff;white-space:nowrap;';
+    s.style.cssText = 'font-size:12px;font-weight:900;padding:2px 8px;border-radius:99px;background:' + color + ';color:#fff;white-space:nowrap;';
     return s;
   }
   function statusChip(id) {
@@ -403,7 +488,7 @@
       h.textContent = '🤖 مزوّدُ الذكاءِ الاصطناعيِّ';
       card.appendChild(h);
       var p0 = el('p');
-      p0.style.cssText = 'margin:0 0 10px;font-size:11.5px;line-height:1.9;color:var(--muted,#5A6A60);';
+      p0.style.cssText = 'margin:0 0 10px;font-size:12px;line-height:1.9;color:var(--muted,#5A6A60);';
       p0.textContent = 'يُرسَلُ نصُّك إلى المزوّدِ الذي تختارُه وحدَه، عندَ ضغطِك على «فصِّح» أو أزرارِ المختبرِ وبعدَ موافقتِك. ولا يُرسَلُ شيءٌ بغيرِ ذلك.';
       card.appendChild(p0);
 
@@ -423,19 +508,19 @@
 
         if (p.note) {
           var nt = el('div');
-          nt.style.cssText = 'font-size:11px;color:var(--muted,#5A6A60);margin-top:4px;line-height:1.8;';
+          nt.style.cssText = 'font-size:12px;color:var(--muted,#5A6A60);margin-top:4px;line-height:1.8;';
           nt.textContent = p.note;
           row.appendChild(nt);
         }
         if (p.limitNote) {
           var ln = el('div');
-          ln.style.cssText = 'font-size:10.5px;color:#8A6D1F;margin-top:4px;';
+          ln.style.cssText = 'font-size:12px;color:#8A6D1F;margin-top:4px;';
           ln.textContent = 'الحدُّ: ' + p.limitNote;
           row.appendChild(ln);
         }
         if (p.privacy) {
           var pv = el('div');
-          pv.style.cssText = 'font-size:10.5px;color:var(--muted,#5A6A60);margin-top:4px;line-height:1.7;';
+          pv.style.cssText = 'font-size:12px;color:var(--muted,#5A6A60);margin-top:4px;line-height:1.7;';
           pv.textContent = 'البيانات: ' + p.privacy;
           row.appendChild(pv);
         }
@@ -458,7 +543,7 @@
           save.addEventListener('click', function () {
             if (setKey(id, ki.value)) {
               setSelected(id);
-              if (window.toast) window.toast('حُفِظَ المفتاحُ واختيرَ ' + p.name);
+              if (window.toast) window.toast('حُفِظَ المفتاحُ في جهازِكَ وحدَه — ولا يُرسَلُ إلى مزوّدٍ آخَر · اختيرَ ' + p.name);
               paint();
             } else if (window.toast) window.toast('المفتاحُ قصيرٌ — انسخْه كاملًا');
           });
@@ -567,6 +652,7 @@
     selected: selected,
     setSelected: setSelected,
     keyOf: keyOf,
+    storageMode: storageMode,
     setKey: setKey,
     clearKey: clearKey,
     request: request,
