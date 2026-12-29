@@ -12,7 +12,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 (function () {
   /* أسماءُ المستوياتٍ المعروضة (قرارُ المالكِ ١٨ ديسمبر): «محبو اللغة» لا «محب» */
   var LVL_LABEL = {
-    'ناشئ': 'الناشئون',
+    'ناشئ': 'الناشئة',
     'شباب': 'الشباب',
     'محب': 'محبو اللغة',
     'متخصص': 'المتخصصون'
@@ -241,7 +241,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var card = document.createElement('button');
       card.type = 'button';
       card.className = 'st2-card' + (ls.get(doneKey(st.slug)) === '1' ? ' st2-done' : '');
-      card.style.backgroundImage = 'linear-gradient(180deg,rgba(10,30,22,.20),rgba(10,30,22,.88)), url("' + st.cover + '")';
+      card.style.backgroundImage = 'linear-gradient(180deg,rgba(10,30,22,.04),rgba(10,30,22,.62)), url("' + st.cover + '")';
+      /* ٢٨١: القصُّ يُضبَطُ في css/faseeh-103.css (‏auto 168% · top) لأنّه كان يغلبُ الـinline بـ!important */
       /* ٢٧٩: المشهدُ الأوّلُ ليس «متابعة» — كان الموضعُ يُكتبُ عندَ كلِّ فتحٍ فيظهرُ شعارُ متابعةٍ كاذبٌ عندَ المشهدِ ١ */
       var pos = ls.get(posKey(st.slug));
       if (pos && orderOf(st).indexOf(pos) <= 0) pos = null;
@@ -254,9 +255,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
          وعنوانُ المتنِ يظهرُ فقط إن لم تُحمَّلْ صورةُ الغلاف (onerror أدناه). */
       var inner = '<span class="st2-wm" aria-hidden="true">' + wm + '</span>' +
         '<div class="st2-body">' +
-        '<span class="st2-cover-t">' + esc(st.title) + '</span>' +
+        /* ٢٨١: عنوانُ القصةِ يظهرُ مرّةً واحدةً في لوحةِ النصِّ (st2-body-t)، والعنوانُ المحروقُ
+           في أسفلِ صورةِ الغلافِ يُقصُّ بتكبيرِ الخلفيّةِ من أعلاها فلا يُرى. */
+        '<b class="st2-body-t">' + esc(st.title) + '</b>' +
         '<span class="st2-mins">' + esc(st.minutes ? arN(st.minutes) + ' دقائق' : LVL_LABEL[st.level] || st.level || '') + '</span>' +
-        '<b class="st2-body-t" hidden>' + esc(st.title) + '</b>' +
+
         '<p>' + esc(sub) + '</p>' +
         (st.source ? '<small>' + esc(st.source) + '</small>' : '') +
         (pos ? '<span class="st2-resume">⏸ متابعةٌ عندَ المشهدِ ' + arN(esc(String(pos).replace(/^s/, ''))) + '</span>' : '') +
@@ -308,7 +311,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     var sheet = document.createElement('div');
     sheet.className = 'st2-sheet';
-    sheet.style.backgroundImage = 'linear-gradient(180deg,rgba(8,26,19,.55),rgba(8,26,19,.92)), url("' + st.cover + '")';
+    sheet.style.backgroundImage = 'linear-gradient(180deg,rgba(8,26,19,.32),rgba(8,26,19,.82)), url("' + st.cover + '")';
     ov.appendChild(sheet);
     document.body.appendChild(ov);
     renderScene();
