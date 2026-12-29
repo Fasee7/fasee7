@@ -88,7 +88,7 @@
     } catch (e) {}
   }
   function postJSON(text, sysKey) {
-    /* ٦٫٤٫١: المزوّدُ الذي اختارَه المستخدمُ (faseeh-ai-providers.js): جيميناي بمفتاحٍ أو مجّانيٌّ بلا مفتاح */
+    /* ٦٫٤٫١: المزوّدُ الذي اختارَه المستخدمُ (faseeh-ai-providers.js): جيميناي بمفتاحِ المستخدم */
     if (window.FaseehAIProviders && typeof window.FaseehAIProviders.request === 'function') {
       return window.FaseehAIProviders.request(SYS[sysKey], text).then(function (r) {
         return {
@@ -439,7 +439,7 @@
            وإن بَقِيَ لفظٌ عامّيّ في الخرجِ يُعلَّمُ هو نفسُه داخلَ الجملة. */
         var _res = [];
         try { _res = (window.FaseehRecast116 && window.FaseehRecast116.residualWords) ? window.FaseehRecast116.residualWords(fixed) : []; } catch (e) {}
-        out.innerHTML = '<div class="lab-title">تحويلٌ من محرّكِ فصيح (على جهازِك)</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:11.5px;line-height:1.7;">اقتراحٌ آليٌّ من محرّكِ فصيح على جهازِك — راجِعْه قبلَ الاعتمادِ عليه.</div>';
+        out.innerHTML = '<div class="lab-title">تحويلٌ من محرّكِ فصيح (على جهازِك)</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:12px;line-height:1.7;">اقتراحٌ آليٌّ من محرّكِ فصيح على جهازِك — راجِعْه قبلَ الاعتمادِ عليه.</div>';
         var _box = out.querySelector('.lab-fasih');
         if (_res.length) {
           var _esc = String(fixed).replace(/[&<>]/g, function (c) { return c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'; });
@@ -461,7 +461,7 @@
       if (out) {
         var _leftNote = left.length ? ' وفيه ألفاظٌ عامّيّةٌ باقية: ' + left.slice(0, 3).join('، ') + '.' : '';
         if (keptMsa) _leftNote += ' وفيه ألفاظٌ فصيحةٌ صحيحةٌ قد يتغيّر معناها — راجِعْها.';
-        out.innerHTML = '<div class="lab-title">تحويلٌ من محرّكِ فصيح (على جهازِك)</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:11.5px;line-height:1.7;">اقتراحٌ آليٌّ من محرّكِ فصيح على جهازِك — راجِعْه قبلَ الاعتمادِ عليه.' + _leftNote + '</div>';
+        out.innerHTML = '<div class="lab-title">تحويلٌ من محرّكِ فصيح (على جهازِك)</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:12px;line-height:1.7;">اقتراحٌ آليٌّ من محرّكِ فصيح على جهازِك — راجِعْه قبلَ الاعتمادِ عليه.' + _leftNote + '</div>';
         out.querySelector('.lab-fasih').textContent = fixed;
       }
       return true;
@@ -561,7 +561,7 @@
     if (r && r.message) return r.message;
     if (r && r.reason === 'timeout') return 'تعذّر التحليل، أعد المحاولة.';
     if (r && r.reason === 'busy') return 'بلغنا حدَّ المزوّدِ الآن. لم يُعَدِ الإرسالُ تلقائيًّا؛ أعِدِ المحاولةَ بعدَ قليل.';
-    if (r && r.reason === 'no_key') return 'هذا المزوّدُ يحتاجُ مفتاحًا. اخترْ مزوّدًا يعملُ بلا مفتاحٍ أو أضِفْ مفتاحَك.';
+    if (r && r.reason === 'no_key') return 'هذا المزوّدُ يحتاجُ مفتاحًا. أضِفْ مفتاحَك من الإعدادات (🔑).';
     if (r && r.reason === 'key') return 'المفتاحُ غيرُ صالحٍ أو غيرُ مُصرَّحٍ به. افتحِ الإعداداتَ وأدخِلْ مفتاحًا صحيحًا.';
     return 'تعذّر التحليل، أعد المحاولة.';
   }
@@ -763,7 +763,7 @@
       return;
     }
     if (mode === 'fasih' && j && j.corrected) {
-      out.innerHTML = '<div class="lab-title">صياغةٌ من مزوّدٍ خارجيّ</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:11.5px;line-height:1.7;">صياغةٌ آليّةٌ من المزوّدِ الذي أرسلتَ إليه — راجِعْها قبلَ الاعتمادِ عليها.</div>';
+      out.innerHTML = '<div class="lab-title">صياغةٌ من مزوّدٍ خارجيّ</div><div class="lab-fasih"></div><div class="sub" style="margin-top:8px;font-size:12px;line-height:1.7;">صياغةٌ آليّةٌ من المزوّدِ الذي أرسلتَ إليه — راجِعْها قبلَ الاعتمادِ عليها.</div>';
       out.querySelector('.lab-fasih').textContent = j.corrected;
       try { if (window.faseehAiLabelInto) window.faseehAiLabelInto(out); } catch (e) {}
       return;
@@ -804,7 +804,7 @@
         return {
           j: null,
           key: true,
-          reason: 'هذا المزوّدُ يحتاجُ مفتاحًا. أضِفْه من الإعدادات (🔑)، أو اخترْ مزوّدًا يعملُ بلا مفتاح.'
+          reason: 'هذا المزوّدُ يحتاجُ مفتاحًا. أضِفْه من الإعدادات (🔑).'
         };
       }
       if (res.kind === 'badkey' || res.status === 401 || res.status === 403 || (res.status === 400 && res.via === 'gemini')) {
@@ -888,7 +888,7 @@
     if (r.pos) lines.push('<div class="lab-row"><b>نوعُ الكلمة:</b> <span>' + r.pos + '</span></div>');
     if (r.pattern) lines.push('<div class="lab-row"><b>الوزنُ الصرفيّ:</b> <span>' + r.pattern + '</span></div>');
     if (r.root) lines.push('<div class="lab-row"><b>الجذر:</b> <span>' + r.root + '</span></div>');else lines.push('<div class="lab-row" style="color:#5A6A60;"><b>الجذر:</b> <span>غيرُ معروفٍ في المعجمِ لهذا المدخل.</span></div>');
-    lines.push('<div class="sub" style="margin-top:8px;font-size:11.5px;">الجذرُ مستخرجٌ لِنحوِ ٦٫٩٪ من المداخلِ فقط، فحيثُ غابَ لا نُخمِّن.</div>');
+    lines.push('<div class="sub" style="margin-top:8px;font-size:12px;">الجذرُ مستخرجٌ لِنحوِ ٦٫٩٪ من المداخلِ فقط، فحيثُ غابَ لا نُخمِّن.</div>');
     out.innerHTML = lines.join('');
   }
   /* ٦٫٠٣٫٢٧: المحرّكُ الصرفيُّ المدمجُ يعملُ بلا شبكةٍ ولا مفتاح —
@@ -984,6 +984,13 @@
         }
       } catch (e) {}
     }
+    /* ٢٨١s: المسارُ الموحَّدُ (خزنةٌ مشفَّرةٌ أو جسرٌ أصليّ) — لا قراءةَ نصٍّ من localStorage على أندرويد */
+    try {
+      if (window.FaseehAIProviders && typeof window.FaseehAIProviders.keyOf === 'function') {
+        var v2 = String(window.FaseehAIProviders.keyOf('gemini') || '');
+        if (v2) return v2;
+      }
+    } catch (e) {}
     try { return String(localStorage.getItem('faseeh_gemini_key') || ''); } catch (e) { return ''; }
   }
   function labHasKey() {
