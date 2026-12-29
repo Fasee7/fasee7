@@ -8,116 +8,116 @@
    "sha256": "a249733a1e0ef5c84df70092ed03197ca48e4d341d166f1855b684bcee9132bc"
   },
   {
-   "file": "bank-nashia-5cf715a2.json.gz",
+   "file": "bank-nashia-e0e674b8.json.gz",
    "rows": 4776,
    "sections": 32,
-   "bytes": 863594,
-   "sha256": "5cf715a2acc9c314a28276366016688ee18fd4a07a8c42b6e0375a627af0fac4"
+   "bytes": 863822,
+   "sha256": "e0e674b809d3669abec0dbcc7ab720729b654dc8d6e304f4b8c5e9309d3c0a97"
   },
   {
-   "file": "bank-shabab-6faf6d0f.json.gz",
+   "file": "bank-shabab-9e6d7a47.json.gz",
    "rows": 25201,
    "sections": 32,
-   "bytes": 4569621,
-   "sha256": "6faf6d0fb35dcd350d1ecb8d81b08d90f8887a6498287dd9e2c447674576360f"
+   "bytes": 4570365,
+   "sha256": "9e6d7a473478c86e7595c2b87bb4dc645940c16af654fdc95380c64c57e33eb4"
   },
   {
-   "file": "bank-muhibu-9d9f37a9.json.gz",
+   "file": "bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
    "sections": 32,
-   "bytes": 7190655,
-   "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6"
+   "bytes": 7191892,
+   "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619"
   },
   {
-   "file": "bank-mutakhasis-aa780ae3.json.gz",
+   "file": "bank-mutakhasis-5a96283e.json.gz",
    "rows": 22314,
    "sections": 32,
-   "bytes": 4631646,
-   "sha256": "aa780ae3ee3def058b5b62ddadfbd56488356af136bd593dfb52d9e16c8abc81"
+   "bytes": 4632185,
+   "sha256": "5a96283e689124f0c432bc80c47ec31feece58e2260449c4bdf2b2850bcb2be8"
   },
   {
-   "file": "bank-nashia-5cf715a2.json.gz",
+   "file": "bank-nashia-e0e674b8.json.gz",
    "rows": 4776,
    "sections": 32,
-   "bytes": 863594,
-   "sha256": "5cf715a2acc9c314a28276366016688ee18fd4a07a8c42b6e0375a627af0fac4"
+   "bytes": 863822,
+   "sha256": "e0e674b809d3669abec0dbcc7ab720729b654dc8d6e304f4b8c5e9309d3c0a97"
   },
   {
-   "file": "bank-shabab-6faf6d0f.json.gz",
+   "file": "bank-shabab-9e6d7a47.json.gz",
    "rows": 25201,
    "sections": 32,
-   "bytes": 4569621,
-   "sha256": "6faf6d0fb35dcd350d1ecb8d81b08d90f8887a6498287dd9e2c447674576360f"
+   "bytes": 4570365,
+   "sha256": "9e6d7a473478c86e7595c2b87bb4dc645940c16af654fdc95380c64c57e33eb4"
   },
   {
-   "file": "bank-muhibu-9d9f37a9.json.gz",
+   "file": "bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
    "sections": 32,
-   "bytes": 7190655,
-   "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6"
+   "bytes": 7191892,
+   "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619"
   },
   {
-   "file": "bank-mutakhasis-aa780ae3.json.gz",
+   "file": "bank-mutakhasis-5a96283e.json.gz",
    "rows": 22314,
    "sections": 32,
-   "bytes": 4631646,
-   "sha256": "aa780ae3ee3def058b5b62ddadfbd56488356af136bd593dfb52d9e16c8abc81"
+   "bytes": 4632185,
+   "sha256": "5a96283e689124f0c432bc80c47ec31feece58e2260449c4bdf2b2850bcb2be8"
   },
   {
-   "file": "bank-muhibu-9d9f37a9.json.gz",
+   "file": "bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
    "sections": 32,
-   "bytes": 7190655,
-   "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6"
+   "bytes": 7191892,
+   "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619"
   },
   {
-   "file": "bank-shabab-6faf6d0f.json.gz",
+   "file": "bank-shabab-9e6d7a47.json.gz",
    "rows": 25201,
    "sections": 32,
-   "bytes": 4569621,
-   "sha256": "6faf6d0fb35dcd350d1ecb8d81b08d90f8887a6498287dd9e2c447674576360f"
+   "bytes": 4570365,
+   "sha256": "9e6d7a473478c86e7595c2b87bb4dc645940c16af654fdc95380c64c57e33eb4"
   },
   {
-   "file": "bank-nashia-5cf715a2.json.gz",
+   "file": "bank-nashia-e0e674b8.json.gz",
    "rows": 4776,
    "sections": 32,
-   "bytes": 863594,
-   "sha256": "5cf715a2acc9c314a28276366016688ee18fd4a07a8c42b6e0375a627af0fac4"
+   "bytes": 863822,
+   "sha256": "e0e674b809d3669abec0dbcc7ab720729b654dc8d6e304f4b8c5e9309d3c0a97"
   },
   {
-   "file": "bank-shabab-6faf6d0f.json.gz",
+   "file": "bank-shabab-9e6d7a47.json.gz",
    "rows": 25201,
    "sections": 32,
-   "bytes": 4569621,
-   "sha256": "6faf6d0fb35dcd350d1ecb8d81b08d90f8887a6498287dd9e2c447674576360f"
+   "bytes": 4570365,
+   "sha256": "9e6d7a473478c86e7595c2b87bb4dc645940c16af654fdc95380c64c57e33eb4"
   },
   {
-   "file": "bank-muhibu-9d9f37a9.json.gz",
+   "file": "bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
    "sections": 32,
-   "bytes": 7190655,
-   "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6"
+   "bytes": 7191892,
+   "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619"
   },
   {
-   "file": "bank-mutakhasis-aa780ae3.json.gz",
+   "file": "bank-mutakhasis-5a96283e.json.gz",
    "rows": 22314,
    "sections": 32,
-   "bytes": 4631646,
-   "sha256": "aa780ae3ee3def058b5b62ddadfbd56488356af136bd593dfb52d9e16c8abc81"
+   "bytes": 4632185,
+   "sha256": "5a96283e689124f0c432bc80c47ec31feece58e2260449c4bdf2b2850bcb2be8"
   },
   {
-   "file": "bank-muhibu-9d9f37a9.json.gz",
+   "file": "bank-muhibu-5da3dbd2.json.gz",
    "rows": 35072,
    "sections": 32,
-   "bytes": 7190655,
-   "sha256": "9d9f37a970bd5933ca7abf77b5b8c0b06054699f5c866cfaaf808a8f50dd08d6"
+   "bytes": 7191892,
+   "sha256": "5da3dbd24bba478fba1bf0ebb9698664395e8a041366a7859b84bc94fc8c4619"
   },
   {
-   "file": "bank-mutakhasis-aa780ae3.json.gz",
+   "file": "bank-mutakhasis-5a96283e.json.gz",
    "rows": 22314,
    "sections": 32,
-   "bytes": 4631646,
-   "sha256": "aa780ae3ee3def058b5b62ddadfbd56488356af136bd593dfb52d9e16c8abc81"
+   "bytes": 4632185,
+   "sha256": "5a96283e689124f0c432bc80c47ec31feece58e2260449c4bdf2b2850bcb2be8"
   }
  ],
  "generated": "2026-12-29T09:53:43+02:00",
