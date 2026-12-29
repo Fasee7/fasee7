@@ -149,7 +149,7 @@
       opts = _shuffleOpts.opts,
       ans = _shuffleOpts.ans;
     var pct = Math.round(s.i / s.total * 100);
-    panel.innerHTML = "\n      <div class=\"trk-head\"><h2>\uD83E\uDDE0 \u062A\u0630\u0643\u064E\u0651\u0631 \u064A\u0627 \u0641\u0635\u064A\u062D</h2><button class=\"trk-x\">\u2715</button></div>\n      <div class=\"trk-prog\"><i style=\"width:".concat(pct, "%\"></i></div>\n      <div style=\"font-size:11.5px;color:#6b7f76;font-weight:800;margin-bottom:7px;\">\u0645\u0631\u0627\u062C\u0639\u0629\u064C ").concat(s.i + 1, " \u0645\u0646 ").concat(s.total, " \u2014 \u0633\u064F\u0626\u0644\u062A\u064E \u0639\u0646 \u0647\u0630\u0627 \u0645\u0646 \u0642\u0628\u0644</div>\n      <div class=\"trk-q\">").concat(esc(q.prompt), "</div>\n      <div class=\"trk-opts\"></div>");
+    panel.innerHTML = "\n      <div class=\"trk-head\"><h2>\uD83E\uDDE0 \u062A\u0630\u0643\u064E\u0651\u0631 \u064A\u0627 \u0641\u0635\u064A\u062D</h2><button class=\"trk-x\">\u2715</button></div>\n      <div class=\"trk-prog\"><i style=\"width:".concat(pct, "%\"></i></div>\n      <div style=\"font-size:12px;color:#6b7f76;font-weight:800;margin-bottom:7px;\">\u0645\u0631\u0627\u062C\u0639\u0629\u064C ").concat(s.i + 1, " \u0645\u0646 ").concat(s.total, " \u2014 \u0633\u064F\u0626\u0644\u062A\u064E \u0639\u0646 \u0647\u0630\u0627 \u0645\u0646 \u0642\u0628\u0644</div>\n      <div class=\"trk-q\">").concat(esc(q.prompt), "</div>\n      <div class=\"trk-opts\"></div>");
     ov.querySelector('.trk-x').addEventListener('click', close);
     var wrap = panel.querySelector('.trk-opts');
     opts.forEach(function (o, i) {
