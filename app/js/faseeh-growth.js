@@ -155,7 +155,7 @@
     html += '<div style="display:flex;gap:6px;align-items:flex-end;height:86px;">' + bars.map(function (b) {
       var h = Math.round(b.asked / maxA * 70);
       var col = b.asked === 0 ? '#E7EBE8' : b.acc >= 70 ? '#2E7D32' : b.acc >= 40 ? '#C9A227' : '#B3261E';
-      return '<div style="flex:1;text-align:center;">' + '<div style="height:' + Math.max(4, h) + 'px;background:' + col + ';border-radius:5px;"></div>' + '<div style="font-size:10px;color:#5A6A60;margin-top:4px;">' + b.key.slice(8) + '</div></div>';
+      return '<div style="flex:1;text-align:center;">' + '<div style="height:' + Math.max(4, h) + 'px;background:' + col + ';border-radius:5px;"></div>' + '<div style="font-size:12px;color:#5A6A60;margin-top:4px;">' + b.key.slice(8) + '</div></div>';
     }).join('') + '</div>';
     html += '<div class="sub" style="margin-top:8px;">' + (totalAsked ? 'أجبتَ في هذا الأسبوعِ عن ' + num(totalAsked) + ' سؤالًا، وأخطأتَ في ' + num(totalWrong) + '.' : 'لا إجاباتَ هذا الأسبوعِ بعد.') + '</div></div>';
     body.innerHTML = html;
