@@ -205,9 +205,21 @@
   var extraTitles = {}; /* أسماءُ الأقسامِ المستحدثةِ الأصليةُ (ما قبلَ التطبيعِ) */
   var listeners = []; /* الواجهةُ تُعيدُ الرسمَ عندَ وصولِ البنكِ */
 
+  /* ٢٨٥: اسمُ مستوى الجلسةِ كما يُكتَبُ في صفوفِ الحزم («الشباب» لا «شباب») */
+  var LEVEL_LABEL = {'أطفال':'الأطفال','ناشئ':'الناشئة','شباب':'الشباب','محب':'محبو اللغة','متخصص':'المتخصصون'};
+  function _levelLabel() {
+    try {
+      var id = String((window.FaseehBankRemote && typeof window.FaseehBankRemote.currentLevel === 'function')
+        ? (window.FaseehBankRemote.currentLevel() || '') : (localStorage.getItem('faseeh_level_v1') || ''));
+      if (LEVEL_LABEL[id]) return LEVEL_LABEL[id];
+      for (var k in LEVEL_LABEL) if (LEVEL_LABEL[k] === id) return id;
+      return '';
+    } catch (e) { return ''; }
+  }
+
   /* ٢٨٤: هل الجلسةُ الحاليةُ مستوى الأطفال؟ — عزلُ أقسامِ kid_* عن غيرِه */
   function _kidsLevel() {
-    try { if (window.FaseehBankRemote && typeof FaseehBankRemote.currentLevel === 'function') return String(FaseehBankRemote.currentLevel() || '') === 'أطفال'; } catch (e) {}
+    try { if (window.FaseehBankRemote && typeof window.FaseehBankRemote.currentLevel === 'function') return String(window.FaseehBankRemote.currentLevel() || '') === 'أطفال'; } catch (e) {}
     try { return String(localStorage.getItem('faseeh_level_v1') || '') === 'أطفال'; } catch (e) { return false; }
   }
   function _isKidKey(k) { return String(k || '').indexOf('kid_') === 0; }
@@ -279,6 +291,10 @@
       /* ٢٨٤: صفوفُ أقسامِ الأطفالِ لا تُدخَلُ في غيرِ مستوى الأطفالِ — كانت تُدخَلُ من
          الحزمةِ المشحونةِ فيظهرُ في شريطِ الشبابِ خمسةُ كروتٍ لأطفالٍ بأعدادِها. */
       if (_isKidKey(k) && !_kidsLevel()) return;
+      /* ٢٨٥: صفوفُ بنكِ الطوارئِ تحملُ اسمَ مستواها؛ فلا تُدخَلُ صفوفُ مستوى آخرَ في الجلسة
+         (كانت أربعةُ صفوفِ «دقائق الإعراب» من مستوى المتخصصين تُدخَلُ في الشبابِ فتُضخّم «الكل»). */
+      var _lbl = _levelLabel();
+      if (_lbl && r && r.level && String(r.level) !== _lbl) return;
       var id = r && r.id != null ? String(r.id) : '';
       if (id) {
         if (_seenIds[id]) return;
