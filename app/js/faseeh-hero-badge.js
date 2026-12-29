@@ -19,7 +19,7 @@
     'offline': ['المحادثةُ الحيّة (محرِّكٌ مدمجٌ)', 'معلّمٌ يعملُ على جهازِك؛ يعرف توجّهك وينمّيه ويصوّبك بلطف'],
     'bad-key': ['المحادثةُ الحيّة (محرِّكٌ مدمجٌ)', 'المفتاحُ غيرُ صالح — والمعلّمُ يعملُ على جهازِك الآن؛ يعرف توجّهك وينمّيه ويصوّبك بلطف'],
     'online-key': ['المحادثةُ الحيّة (مُتّصلٌ + مدمجٌ)', 'معلّمُ ذكاءٍ اصطناعيٍّ مُتّصلٌ يعرف توجّهك وينمّيه ويصوّبك بلطف'],
-    'online-nokey': ['المحادثةُ الحيّة (ذكاءٌ عندَ الطلبِ + مدمجٌ)', 'معلّمٌ يجيبُك بالذكاءِ عندَ الطلبِ ويعملُ على جهازِك؛ يعرف توجّهك وينمّيه ويصوّبك بلطف']
+    'online-nokey': ['المحادثةُ الحيّة (محرِّكٌ مدمجٌ)', 'معلّمٌ يعملُ على جهازِك؛ والذكاءُ الاصطناعيُّ يحتاجُ مفتاحًا من الإعدادات (🔑)']
   };
   function paintHome(state) {
     var pair = HOME[state] || HOME.offline;
@@ -68,19 +68,30 @@
       el.setAttribute('data-ai-state', 'online-key');
       setLead('ذكاء اصطناعي مُتّصلٌ ومدمجٌ');
     } else {
-      el.textContent = '🌐 ذكاءٌ عندَ الطلبِ بلا مفتاح + محرِّكٌ مدمجٌ';
+      el.textContent = '🧠 محرِّكٌ مدمجٌ يعملُ بلا مفتاح — والذكاءُ يحتاجُ مفتاحًا';
       el.setAttribute('data-ai-state', 'online-nokey');
-      setLead('ذكاءٌ عندَ الطلبِ ومحرِّكٌ مدمجٌ');
+      setLead('محرِّكٌ مدمجٌ بلا مفتاح · الذكاءُ يحتاجُ مفتاحًا');
     }
   }
   window.faseehPaintHeroBadge = paint;
+  /* ٢٨١r: إيقافٌ صريحٌ عندَ الإخفاءِ وإعادةٌ عندَ الظهور */
+  var timer = null;
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
   function start() {
-    paint();
+    try { paint(); } catch (e) {}
     try {
       window.addEventListener('online', paint);
       window.addEventListener('offline', paint);
     } catch (e) {}
-    setInterval(paint, 20000);
+    if (timer) return;
+    timer = setInterval(function () { try { paint(); } catch (e) {} }, 20000);
   }
+  function onVisibility() {
+    if (document.hidden || document.visibilityState === 'hidden') stop(); else start();
+  }
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('pagehide', stop);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
