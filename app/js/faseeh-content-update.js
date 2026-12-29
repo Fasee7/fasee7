@@ -82,8 +82,17 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function diff(manifest, rec) {
     var out = [];
+    var _EXP = [];
+    /* ٢٨١: الحزمُ صارت تُنشَرُ بأسماءٍ جديدةٍ (bank-<bank>-<sha8>.json.gz) وملفاتُ ٢٨٠ باقيةٌ
+       في مكانِها. البيانُ قد يحملُ الاسمَ القديمَ لبناءٍ آخر؛ فلا نُنزِّلُ إلّا ما يتوقّعُه
+       هذا البناءُ نفسُه (من عدّاداتِه المخبوزة)، وإلّا نزلَ ملفُّ بناءٍ آخرَ ورُفضَ بالبصمة. */
+    try {
+      var _C = window.FASEEH_BANK_COUNTS || {};
+      _EXP = (_C.packs || []).map(function (x) { return String(x.file || ''); });
+    } catch (e) {}
     (manifest.packs || []).forEach(function (p) {
       if (!p || !p.file) return;
+      if (_EXP.length && _EXP.indexOf(String(p.file)) < 0) return;
       /* ١٠٨: الحزمةُ المحزومةُ تغلب: لا يُنزَّلُ ملفٌّ من الموقعِ إن كانت المحزومةُ مثلَه في العددِ أو أكبر */
       try {
         var _B = window.__FASEEH_BUNDLED_PACK;
