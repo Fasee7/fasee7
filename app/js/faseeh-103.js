@@ -2,7 +2,7 @@
    يعملُ مبكرًا قبلَ أيّ مستهلكٍ للبنك، ويكملُ بعدَ الإقلاع. */
 (function () {
   'use strict';
-  var stats = { before: 0, after: 0, droppedNoShahid: 0, droppedLevel: 0, level: '' };
+  var stats = { before: 0, after: 0, droppedNoShahid: 0, droppedLevel: 0, droppedKids: 0, level: '' };
   window.__emergencyFilterStats = stats;
 
   /* ---------- (٣) ترشيحُ بنكِ الطوارئِ بالمستوى وحذفُ ما يذكرُ شاهدًا بلا شاهد ---------- */
@@ -47,6 +47,9 @@
       /* ١٧٠: عزلٌ على مستوى البيانات: جلسةُ الطفلِ لا ترى إلا أقسامَ الأطفالِ الخمسة */
       /* ٢٥٣: العزلُ لا يعملُ إلّا وجلسةُ الطفلِ قائمةٌ فعلًا (كان lvl يُقرأ قبل كتابةِ المستوى) */
       if (lvl === 'أطفال' && window.FaseehBankRemote && typeof window.FaseehBankRemote.currentLevel === 'function' && window.FaseehBankRemote.currentLevel() === 'أطفال' && r && String(r.section || '').indexOf('kid_') !== 0) { stats.droppedLevel++; return false; }
+      /* ٢٨٣: أقسامُ الأطفالِ لا تدخُلُ إلّا في مستوى الأطفال — كان تسريبُ ٧٠٤ صفوفٍ
+         من kid_* إلى الشبابِ والمحبِّ والمتخصصينَ يخالفُ فصلَ قسمِ الأطفالِ عن المحتوى الكبير. */
+      if (lvl !== 'أطفال' && r && String(r.section || r._sci || r.sci || '').indexOf('kid_') === 0) { stats.droppedKids = (stats.droppedKids || 0) + 1; return false; }
       if (mentionsShahidWithoutOne(r)) { stats.droppedNoShahid++; return false; }
       /* ١٧٠: أُلغيَ ترشيحُ المستوى عن بنكِ الطوارئ. كانَ يُبقي ٤٨ صفًّا فقط لجلسةِ «ناشئ»
          فيبقى البنكُ شبهَ فارغٍ ويرتدُّ المحرِّكُ إلى المولِّدِ بأسئلةٍ بلا مصدر. وضعُ الطوارئ
