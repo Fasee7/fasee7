@@ -409,6 +409,8 @@
       return ingest(window.FaseehImportedBank);
     },
     keyFor: keyFor,
+    /* ٢٨٦: اسمُ مستوى الجلسةِ («الشباب») — يستعملُه دمجُ البنكِ نفسُه لا العرضُ وحدَه */
+    levelLabel: _levelLabel,
     counts: function counts() {
       return _counts;
     },
