@@ -326,6 +326,35 @@
           });
         });
       }
+      /* ٢٨٦: الدمجُ نفسُه يحترمُ المستوى — لا العرضُ وحدَه.
+         كان بنكُ الطوارئِ يُدخِلُ صفوفًا من مستوياتٍ أخرى في الكائنِ المحمَّل
+         (diy_000001/9/17/25 من «المتخصصون» داخلَ جلسةِ الشباب): العدّاداتُ صحيحةٌ
+         لأن المُدخِلَ يرفضُها، لكن الكائنَ يحملُ ٢٥٬٠٩٣ بدل ٢٥٬٠٨٩، فأيُّ كودٍ يعدُّ
+         أو يبحثُ في الكائنِ يرى رقمًا غلط. تُصفَّى هنا بالاسمِ، والصفوفُ بلا `level`
+         (تحدياتُ المستخدم) لا تُمسّ. */
+      try {
+        var __lbl = '';
+        try { if (window.FaseehSections && FaseehSections.levelLabel) __lbl = String(FaseehSections.levelLabel() || ''); } catch (eL) {}
+        if (!__lbl && level && level.label) __lbl = String(level.label);
+        if (__lbl && window.FaseehImportedBank) {
+          var __dropped = 0;
+          Object.keys(window.FaseehImportedBank).forEach(function (k) {
+            var arr = window.FaseehImportedBank[k];
+            if (!Array.isArray(arr)) return;
+            var keep = arr.filter(function (row) {
+              if (!row || row.level == null || row.level === '') return true;
+              return String(row.level) === __lbl;
+            });
+            __dropped += arr.length - keep.length;
+            if (keep.length) window.FaseehImportedBank[k] = keep;
+            else delete window.FaseehImportedBank[k];
+          });
+          if (__dropped) {
+            window.__FaseehLevelRowsDropped = (window.__FaseehLevelRowsDropped || 0) + __dropped;
+            try { if (window.FaseehSections && FaseehSections.recount) FaseehSections.recount(); } catch (eR) {}
+          }
+        }
+      } catch (eLv) {}
       window.__FaseehEmergencyRemoved = __removed;
       if (__removed.length && window.FaseehSections && FaseehSections.recount) FaseehSections.recount();
     } catch (eK) {}
