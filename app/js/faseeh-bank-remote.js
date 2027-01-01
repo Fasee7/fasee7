@@ -208,6 +208,22 @@
     st.source = '';
     st.lastFile = '';
   }
+  /* ٢٨٧: صفوفُ بنكِ الطوارئِ تُنسَخُ كما هي، فما كان فيها tier/answer نصًّا رقميًّا
+     يفلتُ من مقارناتِ الألعابِ الصارمةِ (q.tier === 1) ويُستبدَلُ answer بالصفرِ
+     في faseeh-games-ui.js:1144 — فيُعدُّ الخيارُ الأوّلُ صحيحًا. يُطبَّعُ هنا بنفسِ
+     تطبيعِ الحمّالِ (faseeh-bank-loader.js:24-28) ولا يُمسُّ غيرُ النصِّ الرقميّ. */
+  function _numField(v) {
+    if (typeof v === 'string' && v.trim() !== '' && /^\d+$/.test(v.trim())) return parseInt(v.trim(), 10);
+    return v;
+  }
+  function _normalizedRow(r) {
+    if (!r || (typeof r.tier !== 'string' && typeof r.answer !== 'string')) return r;
+    var row = {};
+    for (var f in r) if (Object.prototype.hasOwnProperty.call(r, f)) row[f] = r[f];
+    row.tier = _numField(r.tier);
+    row.answer = _numField(r.answer);
+    return row;
+  }
   /* بنكُ الطوارئِ المضمَّن: يُعاد فقط حين لا مستوى مثبَّتًا */
   function restoreEmergency() {
     var eb = {};
@@ -215,7 +231,7 @@
       (window.FASEEH_EMERGENCY_BANK || []).forEach(function (r) {
         var k = r._game || r.section;
         if (!k) return;
-        (eb[k] = eb[k] || []).push(r);
+        (eb[k] = eb[k] || []).push(_normalizedRow(r));
       });
     } catch (e) {}
     window.FaseehImportedBank = eb;
